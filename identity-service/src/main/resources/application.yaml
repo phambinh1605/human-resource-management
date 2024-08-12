@@ -1,0 +1,9 @@
+server:
+  servlet:
+    context-path: /identity
+  port: 8080
+spring:
+  application:
+    name: identity-service
+  datasource:
+    url:
