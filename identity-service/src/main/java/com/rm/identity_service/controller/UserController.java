@@ -1,12 +1,28 @@
 package com.rm.identity_service.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
+import com.rm.identity_service.dto.request.UserCreationRequest;
+import com.rm.identity_service.dto.response.ApiResponse;
+import com.rm.identity_service.dto.response.UserResponse;
+import com.rm.identity_service.service.UserService;
+import jakarta.validation.Valid;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UserController {
-    @GetMapping("/hello")
-    public String getHello() {
-        return "Hello";
+    UserService userService;
+    @PostMapping("/register")
+    public ApiResponse<UserResponse> createUser(@RequestBody @Valid UserCreationRequest request ) {
+        return ApiResponse.<UserResponse>builder()
+                .message("Create new user successfully!")
+                .result(userService.createUser(request))
+                .build();
     }
+
 }
