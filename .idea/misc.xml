@@ -5,6 +5,9 @@
       <list>
         <option value="$PROJECT_DIR$/identity-service/pom.xml" />
         <option value="$PROJECT_DIR$/eureka-server/pom.xml" />
+        <option value="$PROJECT_DIR$/gateway/eureka-server/pom.xml" />
+        <option value="$PROJECT_DIR$/gateway/identity-service/pom.xml" />
+        <option value="$PROJECT_DIR$/gateway/api-gateway/pom.xml" />
       </list>
     </option>
   </component>

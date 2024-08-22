@@ -2,8 +2,9 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/eureka-server/eureka-server.iml" filepath="$PROJECT_DIR$/eureka-server/eureka-server.iml" />
-      <module fileurl="file://$PROJECT_DIR$/identity-service/identity-service.iml" filepath="$PROJECT_DIR$/identity-service/identity-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/gateway/api-gateway/api-gateway.iml" filepath="$PROJECT_DIR$/gateway/api-gateway/api-gateway.iml" />
+      <module fileurl="file://$PROJECT_DIR$/gateway/eureka-server/eureka-server.iml" filepath="$PROJECT_DIR$/gateway/eureka-server/eureka-server.iml" />
+      <module fileurl="file://$PROJECT_DIR$/gateway/identity-service/identity-service.iml" filepath="$PROJECT_DIR$/gateway/identity-service/identity-service.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/resource_management.iml" filepath="$PROJECT_DIR$/.idea/resource_management.iml" />
     </modules>
   </component>
