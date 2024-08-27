@@ -1,0 +1,15 @@
+export interface Profile {
+    userId : String,
+    username : String,
+    avatar : String,
+    fullName : String,
+    email : String,
+    phoneNumber : String,
+    address : String,
+    dob : String,
+    city : String,
+    department : String,
+    roles : String[],
+    gender : String,
+    status: String,
+}

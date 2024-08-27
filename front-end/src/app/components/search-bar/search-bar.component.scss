@@ -1,0 +1,13 @@
+input:focus {
+    outline: none; /* Removes the default browser outline */
+    border: none;  /* Hides the border */
+}
+
+/* Add this to your stylesheet */
+.group:focus-within i {
+    opacity: 100; /* Fully opaque when the input is focused */
+  }
+  
+  i {
+    transition: opacity 0.3s; /* Smooth transition for opacity change */
+  }

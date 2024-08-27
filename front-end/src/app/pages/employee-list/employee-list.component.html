@@ -1,0 +1,67 @@
+<div class="mt-10 flex items-center justify-center">
+    <div class="w-full rounded-lg bg-white p-2">
+        <div class="flex items-center gap-4 my-4">
+            <app-search-bar></app-search-bar>
+        </div>
+        <div class="flex">
+            <app-button [text] ="'Thêm người dùng'" [icon_name]="'bx-plus'" routerLink="/add-user"></app-button>
+            <app-button [text] ="'Import danh sách'" [icon_name]="'bx-save'"></app-button>
+        </div>
+        <table class="w-full my-4">
+            <thead>
+                <tr>
+                    <th>Họ và tên</th>
+                    <th>Email</th>
+                    <th>Số điện thoại</th>
+                    <th>Phòng ban</th>
+                    <th>Vai trò</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody class="">
+                <tr class="mt-2" *ngFor="let profile of profiles">
+                    <td class="p-2  ml-auto border text-blue-500 cursor-pointer hover:underline">{{ profile.fullName}}</td>
+                    <td class="p-2  ml-auto border">{{ profile.email }}</td>
+                    <td class="p-2  ml-auto border">{{ profile.phoneNumber }}</td>
+                    <td class="p-2  ml-auto border">{{ profile.department }}</td>
+                    <td class="p-2  ml-auto border">{{ profile.roles.join(', ') }}</td>
+                    <td class="p-2  ml-auto border font-semibold"
+                    [ngClass]="{'text-green-500': profile.status === 'ONLINE', 'text-red-500': profile.status === 'OFFLINE'}"
+                    >{{ profile.status}}</td>
+                    <td class="p-2  ml-auto border flex justify-around">
+                        <i class='text-2xl cursor-pointer bx bx-edit-alt' ></i>
+                        <i *ngIf="profile.status === 'ONLINE'" class="text-2xl cursor-pointer bx bx-lock-alt text-red-500"></i>
+                        <i *ngIf="profile.status === 'OFFLINE'" class="text-2xl cursor-pointer bx bx-lock-open-alt text-blue-500"></i>
+                        <i class='text-2xl cursor-pointer bx bx-trash'></i>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="flex justify-center p-4">
+            <app-paginator
+            [totalItems]="totalItems"
+            [itemsPerPage]="itemsPerPage"
+            [currentPage]="currentPage"
+            (pageChange)="onPageChange($event)">
+            ></app-paginator>
+        </div>
+        <!-- <div>
+            <app-paginator
+                (onPageChange)="onPageChange($event)" 
+                [first]="first" 
+                [rows]="rows" 
+                [totalRecords]="120"
+                [rowsPerPageOptions]="[10, 20, 30]" />
+        </div> -->
+        <!-- <p-paginator
+    [first]="1"
+    [rows]="20"
+    [totalRecords]="120"
+    [showCurrentPageReport]="true"
+    [showPageLinks]="false"
+    [showJumpToPageDropdown]="false"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords}" />
+    </div> -->
+</div>

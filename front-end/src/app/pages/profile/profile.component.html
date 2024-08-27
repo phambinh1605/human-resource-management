@@ -1,0 +1,80 @@
+<div class=" flex flex-col gap-4 mt-10 bg-white rounded-lg p-10 font-semibold">
+    <span class="text-lg">Hồ sơ người dùng</span>
+     <div class="border-b p-2 h-12 flex items-center ">
+         <span>Trạng thái</span>
+         <input [(ngModel)] = "user.status"
+                 type="text"
+                 id="status"
+                 name="status"  class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Hoạt động"/>
+     </div>
+     <!-- <div class="border-b p-2 h-12 flex items-center ">
+         <span>Ảnh đại diện (mặc định hoặc tải ảnh lên từ thiết bị)</span>
+         <img/>
+         <input [(ngModel)] = "user.avatar"
+                 type="text"
+                 id=""
+                 name="username" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Tải lên"/>
+     </div> -->
+     <div class="border-b p-2 h-12 flex items-center ">
+         <span>Tên đăng nhập</span>
+         <input [(ngModel)] = "user.username"
+                 type="text"
+                 id="username"
+                 name="username" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập tên đăng nhập"/>
+     </div>
+     <div class="border-b p-2 h-12 flex items-center ">
+         <span>Mật khẩu</span>
+         <input [(ngModel)] = "user.password"
+                 type="text"
+                 id="password"
+                 name="password" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập mật khẩu"/>
+     </div>
+     <!-- <div class="border-b p-2 h-12 flex items-center ">
+         <span>Nhập lại mật khẩu</span>
+         <input [(ngModel)] = "username"
+                 type="text"
+                 id="username"
+                 name="username" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập lại mật khẩu"/>
+     </div> -->
+     <div class="border-b p-2 h-12 flex items-center ">
+         <span>Họ và tên</span>
+         <input [(ngModel)] = "user.fullName"
+                 type="text"
+                 id="fullName"
+                 name="fullName" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập họ và tên"/>
+     </div>
+     <div class="border-b p-2 h-12 flex items-center ">
+         <span>Số điện thoại</span>
+         <input [(ngModel)] = "user.phoneNumber"
+                 type="text"
+                 id="phoneNumber"
+                 name="phoneNumber" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập số điện thoại"/>
+     </div>
+     <div class="border-b p-2 h-12 flex items-center ">
+         <span>Email</span>
+         <input [(ngModel)] = "user.email"
+                 type="text"
+                 id="email"
+                 name="email" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập email"/>
+     </div>
+     <div class="border-b p-2 h-12 flex items-center ">
+         <span>Phòng ban</span>
+         <input [(ngModel)] = "user.departments"
+                 type="text"
+                 id="departments"
+                 name="departments" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Chọn phòng ban"/>
+     </div>
+     <!-- <div class="border-b p-2 h-12 flex items-center">
+         <span>Vai trò</span>
+         <select [(ngModel)]="user.roles[0]" class="border h-10 w-[60%] rounded-lg ml-auto">
+           <option *ngFor="let role of rolesList" [value]="role">{{ role }}</option>
+         </select>
+       </div> -->
+     
+     <div class="border p-2 h-14 flex items-center justify-between ">
+         <app-button [icon_name]="'bx-exit'" [text] = "'Thoát'"></app-button>
+         <app-button [icon_name]="'bx-log-out-circle'" [text] = "'Lưu và thoát'"></app-button>
+         <app-button [icon_name]="'bx-book-add'" [text] = "'Lưu và tạo người dùng khác'"></app-button>
+     </div>
+ </div>
+ 

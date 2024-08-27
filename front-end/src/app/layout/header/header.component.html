@@ -1,0 +1,29 @@
+<div class="flex px-8 items-center h-14 bg-white shadow-sm">
+
+    <div *ngIf="homePage" class="left-10">
+        <app-search-bar></app-search-bar>
+    </div>
+    <div *ngIf="!homePage" class="left-10">
+        <!-- Content to show when showHeader is false -->
+        <p class="font-semibold text-xl">Danh sách người dùng</p>
+      </div>
+     <div class="ml-auto">
+         <app-button [icon_name]="'bx-plus'" [text]="'Khai báo công việc'" ></app-button>
+     </div>
+<!-- user infor -->
+     <div class="ml-20 flex gap-4 items-center">
+         <div class=" relative w-10 h-10 flex items-center justify-center cursor-pointer group">
+             <i class='bx bx-bell group-hover:hidden text-[24px] relative'></i>
+             <i class='bx bx-bell bx-tada !hidden group-hover:!inline text-blue-500 text-[24px] relative'></i>
+             <span class="rounded-full py-[1px] px-[7px] text-[12px] font-semibold text-white
+                         absolute bottom-[20px] left-[20px] bg-blue-500">1</span>
+         </div>
+         <span [routerLink]="'/profile/' + username" class="font-semibold cursor-pointer hover:text-blue-500">{{username}}</span>
+         <div>
+             <img class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 " src="https://play-lh.googleusercontent.com/jA5PwYqtmoFS7StajBe2EawN4C8WDdltO68JcsrvYKSuhjcTap5QMETkloXSq5soqRBqFjuTAhh28AYrA6A"/>
+         </div>
+     </div>
+
+     
+
+</div>
