@@ -1,29 +1,62 @@
 <div class="flex px-8 items-center h-14 bg-white shadow-sm">
-
-    <div *ngIf="homePage" class="left-10">
-        <app-search-bar></app-search-bar>
+    <button *ngIf="currentRoute !== '/home' " class="flex items-center justify-center mr-4 hover:text-blue-500" >
+        <i (click)="goBack()" class='bx bx-arrow-back text-2xl'></i>
+    </button>
+    <div class="left-10">
+        <!-- <app-search-bar *ngIf="currentRoute === '/' "></app-search-bar> -->
+        <p *ngIf="currentRoute === '/home' " class="font-semibold text-xl">Trang chủ</p>
+        <p *ngIf="currentRoute === '/employee' " class="font-semibold text-xl">Danh sách nhân viên</p>
+        <p *ngIf="currentRoute.includes('/profile')" class="font-semibold text-xl">Hồ sơ người dùng</p>
+        <p *ngIf="currentRoute === '/add-user'" class="font-semibold text-xl">Tạo mới người dùng</p>
+        <p *ngIf="currentRoute === '/project'" class="font-semibold text-xl">Dự án</p>
+        <p *ngIf="currentRoute === '/add-project'" class="font-semibold text-xl">Tạo dự án</p>
+        <p *ngIf="currentRoute.includes('/project/')" class="font-semibold text-xl">Chi tiết dự án</p>
+        <p *ngIf="currentRoute.includes('/add-work')" class="font-semibold text-xl">Khai báo công việc</p>
+        <p *ngIf="currentRoute === '/change-password'" class="font-semibold text-xl">Đổi thông tin đăng nhập</p>
+        <p *ngIf="currentRoute === '/work'" class="font-semibold text-xl">Danh sách công việc</p>
     </div>
-    <div *ngIf="!homePage" class="left-10">
-        <!-- Content to show when showHeader is false -->
-        <p class="font-semibold text-xl">Danh sách người dùng</p>
-      </div>
+
      <div class="ml-auto">
-         <app-button [icon_name]="'bx-plus'" [text]="'Khai báo công việc'" ></app-button>
+         <app-button [icon_name]="'pi pi-plus'" [text]="'Khai báo công việc'" ></app-button>
      </div>
+     
 <!-- user infor -->
      <div class="ml-20 flex gap-4 items-center">
          <div class=" relative w-10 h-10 flex items-center justify-center cursor-pointer group">
-             <i class='bx bx-bell group-hover:hidden text-[24px] relative'></i>
-             <i class='bx bx-bell bx-tada !hidden group-hover:!inline text-blue-500 text-[24px] relative'></i>
-             <span class="rounded-full py-[1px] px-[7px] text-[12px] font-semibold text-white
+             <i class='bx bx-bell group-hover:hidden text-[20px] relative'></i>
+             <i class='bx bx-bell bx-tada !hidden group-hover:!inline text-blue-500 text-[22px] relative'></i>
+             <span class="rounded-full py-[1px] px-[6px] text-[10px] font-semibold text-white
                          absolute bottom-[20px] left-[20px] bg-blue-500">1</span>
          </div>
-         <span [routerLink]="'/profile/' + username" class="font-semibold cursor-pointer hover:text-blue-500">{{username}}</span>
-         <div>
-             <img class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 " src="https://play-lh.googleusercontent.com/jA5PwYqtmoFS7StajBe2EawN4C8WDdltO68JcsrvYKSuhjcTap5QMETkloXSq5soqRBqFjuTAhh28AYrA6A"/>
-         </div>
+         
+         <span 
+         [routerLink]="roles.includes('ADMIN') ? null : '/profile/' + userId" 
+         class="font-semibold" 
+         [class.cursor-pointer]="!roles.includes('ADMIN')" 
+         [class.hover:text-blue-500]="!roles.includes('ADMIN')">{{username}}
+        </span>
+         
+        <div class="dropdown">
+            <ng-container *ngIf="user$ | async as user">
+                <!-- <img *ngIf="user" class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 z-20"
+                  [src]="user?.avatar 
+                    ? 'http://localhost:4040/api/v1/profile/img/' + user.avatar 
+                    : 'https://cdn0.iconfinder.com/data/icons/unigrid-flat-human-vol-2/90/011_101_anonymous_anonym_hacker_vendetta_user_human_avatar-512.png'"
+                  alt="User Avatar"
+                  (click)="toggleDropdown()" /> -->
+                  <img *ngIf="user$ | async as user" class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 z-20"
+                  [src]="'http://localhost:4040/api/v1/profile/img/' + user?.avatar"
+                  alt="User Avatar"
+                  (click)="toggleDropdown()" />
+              </ng-container>
+              
+            <div *ngIf="isDropdownOpen" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10">
+                <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer">Đổi mật khẩu</a>
+                <a (click)="logout()"
+                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer">Đăng xuất</a>
+            </div>
+        </div>
      </div>
 
-     
-
+    
 </div>

@@ -1,39 +1,63 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { ApiService } from '../../services/api.service';
+import { Component, OnInit, ViewChild, ElementRef, Input } from '@angular/core';
 import { Profile } from '../../models/profile.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonComponent } from '../../components/button/button.component';
 import { User } from '../../models/user.model';
+import { UserStore } from '../../../store';
+import { ApiService } from '../../services/api/api.service';
+import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-profile',
   standalone: true,
   imports: [FormsModule, CommonModule, ButtonComponent],
   templateUrl: './profile.component.html',
-  styleUrl: './profile.component.scss'
+  styleUrl: './profile.component.scss',
+  providers: [ApiService]
 })
 
 export class ProfileComponent implements OnInit{
-  constructor (private route: ActivatedRoute, private apiService : ApiService) {}
+      
   profile : Profile = {} as Profile;
-  user: User = {} as User
-  username: string = localStorage.getItem('username') as string;
-  ngOnInit(): void {
-    const token = localStorage.getItem('token')
-    if(token) {
-      this.apiService.getProfileByUserName(token, this.username).subscribe(
-      (res) => {
-        this.profile = res
-        console.log(this.profile)
-      },
+  user : User = {} as User
+  userId: string = '';
+  constructor (
+    private userStore : UserStore,
+    private apiService : ApiService,
+    private route: ActivatedRoute,
+    private router: Router
+  ) {}
 
-      (error) => {
-        console.error('Error fetching profiles:', error);
+
+  ngOnInit(): void {
+     this.route.paramMap.subscribe(params => {
+      const userId = params.get('userId');
+      if (userId) {
+        this.userId = userId;
+        this.apiService.getProfileByUserId(this.userId).subscribe((profile) => {
+          this.profile = profile;
+          console.log(this.profile);
+        });
       }
-    )
-    } else {
-      console.error("No token found!")
+     });
+  }
+
+
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  uploadImage() {
+    this.fileInput.nativeElement.click();
+  }
+  onFileSelected(event: any) {
+    const file: File = event.target.files[0];
+    if (file) {
+      // Handle the file upload or preview here
+      console.log('Selected file:', file);
     }
+  }
+  navigateToEditInfo() {
+    this.router.navigate([`/profile/edit/${this.userId}`]);
+  }
+  navigateToChangePassword() {
+    this.router.navigate(['/change-password']);
   }
 }

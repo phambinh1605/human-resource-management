@@ -9,14 +9,26 @@ spring:
     driverClassName: "com.mysql.cj.jdbc.Driver"
     username: root
     password: root
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+      file-size-threshold: 10MB
   jpa:
     hibernate:
       ddl-auto: update
+  kafka:
+    bootstrap-servers: localhost:9094
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
 jwt:
-  expire-time: 3600 #in second
-  refresh-time: 360000 #in second
+  expire-time: 36 #in second
+  refresh-time: 50 #in second
   signer-key: "1TjXchw5FloESb63Kc+DFhTARvpWL4jUGCwfGWxuG5SIf/1y/LgJxHnMqaF6A/ij"
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+

@@ -1,12 +1,16 @@
 package com.rm.identity_service.entity;
 
-import com.rm.identity_service.enums.RoleType;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.rm.commonlibrary.enums.RoleType;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+
+import java.util.HashSet;
+import java.util.Set;
 
 
 @Entity
@@ -20,4 +24,8 @@ public class Role {
     Long id;
     @Enumerated(value = EnumType.STRING)
     RoleType roleType;
+
+    @JsonIgnore
+    @ManyToMany(mappedBy = "roles")
+    Set<User> users = new HashSet<>();
 }

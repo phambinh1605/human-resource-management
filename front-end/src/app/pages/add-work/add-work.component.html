@@ -1,0 +1,137 @@
+<div class="flex justify-between h-screen">
+    <!-- work declaration -->
+    <div class=" w-[65%] bg-white p-6 text-sm font-medium rounded-lg">
+        <div class="flex justify-between p-6">
+            <span class="mr-auto" class="text-xl font-bold">Khai báo công việc</span>
+            <div class="flex gap-2 items-center bg-gray-100 p-2 rounded-full">
+                <i class="pi pi-circle-off text-gray-500 text-[8px] bg-gray-500 rounded-full "></i>
+                <span class="mr-auto" class="text-sm text-gray-500"> Bản nháp</span>
+            </div>
+        </div>
+        <div class="flex flex-col m-auto gap-4 p-6">
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Loại công việc</span>
+                <!-- <input type="text" class="text-sm font-normal  border w-1/2 p-2 rounded-md" placeholder="Nhập loại công việc"> -->
+                <div class="border w-1/2 p-2 rounded-md">
+                    <p-dropdown 
+                        name="projectId"
+                        styleClass="custom-dropdown w-full h-[30px] flex items-center border-none"
+                        autofocusFilter="false"
+                        [(ngModel)]="work.workType"
+                        [options]="workTypeOptions" 
+                        (onChange)="onWorkTypeChange($event)"
+                        placeholder="Chọn loại công việc"
+                        autoOptionFocus="false"
+                    >
+                    </p-dropdown>
+                </div>
+            </div>
+
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Tên dự án</span>
+                <div class="border w-1/2 p-2 rounded-md">
+                    <p-dropdown 
+                        name="projectId"
+                        styleClass="custom-dropdown border-none w-full h-[30px] flex items-center"
+                        id="projectId" 
+                        hide
+                        [(ngModel)]="work.projectId"
+                        [options]="projectOptions" 
+                        (onChange)="onProjectChange($event)"
+                        placeholder="Chọn dự án"
+                       
+                    >
+                    </p-dropdown>
+                </div>
+            </div>
+            
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Người thực hiện</span>
+                <div class="border w-1/2 p-2 rounded-md">
+                    <span *ngIf="doerName">{{doerName}}</span>
+                    <!-- <p-dropdown 
+                        name="projectId"
+                        styleClass="custom-dropdown border-none w-full h-[30px] flex items-center"
+                        id="projectId" 
+                        hide
+                        [(ngModel)]="work.projectId"
+                        [options]="projectOptions" 
+                        placeholder="Chọn người thực hiện"
+                    >
+                    </p-dropdown> -->
+                </div>
+            </div>
+
+
+            <div class="flex gap-4 items-center">           
+                <span class="mr-auto">Số giờ thực hiện</span>
+                <input 
+                type="text" 
+                class="text-sm font-normal  border w-1/2 p-2 rounded-md" 
+                placeholder="Nhập số giờ thực hiện"
+                [(ngModel)]="work.workHour"
+                >     
+            </div>
+
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Ngày thực hiện</span>
+                <div class="border w-1/2 p-2 rounded-md">
+                    <p-calendar
+                    name="startDate"
+                    styleClass="w-full"
+                    [showIcon]="true" 
+                    [showOnFocus]="false" 
+                    inputId="buttondisplay" 
+                    [defaultDate]="startDate"
+                    [(ngModel)]="startDate"
+                    (onChange)="onDateChange($event)"
+                    [showTime]="true" 
+                    dateFormat="dd/mm/yy"
+                    ></p-calendar>
+                </div>    
+            </div>
+
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Nội dung công việc</span>
+                <textarea 
+                class="text-sm font-normal border w-1/2 h-20 p-2 rounded-md" 
+                placeholder="Nhập nội dung công việc"
+                [(ngModel)]="work.workContent"
+                ></textarea>
+            </div>
+
+           
+            <!-- <div class="flex gap-4 items-center">
+                <span class="mr-auto">Tên công việc</span>
+                <input 
+                type="text" 
+                class="text-sm font-normal  border w-1/2 p-2 rounded-md" 
+                placeholder="Nhập tên công việc"
+                [(ngModel)]="work.workName"
+                >
+                
+            </div> -->
+            
+            
+           
+               
+        </div>
+        <div class="flex justify-end gap-4">
+            <app-button [text]="'Hủy'" [icon_name]="'pi pi-times'"></app-button>
+            <app-button [text]="'Lưu'" [icon_name]="'pi pi-save'" (click)="handleAddWork()"></app-button>
+        </div>
+    </div>
+
+    <!-- project info -->
+    <div class="flex flex-col gap-4 bg-white h-[50%] rounded-lg w-[34%] p-6">
+        <span class="mr-auto" class="text-xl font-bold py-6">Thông tin dự án</span>
+        <div class="flex gap-4 text-sm font-medium mb-4">
+            <span class="w-[30%] mr-auto">Tên dự án:</span>
+            <span class="w-[70%] mr-auto">{{projectDetail.projectName}}</span>
+        </div>
+        <div class="flex gap-4 text-sm font-medium">
+            <span class="w-[30%] mr-auto">Quản lý (PM):</span>
+            <span class="w-[70%] mr-auto">{{pmName}}</span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+package com.rm.project_service.dto.request;
+
+import com.rm.commonlibrary.enums.Status;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.FieldDefaults;
+import java.util.Set;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class ProjectCreationRequest {
+    String projectName;
+    String projectCode;
+    String pmId;
+    Set<String> employeeIds;
+    Status status;
+    String description;
+    String startDate;
+}

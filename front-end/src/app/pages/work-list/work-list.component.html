@@ -1,0 +1,54 @@
+<div class="overflow-x-auto bg-white rounded-lg p-4">
+    <div class="flex gap-4 items-center mb-4 border-b pb-2">
+        <app-button [icon_name]="'pi pi-plus'" [text]="'Khai báo công việc'" (click)="moveToAddWork()"></app-button>
+        <app-button [icon_name]="'pi pi-download'" [text]="'Tải dữ liệu'" ></app-button>
+        <div *ngIf="selectedWorks.length > 0" class="flex ml-auto gap-2 items-center">
+            <span class="text-sm font-semibold text-gray-500">Số lượng: {{selectedWorks.length}}</span>
+            <app-button [icon_name]="'pi pi-trash'" [text]="'Xóa'" (click)="deleteWorks()" ></app-button>
+            <app-button [icon_name]="'pi pi-check'" [text]="'Duyệt công việc'" ></app-button>
+        </div>
+    </div>
+    <table class="min-w-full">
+        <thead class="bg-gray-100">
+            <tr> 
+                <th class="px-4 py-2 text-left text-sm font-medium "></th>
+                <th class="px-4 py-2 text-left text-sm font-medium ">Dự án</th>
+                <th class="px-4 py-2 text-left text-sm font-medium ">Nội dung</th>
+                <th class="px-4 py-2 text-left text-sm font-medium ">Loại công việc</th>
+                <th class="px-4 py-2 text-left text-sm font-medium ">Người thực hiện</th>
+                <th class="px-4 py-2 text-left text-sm font-medium ">Thời gian khai báo</th>
+                <th class="px-4 py-2 text-left text-sm font-medium ">Số giờ</th>
+                <th class="px-4 py-2 text-left text-sm font-medium ">Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200 text-sm">
+            <tr *ngFor="let work of works">
+                <td class="px-4 py-4 whitespace-nowrap">
+                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 flex items-center justify-center cursor-pointer"
+                    (change)="toggleSelection(work)">
+                </td>
+                <td *ngIf="work.projectName" class="px-4 py-4 whitespace-nowrap">{{work.projectName}}</td>
+                <td class="px-4 py-4 whitespace-nowrap">{{work.workContent}}</td>
+                <td class="px-4 py-4 whitespace-nowrap">{{work.workType === 'OFFICE' ? 'Hành chính' : 'OT'}}</td>
+                <td class="px-4 py-4 whitespace-nowrap">{{work.doerName}}</td>
+                <td class="px-4 py-4 whitespace-nowrap">{{work.declareTime | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td class="px-4 py-4 whitespace-nowrap text-center">{{work.workHour}}</td> 
+                <td class="px-4 py-4 whitespace-nowrap">
+                    <div *ngIf="work.status" class="flex gap-2 items-center p-2 rounded-full justify-center"
+                     [ngClass]="{'bg-blue-100': work.status === 'PENDING', 'bg-green-100': work.status === 'APPROVED', 'bg-red-100': work.status === 'REJECTED'}">
+                        <i class="pi pi-circle-off text-gray-500 text-[8px] border-none rounded-full"
+                        [ngClass]="{'bg-blue-500': work.status === 'PENDING', 'bg-green-500': work.status === 'APPROVED', 'bg-red-500': work.status === 'REJECTED'}"
+                        ></i>
+                        <span class="mr-auto" class="text-sm"
+                        [ngClass]="{'text-blue-500': work.status === 'PENDING', 'text-green-500': work.status === 'APPROVED', 'text-red-500': work.status === 'REJECTED'}"
+                        >
+                            {{work.status === 'PENDING' ? 'Chờ duyệt' 
+                                : work.status === 'APPROVED' ? 'Đã duyệt' 
+                                : work.status === 'REJECTED' ? 'Đã từ chối' 
+                                : 'Bản nháp'}}
+                        </span>
+                    </div>
+                </td>  
+        </tbody>
+    </table>
+</div>

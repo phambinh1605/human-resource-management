@@ -1,7 +1,7 @@
 package com.rm.identity_service.controller;
 
+import com.rm.commonlibrary.dto.response.ApiResponse;
 import com.rm.identity_service.dto.request.RoleRequest;
-import com.rm.identity_service.dto.response.ApiResponse;
 import com.rm.identity_service.dto.response.RoleResponse;
 import com.rm.identity_service.service.RoleService;
 import lombok.AccessLevel;

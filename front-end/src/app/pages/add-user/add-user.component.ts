@@ -1,48 +1,148 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ApiService } from '../../services/api.service';
+import { ApiService } from '../../services/api/api.service';
 import { User } from '../../models/user.model';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '../../components/button/button.component';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { DropdownModule } from 'primeng/dropdown';
+import { MessageService } from 'primeng/api';
+import { Router, ActivatedRoute } from '@angular/router';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-add-user',
   standalone: true,
-  imports: [FormsModule, CommonModule, ButtonComponent],
+  imports: [FormsModule, CommonModule, ButtonComponent, MultiSelectModule, DropdownModule],
   templateUrl: './add-user.component.html',
-  styleUrl: './add-user.component.scss'
+  styleUrl: './add-user.component.scss',
+  providers: [MessageService]
 })
-export class AddUserComponent {
-  rolesList: string[] = ['ADMIN', 'EMPLOYEE', 'HR', 'PM'];
-  user: User = {} as User // Declare as a class property without injecting
-  constructor(private apiService: ApiService) {}
-  addRole(): void {
-    this.user.roles.push(''); // Add an empty role
-  }
-  removeRole(index: number): void {
-    this.user.roles.splice(index, 1); // Remove the role at the given index
-  }
-  onRoleChange(event: Event): void {
-    const role = (event.target as HTMLInputElement).value;
-    const isChecked = (event.target as HTMLInputElement).checked;
+
+export class AddUserComponent implements OnInit {
+  ngOnInit(): void {
   
-    if (isChecked) {
-      this.user.roles.push(role);  // Add role to the array if checked
+  }
+
+  rolesList = [
+    { label: 'Employee', value: 'EMPLOYEE' },
+    { label: 'HR', value: 'HR' },
+    { label: 'Project Manager', value: 'PM' },
+    { label: 'Accountant', value: 'ACCOUNTANT' },
+    { label: 'Director', value: 'DIRECTOR' },
+    { label: 'Admin', value: 'ADMIN' },
+  ];
+
+  statusList = [
+    { label: 'ONLINE', value: 'ONLINE' },
+    { label: 'OFFLINE', value: 'OFFLINE' },
+  ]
+
+  selectedRoles: string[] = []; 
+  selectedStatus: string = ''; 
+  user: User = {} as User
+
+  imageSrc: string | ArrayBuffer | null = null;
+  defaultImage: string = '/img/default-avt.jpg';
+
+  isGoBack: boolean = false;
+  confirmPassword: string = '';
+  isSubmitted: boolean = false;
+  token : string = localStorage.getItem('token') || '';
+
+  constructor(
+    private apiService: ApiService,
+    private messageService: MessageService,
+    private router: Router,
+    private route: ActivatedRoute,
+    private location: Location
+  ) {}
+
+
+  async handleAddUser(isGoBack: boolean): Promise<void> { 
+    this.isGoBack = isGoBack;
+    this.isSubmitted = true;
+    if (!this.isFormValid() || !this.isPasswordValid()) {
+      return;
+    }
+    const formData = new FormData();
+    // Append the JSON request object
+    formData.append('request', new Blob([JSON.stringify(this.user)], { type: 'application/json' }));
+    
+    // Append the file if it exists, otherwise append the default avatar
+    if (this.fileInput.nativeElement.files && this.fileInput.nativeElement.files[0]) {
+        formData.append('avatar', this.fileInput.nativeElement.files[0]);
     } else {
-      const index = this.user.roles.indexOf(role);
-      if (index > -1) {
-        this.user.roles.splice(index, 1);  // Remove role if unchecked
-      }
+        try {
+            const res = await fetch(this.defaultImage);
+            const blob = await res.blob();
+            const defaultFile = new File([blob], 'default-avatar.jpg', { type: 'image/jpeg' });
+            formData.append('avatar', defaultFile);
+        } catch (error) {
+            console.error('Error fetching default image:', error);
+            // Handle the error appropriately (e.g., show a message to the user)
+            return;
+        }
+    }
+    this.sendFormData(formData);
+  
+  }
+
+  isFormValid(): boolean {
+    return !!(this.user.fullName && this.user.phoneNumber && this.user.email && this.user.department && this.selectedRoles.length > 0);
+  }
+
+  isPasswordValid(): boolean {
+    return this.user.password === this.confirmPassword;
+  }
+
+
+  private sendFormData(formData: FormData): void {
+    this.apiService.addUser(this.token,formData).subscribe(
+        res => {
+            this.messageService.add({ severity: 'success', summary: 'Success', detail: 'User added successfully' });
+            if (this.isGoBack) {
+              this.location.back();
+            }
+        },
+        error => {
+            this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Error when adding user' });
+        }
+    );
+}
+
+
+  //custom choosing image input
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  uploadImage() {
+    this.fileInput.nativeElement.click();
+  }
+
+  // handle file input
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      this.previewImage(file);
+      this.fileInput.nativeElement.files = input.files; // Set the file input value
     }
   }
-  handleAddUser():void {
-    this.apiService.addUser(this.user).subscribe(
-      res => {
-        console.log('User added successfully', res)
-      },
-      error => {
-        console.log('Error when adding user', error)
-        console.log(this.user)
-      }
-    )
+
+  // read and preview image
+  private previewImage(file: File) : void {
+    const reader = new FileReader();
+    reader.readAsDataURL(file)
+    reader.onload = () => {
+      this.imageSrc = reader.result
+    }
   }
+  
+  
+  onStatusChange(event : any): void {
+    this.user.status = event.value.value
+  }
+
+  onRoleChange(event: any): void {
+    this.user.roles = event.value
+  }
+
 }

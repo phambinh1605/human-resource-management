@@ -5,20 +5,36 @@ import { LayoutComponent } from './layout/layout.component';
 import { EmployeeListComponent } from './pages/employee-list/employee-list.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { AddUserComponent } from './pages/add-user/add-user.component';
+import { HomeComponent } from './pages/home/home.component';
+import { EditInfoComponent } from './pages/edit-info/edit-info.component';
+import { ChangePasswordComponent } from './pages/change-password/change-password.component';
+import { ProjectListComponent } from './pages/project-list/project-list.component';
+import { AddProjectComponent } from './pages/add-project/add-project.component';
+import { ProjectDetailComponent } from './pages/project-detail/project-detail.component';
+import { WorkListComponent } from './pages/work-list/work-list.component';
+import { AddWorkComponent } from './pages/add-work/add-work.component';
 
 export const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
     children: [
+      { path: '', component: HomeComponent },
+      { path: 'home', component: HomeComponent },
       { path: 'employee', component: EmployeeListComponent },
-      { path: 'profile/:username', component: ProfileComponent },
-      { path: 'add-user', component: AddUserComponent },
+      { path: 'profile/edit/:userId', component: EditInfoComponent },
+      { path: 'profile/:userId', component: ProfileComponent },
+      { path: 'add-user', component: AddUserComponent},
+      { path: 'add-project', component: AddProjectComponent},
+      { path: 'change-password', component: ChangePasswordComponent },
+      { path: 'project', component: ProjectListComponent},
+      { path: 'project/:id', component: ProjectDetailComponent},
+      { path: 'work', component: WorkListComponent},
+      { path: 'work/add-work', component: AddWorkComponent}
     ]
   },
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
-  { path: '**', redirectTo: '' } // Wildcard route for handling 404
+  { path: '**', redirectTo: 'home', pathMatch: 'full' }
 ];
 
 

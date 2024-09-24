@@ -1,6 +1,5 @@
-package com.rm.identity_service.enums;
+package com.rm.commonlibrary.enums;
 
 public enum Status {
-    ONLINE,
-    OFFLINE
+    ONLINE, OFFLINE
 }

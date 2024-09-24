@@ -3,15 +3,11 @@
   <component name="MavenProjectsManager">
     <option name="originalFiles">
       <list>
-        <option value="$PROJECT_DIR$/identity-service/pom.xml" />
-        <option value="$PROJECT_DIR$/eureka-server/pom.xml" />
-        <option value="$PROJECT_DIR$/gateway/eureka-server/pom.xml" />
-        <option value="$PROJECT_DIR$/gateway/identity-service/pom.xml" />
-        <option value="$PROJECT_DIR$/gateway/api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/back-end/pom.xml" />
       </list>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_19" default="true" project-jdk-name="19" project-jdk-type="JavaSDK" />
+  <component name="ProjectRootManager" version="2" project-jdk-name="corretto-21 (2)" project-jdk-type="JavaSDK" />
   <component name="ProjectType">
     <option name="id" value="jpab" />
   </component>

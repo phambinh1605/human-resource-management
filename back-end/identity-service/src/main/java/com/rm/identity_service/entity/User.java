@@ -1,6 +1,5 @@
 package com.rm.identity_service.entity;
 
-
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -26,6 +25,7 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
+//    @Column(columnDefinition = "JSON")
+//    @Convert(converter = RolesConverter.class)
     Set<Role> roles;
-
 }

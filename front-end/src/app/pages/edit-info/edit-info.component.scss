@@ -1,0 +1,23 @@
+.custom-select{
+    width: 60%;
+    margin-left: auto;
+}
+
+
+// .custom-select {
+//     border: 1px solid #ddd; /* Light border color */
+//     border-radius: 8px; /* Rounded corners */
+//     height: 2.5rem; /* Adjust height */
+//     padding: 0.5rem 1rem; /* Padding for better spacing */
+//     width: 60%; /* Width of the select box */
+//     margin-left: auto; /* Align to the right */
+//     font-size: 1rem; /* Font size */
+//     background-color: #fff; /* Background color */
+//     color: #333; /* Text color */
+//     transition: border-color 0.3s; /* Smooth transition on focus */
+//   }
+  
+  .custom-select:focus {
+    border-color: #007bff; /* Border color on focus */
+    outline: none; /* Remove default outline */
+  }

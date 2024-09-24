@@ -1,6 +1,6 @@
 package com.rm.identity_service.dto.response;
 
- import com.rm.identity_service.enums.RoleType;
+ import com.rm.commonlibrary.enums.RoleType;
  import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import lombok.AccessLevel;

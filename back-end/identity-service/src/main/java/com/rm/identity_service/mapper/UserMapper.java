@@ -1,5 +1,6 @@
 package com.rm.identity_service.mapper;
 
+import com.rm.identity_service.dto.request.ProfileCreationRequest;
 import com.rm.identity_service.dto.request.UserCreationRequest;
 import com.rm.identity_service.dto.response.UserResponse;
 import com.rm.identity_service.entity.Role;
@@ -16,6 +17,7 @@ public interface UserMapper {
     User toUser(UserCreationRequest request);
     @Mapping(target = "roles", expression = "java(mapRoles(user.getRoles()))")
     UserResponse toUserResponse(User user);
+
     // Custom mapping logic for roles
     default Set<String> mapRoles(Set<Role> roles) {
         return roles.stream()

@@ -1,8 +1,8 @@
 package com.rm.identity_service.dto.request;
 
-import com.rm.identity_service.enums.Gender;
-import com.rm.identity_service.enums.RoleType;
-import com.rm.identity_service.enums.Status;
+import com.rm.commonlibrary.enums.Gender;
+import com.rm.commonlibrary.enums.RoleType;
+import com.rm.commonlibrary.enums.Status;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Email;
@@ -37,3 +37,4 @@ public class UserCreationRequest {
     String department;
     Status status;
 }
+

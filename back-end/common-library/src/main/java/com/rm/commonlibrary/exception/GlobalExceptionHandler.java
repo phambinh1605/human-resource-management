@@ -1,7 +1,7 @@
-package com.rm.identity_service.exception;
+package com.rm.commonlibrary.exception;
 
+import com.rm.commonlibrary.dto.response.ApiResponse;
 import com.rm.commonlibrary.enums.ErrorCode;
-import com.rm.identity_service.dto.response.ApiResponse;
 import jakarta.validation.ConstraintViolation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

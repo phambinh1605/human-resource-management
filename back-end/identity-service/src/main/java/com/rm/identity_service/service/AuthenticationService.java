@@ -5,6 +5,8 @@ import com.nimbusds.jose.crypto.MACSigner;
 import com.nimbusds.jose.crypto.MACVerifier;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
+import com.rm.commonlibrary.enums.ErrorCode;
+import com.rm.commonlibrary.exception.AppException;
 import com.rm.identity_service.dto.request.AuthenticationRequest;
 import com.rm.identity_service.dto.request.IntrospectRequest;
 import com.rm.identity_service.dto.request.LogoutRequest;
@@ -13,8 +15,6 @@ import com.rm.identity_service.dto.response.AuthenticationResponse;
 import com.rm.identity_service.dto.response.IntrospectResponse;
 import com.rm.identity_service.entity.InvalidatedToken;
 import com.rm.identity_service.entity.User;
-import com.rm.identity_service.enums.ErrorCode;
-import com.rm.identity_service.exception.AppException;
 import com.rm.identity_service.repository.InvalidatedTokenRepository;
 import com.rm.identity_service.repository.UserRepository;
 import lombok.AccessLevel;
@@ -80,6 +80,8 @@ public class AuthenticationService {
         var token = generateToken(user);
         return AuthenticationResponse.builder()
                 .token(token)
+                .username(user.getUsername())
+                .id(user.getId())
                 .isAuthenticated(true)
                 .build();
     }

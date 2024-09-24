@@ -1,14 +1,16 @@
 package com.rm.profile_service.entity;
 
-import com.rm.profile_service.enums.Gender;
-import com.rm.profile_service.enums.RoleType;
+import com.fasterxml.jackson.annotation.JsonValue;
+import com.rm.commonlibrary.enums.Gender;
+import com.rm.commonlibrary.enums.RoleType;
+import com.rm.commonlibrary.enums.Status;
+import com.rm.profile_service.configuration.RolesConverter;
+import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.neo4j.core.schema.GeneratedValue;
-import org.springframework.data.neo4j.core.schema.Id;
-import org.springframework.data.neo4j.core.schema.Node;
-import org.springframework.data.neo4j.core.schema.Property;
-import org.springframework.data.neo4j.core.support.UUIDStringGenerator;
+import lombok.experimental.FieldDefaults;
+
 import java.time.LocalDate;
+import java.util.Set;
 
 
 @Getter
@@ -16,13 +18,13 @@ import java.time.LocalDate;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Node("user_profile")
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@Entity
 public class UserProfile {
     @Id
-    @GeneratedValue(generatorClass = UUIDStringGenerator.class)
+    @GeneratedValue(strategy = GenerationType.UUID)
     String id;
 
-    @Property("userId")
     String userId;
     String username;
     String avatar;
@@ -31,8 +33,9 @@ public class UserProfile {
     String phoneNumber;
     String address;
     LocalDate dob;
-    String city;
-    RoleType role;
     String department;
-    Gender gender;
+    @Column(columnDefinition = "JSON")
+    @Convert(converter = RolesConverter.class)
+    Set<RoleType> roles;
+    Status status;
 }

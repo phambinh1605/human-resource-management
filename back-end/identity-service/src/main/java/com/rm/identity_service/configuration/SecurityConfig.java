@@ -1,5 +1,6 @@
 package com.rm.identity_service.configuration;
 
+import com.rm.commonlibrary.configuration.CustomJwtDecoder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,7 +20,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
-    private static final String[] PUBLIC_ENDPOINT = {"/register", "/role", "/auth/**"};
+    private static final String[] PUBLIC_ENDPOINT = {"/auth/**"};
     private final CustomJwtDecoder customJwtDecoder;
     //filter security
     @Bean

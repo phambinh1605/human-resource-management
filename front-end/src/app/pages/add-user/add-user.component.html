@@ -1,80 +1,144 @@
 <div class=" flex flex-col gap-4 mt-10 bg-white rounded-lg p-10 font-semibold">
-    <span class="text-lg">Thêm mới người dùng</span>
-     <div class="border-b p-2 h-12 flex items-center ">
-         <span>Trạng thái</span>
-         <input [(ngModel)] = "user.status"
-                 type="text"
-                 id="status"
-                 name="status"  class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Hoạt động"/>
-     </div>
-     <!-- <div class="border-b p-2 h-12 flex items-center ">
-         <span>Ảnh đại diện (mặc định hoặc tải ảnh lên từ thiết bị)</span>
-         <img/>
-         <input [(ngModel)] = "user.avatar"
-                 type="text"
-                 id=""
-                 name="username" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Tải lên"/>
-     </div> -->
-     <div class="border-b p-2 h-12 flex items-center ">
+    <div class=" flex justify-center">    
+        <div class="w-40 h-40 overflow-hidden relative cursor-pointer group ">
+            <img class="object-cover w-40 h-40 border-4 border-blue-500  rounded-full"
+                [src]="imageSrc ? imageSrc : defaultImage"
+            />
+            <div (click)="uploadImage()" class="absolute bottom-0 flex justify-center items-center w-full h-20 bg-black rounded-b-full opacity-0 group-hover:opacity-80 transition-opacity duration-300">
+                <p class="text-white" >Thay đổi</p>
+                <input type="file" accept="image/*" class="hidden" #fileInput (change)="onFileSelected($event)">
+            </div>
+        </div>
+    </div>
+    
+    <div class="border-b p-2 h-16 flex items-center">
+        <span class=" ">Trạng thái</span>
+        <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%] ">
+            <span *ngIf="isSubmitted && !selectedStatus" class="text-red-500 text-xs">* Vui lòng chọn trạng thái</span>
+            <p-dropdown 
+                class="custom-multi-select mr-auto font-bold mb-2"
+                styleClass="font-semibold"
+                [options]="statusList" 
+                [(ngModel)]="selectedStatus" 
+                optionLabel="label" 
+                (onChange)="onStatusChange($event)"
+                placeholder="Chọn trạng thái"
+                [ngClass]="{'border-red-500': isSubmitted && !selectedStatus}" />
+        </div>
+    </div>
+     <div class="border-b p-2 h-16 flex items-center ">
          <span>Tên đăng nhập</span>
-         <input [(ngModel)] = "user.username"
+         <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%]">
+            <span *ngIf="isSubmitted && !user.username" class="text-red-500 text-xs">* Vui lòng nhập tên đăng nhập</span>
+            <input [(ngModel)] = "user.username"   
                  type="text"
                  id="username"
-                 name="username" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập tên đăng nhập"/>
+                 name="username" 
+                 class="border h-10 rounded-lg" 
+                 placeholder="Nhập tên đăng nhập"
+                 [ngClass]="{'border-red-500': isSubmitted && !user.username}"/>
+         </div>
      </div>
-     <div class="border-b p-2 h-12 flex items-center ">
+     <div class="border-b p-2 h-16 flex items-center ">
          <span>Mật khẩu</span>
-         <input [(ngModel)] = "user.password"
-                 type="text"
-                 id="password"
-                 name="password" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập mật khẩu"/>
+         <div class="flex flex-col rounded-lg ml-auto w-[60%]">
+            <span *ngIf="isSubmitted && !user.password" class="text-red-500 text-xs">* Vui lòng nhập mật khẩu</span>
+            <input [(ngModel)] = "user.password"
+                    type="password"
+                    id="password"
+                    name="password" 
+                    class="border h-10 rounded-lg" 
+                    placeholder="Nhập mật khẩu"
+                    [ngClass]="{'border-red-500': isSubmitted && !user.password}"/>
+         </div>
+         
      </div>
-     <!-- <div class="border-b p-2 h-12 flex items-center ">
+     <div class="border-b p-2 h-16 flex items-center ">
          <span>Nhập lại mật khẩu</span>
-         <input [(ngModel)] = "username"
-                 type="text"
-                 id="username"
-                 name="username" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập lại mật khẩu"/>
-     </div> -->
-     <div class="border-b p-2 h-12 flex items-center ">
+         <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%]">
+            <span *ngIf="isSubmitted && (!confirmPassword || confirmPassword !== user.password)" class="text-red-500 text-xs">* Vui lòng nhập lại mật khẩu</span>
+            <input 
+                type="password"
+                class="border h-10 rounded-lg" 
+                placeholder="Nhập lại mật khẩu"
+                [(ngModel)]="confirmPassword"
+                [ngClass]="{'border-red-500': isSubmitted && (!confirmPassword || confirmPassword !== user.password)}"/>
+         </div>
+     </div>
+     <div class="border-b p-2 h-16 flex items-center ">
          <span>Họ và tên</span>
-         <input [(ngModel)] = "user.fullName"
+         <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%]">
+            <span *ngIf="isSubmitted && !user.fullName" class="text-red-500 text-xs">* Vui lòng nhập họ và tên</span>
+            <input [(ngModel)] = "user.fullName"
                  type="text"
                  id="fullName"
-                 name="fullName" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập họ và tên"/>
+                 name="fullName" 
+                 class="border h-10 rounded-lg" 
+                 placeholder="Nhập họ và tên"
+                 [ngClass]="{'border-red-500': isSubmitted && !user.fullName}"
+                 />
+         </div>
      </div>
-     <div class="border-b p-2 h-12 flex items-center ">
+     <div class="border-b p-2 h-16 flex items-center ">
          <span>Số điện thoại</span>
-         <input [(ngModel)] = "user.phoneNumber"
+         <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%]">
+            <span *ngIf="isSubmitted && !user.phoneNumber" class="text-red-500 text-xs">* Vui lòng nhập số điện thoại</span>
+            <input [(ngModel)] = "user.phoneNumber"
                  type="text"
                  id="phoneNumber"
-                 name="phoneNumber" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập số điện thoại"/>
+                 name="phoneNumber" 
+                 class="border h-10 rounded-lg" 
+                 placeholder="Nhập số điện thoại"
+                 [ngClass]="{'border-red-500': isSubmitted && !user.phoneNumber}"/>
+         </div>
      </div>
-     <div class="border-b p-2 h-12 flex items-center ">
+     <div class="border-b p-2 h-16 flex items-center ">
          <span>Email</span>
-         <input [(ngModel)] = "user.email"
+         <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%]">
+            <span *ngIf="isSubmitted && !user.email" class="text-red-500 text-xs">* Vui lòng nhập email</span>
+            <input [(ngModel)] = "user.email"
                  type="text"
                  id="email"
-                 name="email" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Nhập email"/>
+                 name="email" 
+                 class="border h-10 rounded-lg" 
+                 placeholder="Nhập email"
+                 [ngClass]="{'border-red-500': isSubmitted && !user.email}"/>
+         </div>
      </div>
-     <div class="border-b p-2 h-12 flex items-center ">
+     <div class="border-b p-2 h-16 flex items-center ">
          <span>Phòng ban</span>
-         <input [(ngModel)] = "user.departments"
+         <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%]">
+            <span *ngIf="isSubmitted && !user.department" class="text-red-500 text-xs">* Vui lòng chọn phòng ban</span>
+            <input [(ngModel)] = "user.department"
                  type="text"
-                 id="departments"
-                 name="departments" class="border h-10 w-[60%] rounded-lg ml-auto" placeholder="Chọn phòng ban"/>
+                 id="department"
+                 name="department" 
+                 class="border h-10 rounded-lg" 
+                 placeholder="Chọn phòng ban"
+                 [ngClass]="{'border-red-500': isSubmitted && !user.department}"/>
+         </div>
      </div>
-     <!-- <div class="border-b p-2 h-12 flex items-center">
-         <span>Vai trò</span>
-         <select [(ngModel)]="user.roles[0]" class="border h-10 w-[60%] rounded-lg ml-auto">
-           <option *ngFor="let role of rolesList" [value]="role">{{ role }}</option>
-         </select>
-       </div> -->
-     
+    <div class=" p-2 h-12 flex items-center ">
+            <span>Vai trò</span>
+            <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%]">
+                <span *ngIf="isSubmitted && (!selectedRoles || selectedRoles.length === 0)" class="text-red-500 text-xs">* Vui lòng chọn vai trò</span>
+                <p-multiSelect 
+                styleClass="rounded-lg font-semibold border-blue-500 h-10 mb-2 text-center w-[400px]"
+                class="custom-multi-select text-blue-500 font-semibold"
+                placeholder="Chọn vai trò" 
+                [options]="rolesList"
+                [(ngModel)]="selectedRoles" 
+                [showClear]="true" 
+                filter="false"
+                (onChange)="onRoleChange($event)"
+                [ngClass]="{'border-red-500': isSubmitted && (!selectedRoles || selectedRoles.length === 0)}" />  
+            </div>
+    </div>
+    
+   
      <div class="border p-2 h-14 flex items-center justify-between ">
-         <app-button [icon_name]="'bx-exit'" [text] = "'Thoát'"></app-button>
-         <app-button [icon_name]="'bx-log-out-circle'" [text] = "'Lưu và thoát'"></app-button>
-         <app-button [icon_name]="'bx-book-add'" [text] = "'Lưu và tạo người dùng khác'"></app-button>
+         <app-button  [icon_name]="'pi pi-times'" [text] = "'Thoát'"></app-button>
+         <app-button (click)="handleAddUser(isGoBack = true)" [icon_name]="'pi pi-save'" [text] = "'Lưu và thoát'"></app-button>
+         <app-button (click)="handleAddUser(isGoBack = false)" [icon_name]="'pi pi-plus'" [text] = "'Lưu và tạo người dùng khác'"></app-button>
      </div>
  </div>
- 

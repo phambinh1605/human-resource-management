@@ -1,4 +1,4 @@
-package com.rm.identity_service.exception;
+package com.rm.commonlibrary.exception;
 
 
 import com.rm.commonlibrary.enums.ErrorCode;

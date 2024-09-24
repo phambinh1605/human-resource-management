@@ -1,12 +1,11 @@
 package com.rm.identity_service.controller;
 
 import com.nimbusds.jose.JOSEException;
-import com.nimbusds.jose.KeyLengthException;
+import com.rm.commonlibrary.dto.response.ApiResponse;
 import com.rm.identity_service.dto.request.AuthenticationRequest;
 import com.rm.identity_service.dto.request.IntrospectRequest;
 import com.rm.identity_service.dto.request.LogoutRequest;
 import com.rm.identity_service.dto.request.RefreshRequest;
-import com.rm.identity_service.dto.response.ApiResponse;
 import com.rm.identity_service.dto.response.AuthenticationResponse;
 import com.rm.identity_service.dto.response.IntrospectResponse;
 import com.rm.identity_service.service.AuthenticationService;

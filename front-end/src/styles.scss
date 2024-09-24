@@ -3,3 +3,42 @@
 @import 'tailwindcss/utilities';
 @import 'boxicons';
 @import "primeicons/primeicons.css";
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+
+body {
+    overflow: hidden; /* Hide scrollbars */
+    // font-family: "Poppins", sans-serif;
+    // font-optical-sizing: auto;
+    // font-weight: 400;
+    // font-style: normal;
+    // font-variation-settings:
+    // "wdth" 100;
+    
+}
+body input:enabled:focus{
+    box-shadow: unset !important;
+    border-color: unset !important;
+  }
+
+// <uniquifier>: Use a unique and descriptive class name
+// <weight>: Use a value from 300 to 800
+// .custom-dropdown  {
+//     font-size: 4px; /* Applies to all dropdowns */
+// }
+// .p-dropdown-label {
+//     font-size: 12px; /* Font size for the selected label */
+// }
+
+// .p-dropdown-item {
+//     font-size: 12px;
+// }
+.b-sch-event-wrap:not(.b-milestone-wrap).b-active .b-sch-event {
+    outline: 0.3em solid #f44336;
+    outline-offset: 3px;
+}
+
+
+
+
+

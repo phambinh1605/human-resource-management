@@ -1,0 +1,23 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.example</groupId>
+    <artifactId>backend</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>common-library</module>
+        <module>identity-service</module>
+        <module>eureka-server</module>
+        <module>api-gateway</module>
+        <module>profile-service</module>
+        <module>project-service</module>
+        <module>work-service</module>
+        <!-- Add other modules here -->
+    </modules>
+
+
+</project>

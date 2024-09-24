@@ -1,4 +1,6 @@
-package com.rm.identity_service.enums;
+package com.rm.commonlibrary.enums;
+
+import java.io.Serializable;
 
 public enum RoleType {
     EMPLOYEE,

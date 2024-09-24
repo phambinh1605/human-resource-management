@@ -10,5 +10,7 @@ import lombok.experimental.FieldDefaults;
 
 public class AuthenticationResponse {
     String token;
+    String id;
+    String username;
     boolean isAuthenticated;
 }

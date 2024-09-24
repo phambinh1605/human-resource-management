@@ -1,4 +1,4 @@
-package com.rm.identity_service.enums;
+package com.rm.commonlibrary.enums;
 
 public enum Department {
     SOLUTION,

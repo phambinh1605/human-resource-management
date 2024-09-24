@@ -1,10 +1,11 @@
 export interface User {
-    username : String,
-    password : String,
-    fullName : String,
-    email : String,
-    phoneNumber : String,
-    roles: String[],
-    departments : String [],
-    status: String
+    username : string,
+    password : string,
+    fullName : string,
+    avatar : string,
+    email : string,
+    phoneNumber : string,
+    roles: string[],
+    department : string ,
+    status: string
 }

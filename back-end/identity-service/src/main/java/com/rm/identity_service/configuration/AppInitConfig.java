@@ -1,8 +1,10 @@
 package com.rm.identity_service.configuration;
 
+import com.rm.commonlibrary.enums.ErrorCode;
+import com.rm.commonlibrary.enums.RoleType;
+import com.rm.commonlibrary.exception.AppException;
 import com.rm.identity_service.entity.Role;
 import com.rm.identity_service.entity.User;
-import com.rm.identity_service.enums.RoleType;
 import com.rm.identity_service.repository.RoleRepository;
 import com.rm.identity_service.repository.UserRepository;
 import lombok.AccessLevel;
@@ -13,8 +15,11 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.Optional;
 import java.util.Set;
 
 
@@ -26,7 +31,7 @@ public class AppInitConfig {
     RoleRepository roleRepository;
     UserRepository userRepository;
     PasswordEncoder passwordEncoder;
-    static String ADMIN_USERNAME = "revoadmin";
+    static String ADMIN_USERNAME = "admin";
     static String ADMIN_PASSWORD = "revotech";
 
     //Init set of roles to the database if it hasn't been done yet
@@ -35,6 +40,7 @@ public class AppInitConfig {
             prefix = "spring",
             value = "datasource.driverClassName",
             havingValue = "com.mysql.cj.jdbc.Driver")
+    @Order(Ordered.HIGHEST_PRECEDENCE)
     ApplicationRunner createRolesSet() {
         return args -> {
             for (RoleType roleType : RoleType.values()) {
@@ -59,10 +65,13 @@ public class AppInitConfig {
             //check if the default admin exist
             if (userRepository.findByUsername(ADMIN_USERNAME).isEmpty()) {
                 User admin = new User();
-                Role adminRole = roleRepository.findByRoleType(RoleType.ADMIN);
+                Role adminRole = roleRepository.findByRoleType(RoleType.ADMIN)
+                        .orElseThrow(() -> new AppException(ErrorCode.ROLE_NOT_FOUND));
+                //set admin account details
                 admin.setUsername(ADMIN_USERNAME);
                 admin.setPassword(passwordEncoder.encode(ADMIN_PASSWORD));
                 admin.setRoles(Set.of(adminRole));
+
                 userRepository.save(admin);
                 log.info("Admin account created, change password now!");
             }

@@ -1,0 +1,136 @@
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import {DropdownModule} from 'primeng/dropdown';
+import {CalendarModule} from 'primeng/calendar';
+import { ApiService } from '../../services/api/api.service';
+import { Project } from '../../models/project.model';
+import { CommonModule, DatePipe } from '@angular/common';
+import { Profile } from '../../models/profile.model';
+import { MessageService } from 'primeng/api';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { ModalComponent } from '../../components/modal/modal.component';
+import { animate, style, transition, trigger } from '@angular/animations';
+@Component({
+  selector: 'app-add-project',
+  standalone: true,
+  imports: [
+    DropdownModule,
+    CalendarModule,
+    FormsModule,
+    DatePipe,
+    CommonModule, 
+    ModalComponent
+  ],
+  providers: [DatePipe, MessageService],
+  templateUrl: './add-project.component.html',
+  styleUrl: './add-project.component.scss',
+  animations: [
+    trigger('fadeInOut', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateY(100%)' }),
+        animate('200ms', style({ opacity: 1, transform: 'translateY(0)' }))
+      ]),
+      transition(':leave', [
+        animate('200ms', style({ opacity: 0, transform: 'translateY(100%)' }))
+      ])
+    ])
+  ]
+})
+
+export class AddProjectComponent implements OnInit{
+ 
+  startDate: Date = new Date();
+  project = {} as Project;
+  pmData: Profile[] = [];
+  pmOptions: { label: string; value: string }[] = [];
+  status: string = 'ONLINE';
+  statusOptions: { label: string; value: string }[] = [
+    { label: 'Đang hoạt động', value: 'ONLINE' },
+    { label: 'Ngừng hoạt động', value: 'OFFLINE' }
+  ];
+  pmId: string = '';
+  isModalOpen: boolean = false;
+  profiles: Profile[] = [];
+  checkedProfiles: Profile[] = [];
+
+  constructor(
+    private apiService: ApiService,
+    private datePipe: DatePipe,
+    private messageService: MessageService,
+    private router: Router,
+    private location: Location,
+  ) {}
+
+
+
+  token = localStorage.getItem('token') || ''
+
+  ngOnInit(): void {
+    this.project.status = this.status;
+    this.fetchProfiles();
+  }
+
+  fetchProfiles(): void {
+    this.apiService.getProfiles(this.token, 1, 1000).subscribe({
+      next: (res: any) => {
+        if (res && res.result && Array.isArray(res.result.data)) {
+          this.profiles = res.result.data;
+          this.pmData = res?.result?.data.filter((profile: any) => profile.roles.includes('PM'));
+          this.pmOptions = this.pmData.map((profile: any) => ({ label: profile.fullName, value: profile.userId }));
+        } else {
+          console.error('Unexpected API response structure:', res);
+        }
+      },
+      error: (err) => {
+        console.error('Error fetching profiles:', err);
+      }
+    })
+  }
+
+  onFilterChange(): void {
+    const token = localStorage.getItem('token')
+  }
+
+  onStatusChange(event: any): void {
+    this.project.status = event.value
+  }
+
+  handleSubmit(): void {
+    const formattedDate = this.datePipe.transform(this.startDate, 'dd/MM/yyyy') || '';
+    this.project.startDate = formattedDate;
+    this.project.employeeIds = this.checkedProfiles.map(profile => profile.userId)
+    this.apiService.addProject(this.token, this.project)
+    .subscribe((res : any) => {
+      this.location.back()
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Success',
+        detail: 'Thêm dự án thành công'
+      });
+    })
+  }
+
+  selectProfile(profile: Profile): void {
+  }
+
+
+  showCheckedProfiles(profiles: Profile[]): void {
+    this.checkedProfiles = profiles
+  }
+
+   openModal(): void {
+    this.isModalOpen = true;
+  }
+
+
+  closeModal(): void {
+    this.isModalOpen = false;
+  }
+
+  getEmployeeDisplay(): string {
+    return this.checkedProfiles.length === 0 
+      ? 'Thêm nhân viên' 
+      : this.checkedProfiles.map(profile => profile.fullName).join(', ');
+  }
+}

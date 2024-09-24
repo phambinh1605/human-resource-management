@@ -1,4 +1,4 @@
-package com.rm.identity_service.enums;
+package com.rm.commonlibrary.enums;
 
 
 import lombok.Getter;
@@ -14,8 +14,9 @@ public enum ErrorCode {
     PASSWORD_INVALID(1004, "Password must be at least {min} characters!", HttpStatus.BAD_REQUEST),
     USER_NOT_FOUND(1005, "User not found!", HttpStatus.NOT_FOUND),
     UNAUTHENTICATED(1006, "Unauthenticated! Password or username may incorrect", HttpStatus.UNAUTHORIZED),
-    UNAUTHORIZED(1007, "You do not have access permission!", HttpStatus.FORBIDDEN);
-
+    UNAUTHORIZED(1007, "You do not have access permission!", HttpStatus.FORBIDDEN),
+    ROLE_NOT_FOUND(1008, "Cannot found the role", HttpStatus.BAD_REQUEST),
+    PROJECT_NOT_FOUND(1009, "Cannot found project", HttpStatus.BAD_REQUEST);
     ErrorCode(int code, String message, HttpStatusCode httpStatusCode){
         this.code = code;
         this.message = message;

@@ -2,10 +2,15 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/gateway/api-gateway/api-gateway.iml" filepath="$PROJECT_DIR$/gateway/api-gateway/api-gateway.iml" />
-      <module fileurl="file://$PROJECT_DIR$/gateway/eureka-server/eureka-server.iml" filepath="$PROJECT_DIR$/gateway/eureka-server/eureka-server.iml" />
-      <module fileurl="file://$PROJECT_DIR$/gateway/identity-service/identity-service.iml" filepath="$PROJECT_DIR$/gateway/identity-service/identity-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end/api-gateway/api-gateway.iml" filepath="$PROJECT_DIR$/back-end/api-gateway/api-gateway.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end/backend.iml" filepath="$PROJECT_DIR$/back-end/backend.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end/common-library/common-library.iml" filepath="$PROJECT_DIR$/back-end/common-library/common-library.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end/eureka-server/eureka-server.iml" filepath="$PROJECT_DIR$/back-end/eureka-server/eureka-server.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end/identity-service/identity-service.iml" filepath="$PROJECT_DIR$/back-end/identity-service/identity-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end/profile-service/profile-service.iml" filepath="$PROJECT_DIR$/back-end/profile-service/profile-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end/project-service/project-service.iml" filepath="$PROJECT_DIR$/back-end/project-service/project-service.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/resource_management.iml" filepath="$PROJECT_DIR$/.idea/resource_management.iml" />
+      <module fileurl="file://$PROJECT_DIR$/back-end/work-service/work-service.iml" filepath="$PROJECT_DIR$/back-end/work-service/work-service.iml" />
     </modules>
   </component>
 </project>

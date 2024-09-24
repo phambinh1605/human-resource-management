@@ -1,0 +1,33 @@
+::ng-deep .custom-paginator {
+    
+    .p-paginator-page.p-highlight {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+    }   
+
+
+    
+    .p-paginator-rpp-options {
+        background-color: #007bff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    
+        &:focus {
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+    
+        .p-dropdown-label {
+          color: #fff;
+        }
+    
+        .p-dropdown-trigger {
+          background-color: #007bff;
+          color: #fff;
+        }
+    }
+}
+
+
+
