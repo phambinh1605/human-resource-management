@@ -31,13 +31,13 @@ public class DepartmentController {
         return ResponseUtils.getResponseEntity(result);
     }
 
-    @PutMapping(value = "/v1/department/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @DeleteMapping(value = "/v1/department/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> delete(@PathVariable String id) {
         Object result = departmentService.delete(id);
         return ResponseUtils.getResponseEntity(result);
     }
 
-    @DeleteMapping(value = "/v1/department/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PutMapping(value = "/v1/department/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> update(@PathVariable String id, @RequestBody DepartmentDTO payload) {
         Object result = departmentService.update(id, payload);
         return ResponseUtils.getResponseEntity(result);
