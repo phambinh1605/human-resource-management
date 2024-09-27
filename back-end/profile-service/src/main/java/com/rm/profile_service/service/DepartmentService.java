@@ -1,56 +1,124 @@
 package com.rm.profile_service.service;
-
-
-import com.rm.commonlibrary.enums.ErrorCode;
-import com.rm.commonlibrary.exception.AppException;
-import com.rm.profile_service.dto.request.DepartmentRequest;
-import com.rm.profile_service.dto.response.DepartmentResponse;
+import com.rm.profile_service.dto.DepartmentDTO;
 import com.rm.profile_service.entity.Department;
-import com.rm.profile_service.mapper.DepartmentMapper;
+import com.rm.profile_service.entity.DepartmentMember;
+import com.rm.profile_service.repository.DepartmentMemberRepository;
 import com.rm.profile_service.repository.DepartmentRepository;
-import jakarta.transaction.Transactional;
+import com.rm.profile_service.utils.ErrorApp;
+import com.rm.profile_service.utils.Exceptions.CustomException;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.slf4j.Slf4j;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@Slf4j
 public class DepartmentService {
-    DepartmentMapper departmentMapper;
-    DepartmentRepository departmentRepository;
 
-    public DepartmentResponse createDepartment(DepartmentRequest request) {
-        Department department = this.departmentMapper.toDepartment(request);
-        Department parentDepartment;
-        if(request.getParentDepartmentId() != null) {
-            parentDepartment = this.departmentRepository.findById(request.getParentDepartmentId())
-                    .orElseThrow(() -> new AppException(ErrorCode.DEPARTMENT_NOT_FOUND));
-            department.setParentDepartment(parentDepartment);
+    final DepartmentRepository departmentRepository;
+    final DepartmentMemberRepository departmentMemberRepository;
+    final ModelMapper modelMapper;
+
+    public Department create(DepartmentDTO payload) {
+        var departmentTemp = modelMapper.map(payload, Department.class);
+        departmentTemp.setId(UUID.randomUUID().toString());
+        if (payload.getMemberIds() != null) {
+            createMember(departmentTemp.getId(), payload.getMemberIds());
         }
-        return this.departmentMapper.toDepartmentResponse((this.departmentRepository.save(department)));
+        return departmentRepository.save(departmentTemp);
     }
 
-    @Transactional
-    public void deleteDepartment(String id) {
-        Department department = this.departmentRepository.findById(id)
-                .orElseThrow(() -> new AppException(ErrorCode.DEPARTMENT_NOT_FOUND));
-        List<Department> childDepartments = this.departmentRepository.findAllByParentDepartment(department);
-        for (Department child : childDepartments) {
-            child.setParentDepartment(null);  // Set the parent department to null
-            departmentRepository.save(child); // Update the child department in the database
+    public Department update(String id, DepartmentDTO payload) {
+        Department existingDepartment = departmentRepository.findById(id)
+                .orElseThrow(() -> new CustomException("Department not found"));
+
+        modelMapper.map(payload, existingDepartment);
+        if (payload.getMemberIds() != null) {
+            updateMembers(id, payload.getMemberIds());
         }
-        // Now delete the parent department
-        departmentRepository.delete(department);
+        return departmentRepository.save(existingDepartment);
     }
 
-    public List<DepartmentResponse> getDepartmentList() {
-        List<Department> departments = this.departmentRepository.findAll();
-        return departments.stream().map(this.departmentMapper::toDepartmentResponse).collect(Collectors.toList());
+    public Department findById(String id) {
+        Department department = departmentRepository.findById(id).orElseThrow(() -> new CustomException(ErrorApp.NOT_FOUND));
+        department.setDepartmentMembers(departmentMemberRepository.findAllByDepartmentIdAndUsed(department.getId(), department.getUsed()));
+        return department;
+    }
+
+
+    private void updateMembers(String departmentId, List<String> newMemberIds) {
+        List<DepartmentMember> currentMembers = departmentMemberRepository.findByDepartmentId(departmentId);
+
+        List<String> currentMemberIds = currentMembers.stream()
+                .map(DepartmentMember::getMemberId)
+                .toList();
+
+        List<DepartmentMember> membersToDelete = currentMembers.stream()
+                .filter(member -> !newMemberIds.contains(member.getMemberId()))
+                .collect(Collectors.toList());
+        departmentMemberRepository.deleteAll(membersToDelete);
+
+        List<String> membersToAdd = newMemberIds.stream()
+                .filter(memberId -> !currentMemberIds.contains(memberId))
+                .toList();
+
+        if (!membersToAdd.isEmpty()) {
+            List<DepartmentMember> departmentMembers = membersToAdd.stream()
+                    .map(memberId -> {
+                        DepartmentMember departmentMember = new DepartmentMember();
+                        departmentMember.setMemberId(memberId);
+                        departmentMember.setDepartmentId(departmentId);
+                        departmentMember.setId(UUID.randomUUID().toString());
+                        return departmentMember;
+                    })
+                    .collect(Collectors.toList());
+
+            departmentMemberRepository.saveAll(departmentMembers);
+        }
+    }
+
+
+    private void createMember(String id, List<String> getMemberIds) {
+        if (getMemberIds != null) {
+            List<DepartmentMember> departmentMembers = getMemberIds.stream()
+                    .map(memId -> {
+                        DepartmentMember departmentMember = new DepartmentMember();
+                        departmentMember.setMemberId(memId);
+                        return departmentMember;
+                    })
+                    .collect(Collectors.toList());
+            departmentMembers.forEach(item -> {
+                        item.setId(UUID.randomUUID().toString());
+                        item.setDepartmentId(id);
+                    }
+            );
+            departmentMemberRepository.saveAll(departmentMembers);
+        }
+    }
+
+    public Department delete(String id) {
+        Department department = departmentRepository.findById(id).orElseThrow(() -> new CustomException(ErrorApp.NOT_FOUND));
+        if (department.getUsed().equals(0)) {
+            throw new CustomException("Already deleted");
+        }
+        deleteByDepartment(department);
+        department.setUsed(0);
+        return departmentRepository.save(department);
+    }
+
+    public void deleteByDepartment(Department department) {
+        departmentMemberRepository.findAllByDepartmentIdAndUsed(department.getId(), department.getUsed()).forEach(entity -> {
+            if (entity.getUsed().equals(0)) {
+                throw new CustomException("Already deleted");
+            }
+            entity.setUsed(0);
+            departmentMemberRepository.save(entity);
+        });
     }
 }

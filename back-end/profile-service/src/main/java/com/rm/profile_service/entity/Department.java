@@ -1,5 +1,6 @@
 package com.rm.profile_service.entity;
 
+<<<<<<< HEAD
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
@@ -9,7 +10,14 @@ import lombok.experimental.FieldDefaults;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+=======
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Transient;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 
+import java.util.List;
 @Getter
 @Setter
 @Builder
@@ -17,19 +25,15 @@ import java.util.Set;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Entity
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-public class Department {
+public class Department extends BaseEntity{
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     String id;
+
     String departmentName;
 
-    @ManyToOne(fetch =  FetchType.LAZY)
-    @JoinColumn(name = "parent_department_id")
-    Department parentDepartment;
+    String parentDepartmentId;
 
-    @ElementCollection
-    @CollectionTable(name = "department_member", joinColumns = @JoinColumn(name = "department_id"))
-    @Column(name = "member_id")
-    private Set<String> userIds = new HashSet<>(); // Store user IDs as strings
+    @Transient
+    List<DepartmentMember> departmentMembers;
+
 }

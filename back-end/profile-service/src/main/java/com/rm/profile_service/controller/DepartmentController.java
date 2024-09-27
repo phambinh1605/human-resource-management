@@ -1,45 +1,45 @@
 package com.rm.profile_service.controller;
 
-import com.rm.commonlibrary.dto.response.ApiResponse;
-import com.rm.profile_service.dto.request.DepartmentRequest;
-import com.rm.profile_service.dto.response.DepartmentResponse;
+import com.rm.profile_service.dto.DepartmentDTO;
 import com.rm.profile_service.service.DepartmentService;
+import com.rm.profile_service.utils.Constants;
+import com.rm.profile_service.utils.ResponseUtils;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@RequestMapping(Constants.REQUEST_MAPPING_PREFIX)
 public class DepartmentController {
-    DepartmentService departmentService;
-    @PostMapping("new-department")
-    ApiResponse<DepartmentResponse> createDepartment(@RequestBody DepartmentRequest request){
-        return ApiResponse.<DepartmentResponse>builder()
-                .message("Create new department success")
-                .result(this.departmentService.createDepartment(request))
-                .build();
+
+    final DepartmentService departmentService;
+
+    @GetMapping(value = "/v1/department", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> findById(@RequestParam String id) {
+        Object result = departmentService.findById(id);
+        return ResponseUtils.getResponseEntity(result);
     }
 
-    @GetMapping("/department-list")
-    ApiResponse<List<DepartmentResponse>> getAllDepartments() {
-        return ApiResponse.<List<DepartmentResponse>>builder()
-                .result(this.departmentService.getDepartmentList())
-                .build();
+    @PostMapping(value = "/v1/department", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> create(@RequestBody DepartmentDTO payload) {
+        Object result = departmentService.create(payload);
+        return ResponseUtils.getResponseEntity(result);
     }
 
-    @DeleteMapping("/delete-department/{id}")
-    ApiResponse<Void> deleteDepartmentById(@PathVariable String id) {
-        this.departmentService.deleteDepartment(id);
-        return ApiResponse.<Void>builder()
-                .message("Delete department success")
-                .build();
+    @DeleteMapping(value = "/v1/department/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> delete(@PathVariable String id) {
+        Object result = departmentService.delete(id);
+        return ResponseUtils.getResponseEntity(result);
     }
 
+    @PutMapping(value = "/v1/department/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> update(@PathVariable String id, @RequestBody DepartmentDTO payload) {
+        Object result = departmentService.update(id, payload);
+        return ResponseUtils.getResponseEntity(result);
+    }
 }
