@@ -1,5 +1,5 @@
 package com.rm.commonlibrary.enums;
 
-public enum Status {
+public enum UserStatus {
     ONLINE, OFFLINE
 }

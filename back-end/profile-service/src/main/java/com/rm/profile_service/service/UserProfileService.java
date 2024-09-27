@@ -113,7 +113,7 @@ public class UserProfileService {
     //delete profile
     public void deleteProfile(String userId) {
         var profile = this.userProfileRepository.getUserProfileByUserId(userId)
-                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+                .orElseThrow(() -> new AppException(ErrorCode.PROFILE_NOT_FOUND));
         String avatar = profile.getAvatar();
         this.uploadService.handleDeleteAvatar(avatar);
         this.userProfileRepository.delete(profile);

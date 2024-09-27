@@ -1,5 +1,6 @@
 package com.rm.identity_service.entity;
 
+import com.rm.commonlibrary.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -15,6 +16,7 @@ import java.util.Set;
 public class User {
     @Id()
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false, name = "id")
     String id;
     String username;
     String password;
@@ -25,7 +27,8 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
-//    @Column(columnDefinition = "JSON")
-//    @Convert(converter = RolesConverter.class)
     Set<Role> roles;
+    @Column(name = "userStatus")
+    UserStatus userStatus;
+
 }

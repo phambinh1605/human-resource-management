@@ -1,6 +1,6 @@
 package com.rm.project_service.dto.request;
 
-import com.rm.commonlibrary.enums.Status;
+import com.rm.commonlibrary.enums.UserStatus;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,7 +17,7 @@ public class ProjectCreationRequest {
     String projectCode;
     String pmId;
     Set<String> employeeIds;
-    Status status;
+    UserStatus status;
     String description;
     String startDate;
 }

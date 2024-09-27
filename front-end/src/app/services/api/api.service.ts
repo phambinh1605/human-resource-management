@@ -6,6 +6,7 @@ import {CONFIG, API_PATH} from '../../utils/api-path'
 import { User } from '../../models/user.model';
 import { Project } from '../../models/project.model';
 import { Work } from '../../models/work.model';
+import { Department } from '../../models/department.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -100,5 +101,17 @@ export class ApiService {
   deleteWorks(token: String, workIds: string[]) : Observable<Work> {
     const headers = this.createHeaders(token)
     return this.http.delete<Work>(CONFIG.GATEWAY+API_PATH.DELETE_WORK, {headers, body: workIds})
+  }
+
+  //get departments 
+  getDepartments(token: String) : Observable<Department[]> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Department[]>(CONFIG.GATEWAY+API_PATH.DEPARTMENTS, {headers})
+  }
+
+  //detele department by id
+  deleteDepartment(token: String, deptId: number) : Observable<Department> {
+    const headers = this.createHeaders(token)
+    return this.http.delete<Department>(CONFIG.GATEWAY+API_PATH.DELETE_DEPARTMENT+`/${deptId}`, {headers})
   }
 }

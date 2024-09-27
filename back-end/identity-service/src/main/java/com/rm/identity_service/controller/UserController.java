@@ -30,7 +30,6 @@ public class UserController {
     public ApiResponse<UserResponse> createUser(
             @RequestPart("request") String request,
             @RequestPart(value = "avatar", required = false) MultipartFile file) throws JsonProcessingException {
-
             // Convert JSON string to UserCreationRequest object
             UserCreationRequest userCreationRequest = objectMapper.readValue(request, UserCreationRequest.class);
             // Call the service to create the user
@@ -55,8 +54,6 @@ public class UserController {
                 .message("Delete user success")
                 .build();
     }
-
-
     @PatchMapping("/edit/{userId}")
     public ApiResponse<UserResponse> editUser(@PathVariable String userId, @RequestBody UserCreationRequest request) throws JsonProcessingException {
         return ApiResponse.<UserResponse>builder()

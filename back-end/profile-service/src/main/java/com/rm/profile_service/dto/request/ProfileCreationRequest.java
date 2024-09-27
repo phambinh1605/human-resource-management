@@ -1,11 +1,8 @@
 package com.rm.profile_service.dto.request;
 
 
-import com.rm.commonlibrary.enums.Gender;
 import com.rm.commonlibrary.enums.RoleType;
-import com.rm.commonlibrary.enums.Status;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import com.rm.commonlibrary.enums.UserStatus;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,5 +26,4 @@ public class ProfileCreationRequest {
     String avatar;
     LocalDate dob;
     String department;
-    Status status;
 }

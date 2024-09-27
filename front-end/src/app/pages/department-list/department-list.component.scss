@@ -1,0 +1,17 @@
+.department-tree, .department-tree ul {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+.department-tree {
+  font-family: Arial, sans-serif;
+}
+
+.department-node {
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+}
+
+
+

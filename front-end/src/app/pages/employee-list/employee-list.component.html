@@ -42,17 +42,17 @@
             </thead>
             <tbody class="">
                 <tr class="mt-2" *ngFor="let profile of profiles">
-                    <td class="p-2  ml-auto border text-blue-500 cursor-pointer hover:underline"
+                    <td class="p-2 ml-auto border text-blue-500 cursor-pointer hover:underline"
                         (click)="viewProfile(profile.userId)"
                     >{{ profile.fullName}}</td>
-                    <td class="p-2  ml-auto border">{{ profile.email }}</td>
-                    <td class="p-2  ml-auto border">{{ profile.phoneNumber }}</td>
-                    <td class="p-2  ml-auto border">{{ profile.department }}</td>
-                    <td class="p-2  ml-auto border">{{ profile.roles?.join(', ') || 'N/A'}}</td>
-                    <td class="p-2  ml-auto border font-semibold"
+                    <td class="p-2 ml-auto border">{{ profile.email }}</td>
+                    <td class="p-2 ml-auto border">{{ profile.phoneNumber }}</td>
+                    <td class="p-2 ml-auto border">{{ profile.department }}</td>
+                    <td class="p-2 ml-auto border">{{ profile.roles.join(', ') || 'N/A'}}</td>
+                    <td class="p-2 ml-auto border font-semibold"
                     [ngClass]="{'text-green-500': profile.status === 'ONLINE', 'text-red-500': profile.status === 'OFFLINE'}"
                     >{{ profile.status}}</td>
-                    <td class="p-2  ml-auto border flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
+                    <td class="p-2 ml-auto border flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
                         <i class='text-2xl cursor-pointer bx bx-edit-alt cursor-pointer hover:text-blue-500' (click)="editProfile(profile)"></i>
                         <i *ngIf="profile.status === 'ONLINE'" class="text-2xl cursor-pointer bx bx-lock-alt hover:text-red-500"
                             (click)="changeStatus(profile, 'OFFLINE')"

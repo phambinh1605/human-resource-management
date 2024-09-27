@@ -1,16 +1,12 @@
 package com.rm.project_service.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.rm.commonlibrary.enums.Status;
-import com.rm.project_service.utils.LocalDateDeserializer;
+import com.rm.commonlibrary.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -33,7 +29,7 @@ public class Project {
     @CollectionTable(name="project_employee", joinColumns = @JoinColumn(name = "project_id"))
     Set<String> employeeIds = new HashSet<>();
     @Enumerated(EnumType.STRING)
-    Status status;
+    UserStatus userStatus;
     String description;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     LocalDate startDate;

@@ -1,8 +1,7 @@
 package com.rm.profile_service.service;
 
 
-import com.rm.commonlibrary.enums.RoleType;
-import com.rm.commonlibrary.enums.Status;
+import com.rm.commonlibrary.enums.UserStatus;
 import com.rm.profile_service.entity.UserProfile;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -62,14 +61,14 @@ public class SpecificationService {
             if (status == null || status.isEmpty()) {
                 return criteriaBuilder.conjunction(); // No filter if status is null or empty
             }
-            Status statusEnum;
+            UserStatus userStatusEnum;
             try {
-                statusEnum = Status.valueOf(status.toUpperCase()); // Convert string to enum
+                userStatusEnum = UserStatus.valueOf(status.toUpperCase()); // Convert string to enum
             } catch (IllegalArgumentException e) {
                 return criteriaBuilder.disjunction(); // No match if enum conversion fails
             }
 
-            return criteriaBuilder.equal(root.get("status"), statusEnum);
+            return criteriaBuilder.equal(root.get("status"), userStatusEnum);
         };
     }
 }

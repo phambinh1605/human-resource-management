@@ -38,16 +38,16 @@
          
         <div class="dropdown">
             <ng-container *ngIf="user$ | async as user">
-                <!-- <img *ngIf="user" class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 z-20"
+                <img *ngIf="user" class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 z-20"
                   [src]="user?.avatar 
                     ? 'http://localhost:4040/api/v1/profile/img/' + user.avatar 
                     : 'https://cdn0.iconfinder.com/data/icons/unigrid-flat-human-vol-2/90/011_101_anonymous_anonym_hacker_vendetta_user_human_avatar-512.png'"
                   alt="User Avatar"
-                  (click)="toggleDropdown()" /> -->
-                  <img *ngIf="user$ | async as user" class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 z-20"
+                  (click)="toggleDropdown()" />
+                  <!-- <img *ngIf="user$ | async as user" class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 z-20"
                   [src]="'http://localhost:4040/api/v1/profile/img/' + user?.avatar"
                   alt="User Avatar"
-                  (click)="toggleDropdown()" />
+                  (click)="toggleDropdown()" /> -->
               </ng-container>
               
             <div *ngIf="isDropdownOpen" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10">

@@ -10,6 +10,8 @@ export const API_PATH = {
     PROFILES : '/profile/profiles',
     PROFILE : '/profile/',
     EDIT_PROFILE : '/profile/edit',
+    DEPARTMENTS : '/profile/department-list',
+    DELETE_DEPARTMENT : '/profile/delete-department',
     FILTER_PROFILES : '/filter',
     ADD_PROJECT : '/project/new-project',
     PROJECTS : '/project/projects',
@@ -18,5 +20,5 @@ export const API_PATH = {
     EDIT_PROJECT : '/project/edit/',
     WORK_LIST : '/work/works',
     ADD_WORK : '/work/new-work',
-    DELETE_WORK : '/work/delete'
+    DELETE_WORK : '/work/delete',
 }

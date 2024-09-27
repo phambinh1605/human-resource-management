@@ -13,6 +13,8 @@ import { AddProjectComponent } from './pages/add-project/add-project.component';
 import { ProjectDetailComponent } from './pages/project-detail/project-detail.component';
 import { WorkListComponent } from './pages/work-list/work-list.component';
 import { AddWorkComponent } from './pages/add-work/add-work.component';
+import { DepartmentListComponent } from './pages/department-list/department-list.component';
+import { AddDepartmentComponent } from './pages/add-department/add-department.component';
 
 export const routes: Routes = [
   {
@@ -29,6 +31,8 @@ export const routes: Routes = [
       { path: 'change-password', component: ChangePasswordComponent },
       { path: 'project', component: ProjectListComponent},
       { path: 'project/:id', component: ProjectDetailComponent},
+      { path: 'department', component: DepartmentListComponent },
+      { path: 'department/add', component: AddDepartmentComponent },
       { path: 'work', component: WorkListComponent},
       { path: 'work/add-work', component: AddWorkComponent}
     ]

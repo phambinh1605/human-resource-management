@@ -2,7 +2,7 @@ package com.rm.identity_service.dto.response;
 
 import com.rm.commonlibrary.enums.Gender;
 import com.rm.commonlibrary.enums.RoleType;
-import com.rm.commonlibrary.enums.Status;
+import com.rm.commonlibrary.enums.UserStatus;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -27,5 +27,4 @@ public class UserProfileResponse {
     String department;
     Gender gender;
     Set<RoleType> roles;
-    Status status;
 }

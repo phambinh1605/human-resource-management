@@ -3,6 +3,7 @@ package com.rm.identity_service.service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rm.commonlibrary.enums.ErrorCode;
+import com.rm.commonlibrary.enums.UserStatus;
 import com.rm.commonlibrary.exception.AppException;
 import com.rm.identity_service.dto.request.UserCreationRequest;
 import com.rm.identity_service.dto.response.UserResponse;
@@ -48,7 +49,6 @@ public class UserService {
     public UserResponse createUser(UserCreationRequest request, MultipartFile file) throws JsonProcessingException {
         if(this.userRepository.findByUsername(request.getUsername()).isPresent())
             throw new AppException(ErrorCode.USER_EXISTED);
-
         User user = userMapper.toUser(request);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
@@ -58,7 +58,9 @@ public class UserService {
                         .orElseThrow(() -> new AppException(ErrorCode.ROLE_NOT_FOUND))) // Error handling if role is not found
                 .collect(Collectors.toSet());
         user.setRoles(roles);
+        user.setUserStatus(UserStatus.ONLINE);
         user = userRepository.save(user);
+
 
         //profile handling
         var profileRequest = profileMapper.toProfileCreationRequest(request);
@@ -79,13 +81,17 @@ public class UserService {
                 .toList();
     }
 
-
     //edit user credentials
     public UserResponse editUser(String userId, UserCreationRequest request) throws JsonProcessingException {
         var user = this.userRepository.findById(userId).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
         // Update the username if it is provided in the request
         if (request.getUsername() != null) {
             user.setUsername(request.getUsername());
+            String jsonMessage = objectMapper.writeValueAsString(Map.of(
+                    "username", request.getUsername(),
+                    "userId", userId
+            ));
+            kafkaTemplate.send("change-credential", jsonMessage);
         }
         // Update the password if it is provided in the request
         if (request.getPassword() != null) {
@@ -106,26 +112,25 @@ public class UserService {
             user.getRoles().addAll(roles);
         }
 
-        // Construct JSON message
-        assert request.getUsername() != null;
-        String jsonMessage = objectMapper.writeValueAsString(Map.of(
-                "username", request.getUsername(),
-                "userId", userId
-        ));
-        //publish message to kafka
-        kafkaTemplate.send("change-credential",jsonMessage);
+        // Update status only if provided in the request
+        if(request.getUserStatus() != null) {
+            user.setUserStatus(request.getUserStatus());
+        }
 
-//        this.profileClient.editProfile(userId);
         return this.userMapper.toUserResponse(this.userRepository.save(user));
     }
 
     @Transactional
     public void deleteUser(String userId) {
-            var user = this.userRepository.findById(userId)
+        var user = this.userRepository.findById(userId)
                  .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
         user.getRoles().clear();
             userRepository.save(user);
+        try {
             this.profileClient.deleteProfile(userId);
-            this.userRepository.delete(user);
+        } catch (Exception e) {
+            System.err.println("Error deleting profile: " + e.getMessage());
+        }
+        this.userRepository.delete(user);
     }
 }
