@@ -22,20 +22,23 @@
           <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct/1.5.5.Final/mapstruct-1.5.5.Final.jar" />
         </processorPath>
         <module name="profile-service" />
-        <module name="work-service" />
-        <module name="project-service" />
         <module name="identity-service" />
+        <module name="project-service" />
+        <module name="work-service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="api-gateway" target="19" />
-      <module name="backend" target="1.5" />
-      <module name="common-library" target="17" />
-      <module name="eureka-server" target="19" />
-      <module name="identity-service" target="17" />
-      <module name="profile-service" target="17" />
-      <module name="project-service" target="17" />
-      <module name="work-service" target="17" />
+      <module name="agreement-service" target="11" />
+      <module name="backend-auth" target="11" />
+      <module name="backend-core" target="11" />
+      <module name="categories-service" target="11" />
+      <module name="dto" target="11" />
+      <module name="gencode" target="11" />
+      <module name="jpa" target="1.8" />
+      <module name="libraries-parent" target="11" />
+      <module name="minio-client" target="11" />
+      <module name="product-service" target="11" />
+      <module name="redis-client" target="11" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
