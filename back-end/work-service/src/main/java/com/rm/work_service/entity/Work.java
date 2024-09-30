@@ -1,34 +1,56 @@
 package com.rm.work_service.entity;
 
-import com.rm.work_service.enums.Status;
-import com.rm.work_service.enums.WorkType;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Transient;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.MongoId;
 
-import java.time.Instant;
-
+import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 @Setter
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Document(value = "work")
-public class Work {
-    @MongoId
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@Entity
+public class Work extends BaseEntity {
+
+    @Id
     String id;
 
-    String workCode;
-    WorkType workType;
-    String workContent;
-    String workHour;
+    String code;
+
+    Integer type;
+
+    Integer workHours;
+
+    @JsonFormat(pattern = "dd/MM/YYYY")
+    LocalDate workDate;
+
+    @JsonFormat(pattern = "dd/MM/YYYY")
+    LocalDate reportDate;
+
+    @JsonFormat(pattern = "dd/MM/YYYY")
+    LocalDate approveDate;
+
     String projectId;
-    String doerId;
-    String approverId;
-    Status status;
-    Instant declareTime;
-    Instant workTime;
-    Instant rejectTime;
-    Instant acceptTime;
+
+    String performerId;
+
+    String createId;
+
+    String approveId;
+
+    String status;
+
+    String description;
+
+    @Transient
+    List<WorkingLog> workingLogs;
 }

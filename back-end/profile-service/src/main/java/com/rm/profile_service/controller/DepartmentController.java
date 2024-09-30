@@ -26,7 +26,7 @@ public class DepartmentController {
         return ResponseUtils.getResponseEntity(result);
     }
 
-    @GetMapping(value = "/department", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/department/page", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> search(Pageable pageable) {
         Object result = departmentService.search(pageable);
         return ResponseUtils.getResponseEntity(result);
