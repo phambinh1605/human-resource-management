@@ -1,6 +1,9 @@
 package com.rm.profile_service.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rm.commonlibrary.enums.ErrorCode;
+import com.rm.commonlibrary.enums.UserStatus;
 import com.rm.commonlibrary.exception.AppException;
 import com.rm.profile_service.dto.request.ProfileCreationRequest;
 import com.rm.profile_service.dto.response.PageResponse;
@@ -14,8 +17,13 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -25,9 +33,11 @@ public class UserProfileService {
     UserProfileRepository userProfileRepository;
     UserProfileMapper userProfileMapper;
     UploadService uploadService;
-
+    ObjectMapper objectMapper;
+    KafkaTemplate<String, String> kafkaTemplate;
+    DepartmentService departmentService;
     //create profile
-    public UserProfileResponse createProfile(ProfileCreationRequest request, MultipartFile file) {
+    public UserProfileResponse createProfile(ProfileCreationRequest request, MultipartFile file) throws JsonProcessingException {
         UserProfile userProfile = this.userProfileMapper.toUserProfile(request);
 
         //handle image
@@ -35,6 +45,10 @@ public class UserProfileService {
         userProfile.setAvatar(avatar);
 
         userProfile = this.userProfileRepository.save(userProfile);
+        if (userProfile.getDepartment() != null) {
+            List<String> singletonList = Collections.singletonList(userProfile.getUserId());
+            this.departmentService.updateMembers(userProfile.getDepartment(), singletonList);
+        }
         return this.userProfileMapper.toUserProfileResponse(userProfile);
     }
 
@@ -96,7 +110,7 @@ public class UserProfileService {
     }
 
     //update username
-    public UserProfileResponse updateCredential(String username, String userId) {
+    public UserProfileResponse updateCredential(String username, String userId, String userStatus) {
         var userProfile = this.userProfileRepository.getUserProfileByUserId(userId)
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
         //update
@@ -105,6 +119,12 @@ public class UserProfileService {
             if(oldUsername != null && !oldUsername.equals(username)){
                 userProfile.setUsername(username);
             }
+        }
+        if(userStatus != null) {
+            log.error("user status {}", userStatus);
+            userProfile.setUserStatus(UserStatus.valueOf(userStatus));
+        } else{
+            log.error("null status");
         }
         userProfile = this.userProfileRepository.save(userProfile);
         return this.userProfileMapper.toUserProfileResponse(userProfile);

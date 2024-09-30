@@ -1,75 +1,55 @@
-<div class=" h-screen bg-white border-blue-500 w-full rounded-lg ">
-    <form (submit)="handleSubmit()" class="pt-10 px-4 flex flex-col gap-4 items-baseline w-[60%] m-auto">
-  
-
-
+<div class=" pt-10 bg-white w-full rounded-lg h-[100vh]">
+    <form (submit)="handleSubmit()" class="bg-[#f2f2f2] pt-20 px-4 flex flex-col gap-8 items-center m-auto h-[80vh] w-[70%] rounded-lg">
+        <h2 class="font-semibold text-2xl">Tạo mới phòng ban</h2>
         <div class="flex items-center gap-4 w-full mr-auto">
-            <label for="projectCode flex-1">Tên phòng ban</label>
+            <label for="projectCode flex-1 font-semibold">Tên phòng ban</label>
             <input id="projectCode" 
             type="text"
             name="projectCode"
+            [(ngModel)]="department.departmentName"
             class=" ml-auto border p-2 w-1/2 border-blue-500 rounded-md" 
             placeholder="Nhập tên phòng ban" 
             />
         </div>
 
-        <div class="flex items-center gap-4 w-full mr-auto ">
-            <label for="projectName flex-1">Thuộc phòng ban cấp trên</label>
-            <input 
-            name="projectName"
-            id="projectName" 
-            type="text" 
-            class=" ml-auto border p-2 w-1/2 border-blue-500 rounded-md" 
-            />
-        </div>
-        <div class="flex items-center gap-4 w-full mr-auto ">
-            <label for="projectName flex-1">Thêm thành viên</label>
-        </div>
-<!-- 
-        <div class="flex items-center gap-4 w-full mr-auto">
-            <label for="manager flex-1">Quản lý</label>
-            <div class=" ml-auto border p-2 w-1/2 border-blue-500 rounded-md">
+        <div class="flex items-center gap-4 w-full ">
+            <label for="projectName">Thuộc phòng ban cấp trên</label>
+            <div class="ml-auto border border-blue-500 rounded-md">
                 <p-dropdown 
-                    name="pmId"
-                    id="pmId" 
-                    [(ngModel)]="project.pmId"
-                    [ngModel]="pmId"
-                    [options]="pmOptions" 
-                    placeholder="Chọn quản lý"
-                    styleClass="w-full text-red-500 custom-dropdown"
+                name="projectId"
+                styleClass="custom-dropdown w-full h-[30px] items-center border-none"
+                autofocusFilter="false"
+                [(ngModel)]="department.parentDepartmentId"
+                [options]="departmentOptions" 
+                (onChange)="onDepartmentChange($event)"
+                placeholder="Chọn phòng ban cấp trên"
+                    autoOptionFocus="false"
                 >
                 </p-dropdown>
-            </div>
-        </div> -->
-<!-- 
-        <div class="flex items-center gap-4 w-full mr-auto">
-            <label for="employee flex-1">Nhân viên</label>
-            <span class="ml-auto border w-1/2 p-2 border-blue-500 rounded-md cursor-pointer text-center hover:bg-blue-500 hover:text-white"
-                (click)="openModal()"
-            >{{ getEmployeeDisplay() }}</span>
-        </div> -->
-
-        <!-- <div class="flex items-center gap-4 w-full mr-auto">
-            <label for="description flex-1">Mô tả</label>
-            <textarea 
-            name="description"
-            id="description" 
-            class=" pl-2 pt-2 ml-auto border p-2 w-1/2 border-blue-500 rounded-md" 
-            placeholder="Nhập mô tả"
-            [(ngModel)]="project.description"
-            ></textarea>
-        </div> -->
-
-        <button type="submit" class="mt-4 ml-auto w-[30%] px-4 py-2 bg-blue-500 text-white rounded">Thêm phòng ban</button>
+            </div>   
+        </div>
+        <div class="flex items-center gap-4 w-full mr-auto rounded-md">
+            <span class="font-normal w-full">Thêm thành viên</span>
+            <div class="flex items-center gap-4 w-full mr-auto">
+                <span class="ml-auto border w-1/2 p-2 border-blue-500 rounded-md w-full cursor-pointer text-center hover:bg-blue-500 hover:text-white"
+                    (click)="openModal()"
+                >{{ getEmployeeDisplay() }}</span>
+            </div> 
+        </div>
+        <div class="flex items-center gap-4 w-full justify-end mt-auto">
+            <app-button type="submit" text="Hủy" icon_name="pi pi-times"></app-button>
+            <app-button type="submit" text="Thêm phòng ban" icon_name="pi pi-plus"></app-button>
+        </div>
     </form>
 
-    <!-- <app-modal 
+    <app-modal 
     *ngIf="isModalOpen" 
     [profiles]="profiles"
     (closeModalEvent)="closeModal()" 
     (showCheckedProfilesEvent)="showCheckedProfiles($event)" 
     [@fadeInOut]
     [checkedProfiles]="checkedProfiles"
-    ></app-modal> -->
+    ></app-modal>
+
 </div>
 

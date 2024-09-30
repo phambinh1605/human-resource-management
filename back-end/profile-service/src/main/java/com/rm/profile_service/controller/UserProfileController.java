@@ -122,8 +122,6 @@ public class UserProfileController {
     }
 
 
-
-
     //kafka communication
     @KafkaListener(topics = "change-credential")
     public ApiResponse<UserProfileResponse> listen(String message) {
@@ -132,8 +130,9 @@ public class UserProfileController {
             // Extract userId and other fields
             String userId = jsonNode.get("userId").asText();
             String username = jsonNode.get("username").asText();
+            String userStatus = jsonNode.get("userStatus").asText();
             return ApiResponse.<UserProfileResponse>builder()
-                    .result(this.userProfileService.updateCredential(username, userId))
+                    .result(this.userProfileService.updateCredential(username, userId, userStatus))
                     .message("Update username success")
                     .build();
         } catch (JsonProcessingException e) {

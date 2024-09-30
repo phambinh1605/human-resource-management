@@ -32,7 +32,7 @@ export const routes: Routes = [
       { path: 'project', component: ProjectListComponent},
       { path: 'project/:id', component: ProjectDetailComponent},
       { path: 'department', component: DepartmentListComponent },
-      { path: 'department/add', component: AddDepartmentComponent },
+      { path: 'department/add-department', component: AddDepartmentComponent },
       { path: 'work', component: WorkListComponent},
       { path: 'work/add-work', component: AddWorkComponent}
     ]

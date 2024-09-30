@@ -9,6 +9,6 @@ export interface Profile {
     dob : string,
     department : string,
     roles : string[],
-    status: string,
+    userStatus: string,
     isSelected: boolean
 }

@@ -14,6 +14,9 @@
         <p *ngIf="currentRoute.includes('/add-work')" class="font-semibold text-xl">Khai báo công việc</p>
         <p *ngIf="currentRoute === '/change-password'" class="font-semibold text-xl">Đổi thông tin đăng nhập</p>
         <p *ngIf="currentRoute === '/work'" class="font-semibold text-xl">Danh sách công việc</p>
+        <p *ngIf="currentRoute === '/department'" class="font-semibold text-xl">Danh sách phòng ban</p>
+        <p *ngIf="currentRoute.includes('/add-department')" class="font-semibold text-xl">Tạo phòng ban</p>
+
     </div>
 
      <div class="ml-auto">

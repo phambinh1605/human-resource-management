@@ -24,8 +24,9 @@ export class DepartmentListComponent implements OnInit {
   }    
     ngOnInit() {
         this.apiService.getDepartments(this.token).subscribe((data : any) => {
-        this.departments = data?.result;
-        this.rootDepartments = this.departments.filter(d => !d.parentDepartment);
+          console.log(data);
+        this.departments = data?.data;
+        this.rootDepartments = this.departments.filter(d => !d.parentDepartmentId);
     });
   
     }
@@ -34,16 +35,16 @@ export class DepartmentListComponent implements OnInit {
         return departments.map(dept => ({
           label: dept.departmentName,
           data: dept,
-          parent: dept.parentDepartment ? {
-            label: dept.parentDepartment.departmentName,
-            data: dept.parentDepartment
+          parent: dept.parentDepartmentId ? {
+            label: dept.parentDepartmentId,
+            data: dept.parentDepartmentId
           } : undefined
         }));
       }
 
 
       getChildDepartments(parentId: string ): Department[] {
-        return this.departments.filter(d => d.parentDepartment && d.parentDepartment.id === parentId);
+        return this.departments.filter(d => d.parentDepartmentId && d.parentDepartmentId === parentId);
       }
 
       toggleExpand(deptId: number) {
@@ -53,7 +54,7 @@ export class DepartmentListComponent implements OnInit {
           this.expandedDepartments.add(deptId);
         }
       }
-    
+
       isExpanded(deptId: number): boolean {
         return this.expandedDepartments.has(deptId);
       }
@@ -73,7 +74,7 @@ export class DepartmentListComponent implements OnInit {
         console.log(deptId);
     }
     navigateAddDepartment() {
-        this.router.navigate(['/department/add']);
+        this.router.navigate(['/department/add-department']);
     }
 
 

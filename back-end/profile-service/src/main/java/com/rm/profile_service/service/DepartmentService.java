@@ -28,6 +28,7 @@ public class DepartmentService {
     public Department create(DepartmentDTO payload) {
         var departmentTemp = modelMapper.map(payload, Department.class);
         departmentTemp.setId(UUID.randomUUID().toString());
+        departmentTemp.setUsed(1);
         if (payload.getMemberIds() != null) {
             createMember(departmentTemp.getId(), payload.getMemberIds());
         }
@@ -37,7 +38,6 @@ public class DepartmentService {
     public Department update(String id, DepartmentDTO payload) {
         Department existingDepartment = departmentRepository.findById(id)
                 .orElseThrow(() -> new CustomException("Department not found"));
-
         modelMapper.map(payload, existingDepartment);
         if (payload.getMemberIds() != null) {
             updateMembers(id, payload.getMemberIds());
@@ -51,8 +51,13 @@ public class DepartmentService {
         return department;
     }
 
+    public List<Department> findAll(){
+        List<Department> departments = this.departmentRepository.findAll();
+        return departments.stream().filter(d -> d.getUsed() != null && d.getUsed().equals(1)).collect(Collectors.toList());
+    }
 
-    private void updateMembers(String departmentId, List<String> newMemberIds) {
+
+    public void updateMembers(String departmentId, List<String> newMemberIds) {
         List<DepartmentMember> currentMembers = departmentMemberRepository.findByDepartmentId(departmentId);
 
         List<String> currentMemberIds = currentMembers.stream()
@@ -75,6 +80,7 @@ public class DepartmentService {
                         departmentMember.setMemberId(memberId);
                         departmentMember.setDepartmentId(departmentId);
                         departmentMember.setId(UUID.randomUUID().toString());
+                        departmentMember.setUsed(1);
                         return departmentMember;
                     })
                     .collect(Collectors.toList());
@@ -90,6 +96,7 @@ public class DepartmentService {
                     .map(memId -> {
                         DepartmentMember departmentMember = new DepartmentMember();
                         departmentMember.setMemberId(memId);
+                        departmentMember.setUsed(1);
                         return departmentMember;
                     })
                     .collect(Collectors.toList());

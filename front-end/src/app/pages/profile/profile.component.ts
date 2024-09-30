@@ -7,6 +7,9 @@ import { User } from '../../models/user.model';
 import { UserStore } from '../../../store';
 import { ApiService } from '../../services/api/api.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { Department } from '../../models/department.model';
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -17,7 +20,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 
 export class ProfileComponent implements OnInit{
-      
+  token = localStorage.getItem('token') as string || '';
   profile : Profile = {} as Profile;
   user : User = {} as User
   userId: string = '';
@@ -37,11 +40,22 @@ export class ProfileComponent implements OnInit{
         this.apiService.getProfileByUserId(this.userId).subscribe((profile) => {
           this.profile = profile;
           console.log(this.profile);
+          this.fetchDepartment(this.profile.department).subscribe({
+            next: (res) => {
+              this.profile.department = res.data.departmentName;
+            },
+            error: (err) => {
+              console.log("Error fetch department: ",err);
+            }
+          });
         });
       }
      });
   }
 
+  fetchDepartment(deptId: string): Observable<any> {
+    return this.apiService.getDepartmentById(this.token, deptId)
+  }
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   uploadImage() {

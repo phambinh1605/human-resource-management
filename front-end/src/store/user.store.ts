@@ -34,7 +34,7 @@ export class UserStore {
       phoneNumber : '',
       roles: [],
       department : '',
-      status: ''
+      userStatus: ''
     };
     this.user$.next(initialState);
     

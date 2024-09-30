@@ -45,17 +45,19 @@ export class ChangePasswordComponent implements OnInit{
     console.log(this.user)
     const token = localStorage.getItem('token') || '';
     const userId = localStorage.getItem('userId') || '';
-    this.apiService.changeCredentials(token, userId, this.user).subscribe(
-      (res: any) => {
-        console.log('Change password successfully', res);
-        this.router.navigate(['/profile', userId]);
-      },
-      error => {
-        console.log('Error when changing password', error);
-      }
-    )
+    // this.apiService.changeCredentials(token, userId, this.user).subscribe(
+    //   (res: any) => {
+    //     console.log('Change password successfully', res);
+    //     this.router.navigate(['/profile', userId]);
+    //   },
+    //   error => {
+    //     console.log('Error when changing password', error);
+    //   }
+    // )
+    console.log(this.user)
     console.log('Submit');
   }
+
   toggleCurrentPasswordVisibility() {
     this.showCurrentPassword = !this.showCurrentPassword;
   }

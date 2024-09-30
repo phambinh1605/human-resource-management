@@ -29,8 +29,8 @@
             <span class="ml-auto pr-2 text-sm text-gray-500">{{totalItems}} bản ghi</span>
         </div>
         <table class="w-full my-4">
-            <thead>
-                <tr>
+            <thead >
+                <tr class="font-light">
                     <th>Họ và tên</th>
                     <th>Email</th>
                     <th>Số điện thoại</th>
@@ -40,24 +40,25 @@
                     <th *ngIf="user?.roles?.includes('ADMIN')">Thao tác</th>
                 </tr>
             </thead>
+
             <tbody class="">
                 <tr class="mt-2" *ngFor="let profile of profiles">
-                    <td class="p-2 ml-auto border text-blue-500 cursor-pointer hover:underline"
+                    <td class="p-2 ml-auto text-blue-500 cursor-pointer hover:underline"
                         (click)="viewProfile(profile.userId)"
                     >{{ profile.fullName}}</td>
-                    <td class="p-2 ml-auto border">{{ profile.email }}</td>
-                    <td class="p-2 ml-auto border">{{ profile.phoneNumber }}</td>
-                    <td class="p-2 ml-auto border">{{ profile.department }}</td>
-                    <td class="p-2 ml-auto border">{{ profile.roles.join(', ') || 'N/A'}}</td>
-                    <td class="p-2 ml-auto border font-semibold"
-                    [ngClass]="{'text-green-500': profile.status === 'ONLINE', 'text-red-500': profile.status === 'OFFLINE'}"
-                    >{{ profile.status}}</td>
-                    <td class="p-2 ml-auto border flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
+                    <td class="p-2 ml-auto ">{{ profile.email }}</td>
+                    <td class="p-2 ml-auto ">{{ profile.phoneNumber }}</td>
+                    <td class="p-2 ml-auto ">{{ profile.department }}</td>
+                    <td class="p-2 ml-auto ">{{ profile.roles.join(', ') || 'N/A'}}</td>
+                    <td class="p-2 ml-auto font-semibold"
+                    [ngClass]="{'text-green-500': profile.userStatus === 'ONLINE', 'text-red-500': profile.userStatus === 'OFFLINE'}"
+                    >{{ profile.userStatus === 'ONLINE' ? 'Đang hoạt động' : 'Ngừng hoạt động' }}</td>
+                    <td class="p-2 ml-auto flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
                         <i class='text-2xl cursor-pointer bx bx-edit-alt cursor-pointer hover:text-blue-500' (click)="editProfile(profile)"></i>
-                        <i *ngIf="profile.status === 'ONLINE'" class="text-2xl cursor-pointer bx bx-lock-alt hover:text-red-500"
+                        <i *ngIf="profile.userStatus === 'ONLINE'" class="text-2xl cursor-pointer bx bx-lock-alt hover:text-red-500"
                             (click)="changeStatus(profile, 'OFFLINE')"
                         ></i>
-                        <i *ngIf="profile.status === 'OFFLINE'" class="text-2xl cursor-pointer bx bx-lock-open-alt hover:text-blue-500"
+                        <i *ngIf="profile.userStatus === 'OFFLINE'" class="text-2xl cursor-pointer bx bx-lock-open-alt hover:text-blue-500"
                             (click)="changeStatus(profile, 'ONLINE')"
                         ></i>
                         <i class='text-2xl cursor-pointer bx bx-trash hover:text-red-500' (click)="confirmDelete(profile)"></i>

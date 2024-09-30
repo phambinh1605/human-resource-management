@@ -24,8 +24,7 @@ public class ProfileCreationRequest {
     String email;
     String phoneNumber;
     String address;
-    @Enumerated(EnumType.STRING)
-    Gender gender;
+    UserStatus userStatus;
     LocalDate dob;
     Set<RoleType> roles;
     String avatar;

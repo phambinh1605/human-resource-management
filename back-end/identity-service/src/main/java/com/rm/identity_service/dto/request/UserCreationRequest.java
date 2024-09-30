@@ -31,8 +31,6 @@ public class UserCreationRequest {
     String email;
     String phoneNumber;
     String address;
-    @Enumerated(EnumType.STRING)
-    Gender gender;
     LocalDate dob;
     String avatar;
     Set<RoleType> roles;

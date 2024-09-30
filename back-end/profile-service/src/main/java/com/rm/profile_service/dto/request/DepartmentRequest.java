@@ -1,7 +1,5 @@
 package com.rm.profile_service.dto.request;
 
-import com.rm.profile_service.entity.Department;
-import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

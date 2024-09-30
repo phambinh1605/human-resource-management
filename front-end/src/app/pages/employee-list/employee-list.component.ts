@@ -16,6 +16,9 @@ import { DropdownModule } from 'primeng/dropdown';
 import { User } from '../../models/user.model';
 import { UserStore } from '../../../store';
 import { convertRole } from '../../utils/converter';
+import { Department } from '../../models/department.model';
+import { Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-employee-list',
@@ -37,10 +40,11 @@ export class EmployeeListComponent implements OnInit {
   currentPage: number = 1;
   itemsPerPage: number = 10;
   totalPages: number = 0;
+  departments: Department[] = [];
   showConfirmDialog = false;
   profileToDelete: Profile | null = null;
   statusOptions: { label: string; value: string }[] = [
-    { label: 'ONLINE', value: 'ONLINE' },
+    { label: 'dad', value: 'ONLINE' },
     { label: 'OFFLINE', value: 'OFFLINE' }
   ];
   roleOptions: { label: string; value: string }[] = [
@@ -54,6 +58,8 @@ export class EmployeeListComponent implements OnInit {
   selectedStatus: string = '';
   selectedRole: string = '';
   searchTerm: string = '';
+  token: string = localStorage.getItem('token') || '';
+  userChangedStatus: User = {} as User
   constructor(private apiService: ApiService,
      private http: HttpClient, 
      private messageService: MessageService, 
@@ -67,38 +73,52 @@ export class EmployeeListComponent implements OnInit {
       });
      }
 
-  ngOnInit(): void {
-    const token = localStorage.getItem('token');
-    if (token) {
-      this.apiService.getProfiles(token, this.currentPage, this.itemsPerPage).subscribe({
-        next: (res: any) => {
-          if (res?.result?.data) {
-            this.profiles = res.result.data.map((p: Profile) =>{
-              return {
-                ...p,
-                roles: p.roles.map((role: string) => convertRole(role))
-              }
-            });
-            this.totalItems = res.result.totalElements;
-            this.totalPages = res.result.totalPages;
-          } else {
-            console.error('Unexpected API response structure:', res);
+     ngOnInit(): void {
+      if (this.token) {
+        // Fetch departments first
+        this.fetchDepartment().subscribe({
+          next: () => {
+            // Once departments are fetched, fetch profiles
+            this.fetchProfiles().subscribe()
+          },
+          error: (error) => {
+            console.error('Error fetching departments:', error);
           }
-        },
-        error: (error) => {
-          console.error('Error fetching profiles:', error);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: 'Có lỗi xảy ra, vui lòng thử lại'
-          });
-        }
-      });
-    } else {
-      console.error("No token found!");
+        });
+      } else {
+        console.error("No token found!");
+      }
     }
+
+  fetchDepartment(): Observable<any> {
+    return this.apiService.getDepartments(this.token).pipe(
+      tap((res: any) => {
+        this.departments = res?.data;
+        console.log(this.departments.map(d => d.id));
+      })
+    );
   }
 
+  fetchProfiles(): Observable<any> {
+    return this.apiService.getProfiles(this.token, this.currentPage, this.itemsPerPage).pipe(
+      tap((res: any) => {
+        if (!res || !res.result || !res.result.data) {
+          console.error('Unexpected API response structure:', res);
+          return;
+        }
+        this.profiles = res.result.data.map((p: Profile) => {
+                    return {
+                      ...p,
+                      roles: p.roles.map((role: string) => convertRole(role)),
+                      department: this.departments.find(d => d.id === p.department)?.departmentName || 'N/A'
+                    }
+                  });
+        this.totalItems = res?.result?.totalElements;
+        this.totalPages = res?.result?.totalPages;
+        console.log(this.profiles);
+      })
+    );
+  }
   onFilterChange(): void {
     const token = localStorage.getItem('token')
     if(token) {
@@ -146,31 +166,44 @@ export class EmployeeListComponent implements OnInit {
   }
 
   changeStatus(profile: any, status: string): void {
-    const formData = new FormData();
-    formData.append('request', new Blob([JSON.stringify({status: status})], {type: 'application/json'}));
-    const token = localStorage.getItem('token');
-    if (token) {
-      this.apiService.editProfile(formData, profile.userId).subscribe({
-        next: (res: any) => {
-          this.onFilterChange()
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: `Cập nhật trạng thái thành công`
-          });
-        },
-        error: (error) => {
-          console.error('Error changing status:', error);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: 'Có lỗi xảy ra, vui lòng thử lại'
-          });
-        }
-      });
-    } else {
-      console.error("No token found!");
-    }
+    this.userChangedStatus.userStatus = status
+    console.log(this.userChangedStatus) 
+    this.apiService.changeCredentials(this.token, profile.userId, this.userChangedStatus).subscribe({
+      next: (res: any) => {
+        console.log(res)
+        this.onFilterChange()
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Success',
+          detail: `Cập nhật trạng thái thành công`
+        });
+      }
+    })
+    // const formData = new FormData();
+    // formData.append('request', new Blob([JSON.stringify({status: status})], {type: 'application/json'}));
+    // const token = localStorage.getItem('token');
+    // if (token) {
+    //   this.apiService.editProfile(formData, profile.userId).subscribe({
+    //     next: (res: any) => {
+    //       this.onFilterChange()
+    //       this.messageService.add({
+    //         severity: 'success',
+    //         summary: 'Success',
+    //         detail: `Cập nhật trạng thái thành công`
+    //       });
+    //     },
+    //     error: (error) => {
+    //       console.error('Error changing status:', error);
+    //       this.messageService.add({
+    //         severity: 'error',
+    //         summary: 'Error',
+    //         detail: 'Có lỗi xảy ra, vui lòng thử lại'
+    //       });
+    //     }
+    //   });
+    // } else {
+    //   console.error("No token found!");
+    // }
   }
 
   confirmDelete(profile: any): void {

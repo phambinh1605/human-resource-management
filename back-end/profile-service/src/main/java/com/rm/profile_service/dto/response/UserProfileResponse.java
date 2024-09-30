@@ -22,6 +22,7 @@ public class UserProfileResponse {
     String email;
     String phoneNumber;
     String address;
+    UserStatus userStatus;
     LocalDate dob;
     String city;
     String department;

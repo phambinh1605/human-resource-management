@@ -67,6 +67,7 @@ public class UserService {
         profileRequest.setUserId(user.getId());
         profileRequest.setRoles(request.getRoles());
         profileRequest.setUsername(request.getUsername());
+        profileRequest.setUserStatus(user.getUserStatus());
         String requestJson = objectMapper.writeValueAsString(profileRequest);
         profileClient.createProfile(requestJson,file);
         return userMapper.toUserResponse(user);
@@ -84,15 +85,6 @@ public class UserService {
     //edit user credentials
     public UserResponse editUser(String userId, UserCreationRequest request) throws JsonProcessingException {
         var user = this.userRepository.findById(userId).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
-        // Update the username if it is provided in the request
-        if (request.getUsername() != null) {
-            user.setUsername(request.getUsername());
-            String jsonMessage = objectMapper.writeValueAsString(Map.of(
-                    "username", request.getUsername(),
-                    "userId", userId
-            ));
-            kafkaTemplate.send("change-credential", jsonMessage);
-        }
         // Update the password if it is provided in the request
         if (request.getPassword() != null) {
             user.setPassword(passwordEncoder.encode(request.getPassword()));
@@ -111,12 +103,25 @@ public class UserService {
             user.getRoles().clear();
             user.getRoles().addAll(roles);
         }
-
         // Update status only if provided in the request
         if(request.getUserStatus() != null) {
             user.setUserStatus(request.getUserStatus());
         }
 
+        // Update the username if it is provided in the request
+        if (request.getUsername() != null) {
+            user.setUsername(request.getUsername());
+        }
+        if (request.getUsername() != null || request.getUserStatus() != null) {
+            String jsonMessage = objectMapper.writeValueAsString(Map.of(
+                    "username", user.getUsername(),
+                    "userId", user.getId(),
+                    "userStatus", user.getUserStatus().toString()
+            ));
+            log.error(request.getUsername());
+            log.error(request.getUserStatus().toString());
+            kafkaTemplate.send("change-credential", jsonMessage);
+        }
         return this.userMapper.toUserResponse(this.userRepository.save(user));
     }
 

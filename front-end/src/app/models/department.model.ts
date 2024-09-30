@@ -8,6 +8,6 @@ export interface DepartmentTreeNode extends TreeNode {
 export interface Department {
     id: string;
     departmentName: string;
-    parentDepartment: Department;
-    userIds: string[];
+    parentDepartmentId: string;
+    memberIds: string[];
 }

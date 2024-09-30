@@ -2,6 +2,7 @@ package com.rm.identity_service.configuration;
 
 import com.rm.commonlibrary.enums.ErrorCode;
 import com.rm.commonlibrary.enums.RoleType;
+import com.rm.commonlibrary.enums.UserStatus;
 import com.rm.commonlibrary.exception.AppException;
 import com.rm.identity_service.entity.Role;
 import com.rm.identity_service.entity.User;
@@ -70,6 +71,7 @@ public class AppInitConfig {
                 //set admin account details
                 admin.setUsername(ADMIN_USERNAME);
                 admin.setPassword(passwordEncoder.encode(ADMIN_PASSWORD));
+                admin.setUserStatus(UserStatus.ONLINE);
                 admin.setRoles(Set.of(adminRole));
 
                 userRepository.save(admin);

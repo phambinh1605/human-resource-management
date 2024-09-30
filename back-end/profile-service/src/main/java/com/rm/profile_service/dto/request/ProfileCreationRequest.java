@@ -23,6 +23,7 @@ public class ProfileCreationRequest {
     String phoneNumber;
     String address;
     Set<RoleType> roles;
+    UserStatus userStatus;
     String avatar;
     LocalDate dob;
     String department;

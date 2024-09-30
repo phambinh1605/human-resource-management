@@ -1,6 +1,7 @@
 package com.rm.profile_service.entity;
 
 import com.rm.commonlibrary.enums.RoleType;
+import com.rm.commonlibrary.enums.UserStatus;
 import com.rm.profile_service.configuration.RolesConverter;
 import jakarta.persistence.*;
 import lombok.*;
@@ -29,6 +30,7 @@ public class UserProfile {
     String phoneNumber;
     String address;
     LocalDate dob;
+    UserStatus userStatus;
     String department;
     @Column(columnDefinition = "JSON")
     @Convert(converter = RolesConverter.class)

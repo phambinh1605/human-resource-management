@@ -103,10 +103,20 @@ export class ApiService {
     return this.http.delete<Work>(CONFIG.GATEWAY+API_PATH.DELETE_WORK, {headers, body: workIds})
   }
 
-  //get departments 
+  //get department by id
+  getDepartmentById(token: String, deptId: string) : Observable<Department> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Department>(CONFIG.GATEWAY+API_PATH.DEPARTMENT_DETAIL, {headers, params: {id: deptId}})
+   }
+  //get all departments 
   getDepartments(token: String) : Observable<Department[]> {
     const headers = this.createHeaders(token)
     return this.http.get<Department[]>(CONFIG.GATEWAY+API_PATH.DEPARTMENTS, {headers})
+  }
+  //add department
+  addDepartment(token: String, department: Department) : Observable<Department> {
+    const headers = this.createHeaders(token)
+    return this.http.post<Department>(CONFIG.GATEWAY+API_PATH.ADD_DEPARTMENT, department, {headers})
   }
 
   //detele department by id
