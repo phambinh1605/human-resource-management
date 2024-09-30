@@ -11,6 +11,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -113,7 +115,7 @@ public class DepartmentService {
         return departmentRepository.save(department);
     }
 
-    public void deleteByDepartment(Department department) {
+    private void deleteByDepartment(Department department) {
         departmentMemberRepository.findAllByDepartmentIdAndUsed(department.getId(), department.getUsed()).forEach(entity -> {
             if (entity.getUsed().equals(0)) {
                 throw new CustomException("Already deleted");
@@ -121,5 +123,12 @@ public class DepartmentService {
             entity.setUsed(0);
             departmentMemberRepository.save(entity);
         });
+    }
+
+    public Page<Department> search(Pageable pageable) {
+        if (pageable == null || pageable.isUnpaged()) {
+            return departmentRepository.search(Pageable.unpaged());
+        }
+        return departmentRepository.search(pageable);
     }
 }

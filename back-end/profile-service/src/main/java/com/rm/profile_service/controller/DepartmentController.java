@@ -7,6 +7,7 @@ import com.rm.profile_service.utils.ResponseUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +23,12 @@ public class DepartmentController {
     @GetMapping(value = "/department", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> findById(@RequestParam String id) {
         Object result = departmentService.findById(id);
+        return ResponseUtils.getResponseEntity(result);
+    }
+
+    @GetMapping(value = "/department", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> search(Pageable pageable) {
+        Object result = departmentService.search(pageable);
         return ResponseUtils.getResponseEntity(result);
     }
 
