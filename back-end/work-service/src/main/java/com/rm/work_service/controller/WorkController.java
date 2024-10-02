@@ -32,13 +32,13 @@ public class WorkController {
     }
 
     @PostMapping(value = "", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Object> create(WorkDTO dto) {
+    public ResponseEntity<Object> create(@RequestBody WorkDTO dto) {
         Object result = workService.create(dto);
         return ResponseUtils.getResponseEntity(result);
     }
 
     @PutMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Object> update(@PathVariable String id, WorkDTO dto) {
+    public ResponseEntity<Object> update(@PathVariable String id,@RequestBody WorkDTO dto) {
         Object result = workService.update(id, dto);
         return ResponseUtils.getResponseEntity(result);
     }
