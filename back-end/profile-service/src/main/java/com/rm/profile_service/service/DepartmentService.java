@@ -31,6 +31,7 @@ public class DepartmentService {
     public Department create(DepartmentDTO payload) {
         var departmentTemp = modelMapper.map(payload, Department.class);
         departmentTemp.setId(UUID.randomUUID().toString());
+        departmentTemp.setUsed(1);
         if (payload.getMemberIds() != null) {
             createMember(departmentTemp.getId(), payload.getMemberIds());
         }
@@ -78,6 +79,7 @@ public class DepartmentService {
                         departmentMember.setMemberId(memberId);
                         departmentMember.setDepartmentId(departmentId);
                         departmentMember.setId(UUID.randomUUID().toString());
+                        departmentMember.setUsed(1);
                         return departmentMember;
                     })
                     .collect(Collectors.toList());
@@ -98,6 +100,7 @@ public class DepartmentService {
                     .collect(Collectors.toList());
             departmentMembers.forEach(item -> {
                         item.setId(UUID.randomUUID().toString());
+                        item.setUsed(1);
                         item.setDepartmentId(id);
                     }
             );

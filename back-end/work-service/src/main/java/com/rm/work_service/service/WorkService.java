@@ -62,6 +62,7 @@ public class WorkService {
             // Nếu không có id hoặc id không tồn tại thì tạo mới
             work = modelMapper.map(payload, Work.class);
             work.setId(UUID.randomUUID().toString());
+            work.setUsed(1);
             WorkingLogDTO workingLogDTO = getWorkingLogDTO(payload, work);
             workingLogService.createWorkLog(workingLogDTO, work.getId());
         }

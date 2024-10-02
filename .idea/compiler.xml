@@ -27,19 +27,6 @@
         <module name="work-service" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="agreement-service" target="11" />
-      <module name="backend-auth" target="11" />
-      <module name="backend-core" target="11" />
-      <module name="categories-service" target="11" />
-      <module name="dto" target="11" />
-      <module name="gencode" target="11" />
-      <module name="jpa" target="1.8" />
-      <module name="libraries-parent" target="11" />
-      <module name="minio-client" target="11" />
-      <module name="product-service" target="11" />
-      <module name="redis-client" target="11" />
-    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
