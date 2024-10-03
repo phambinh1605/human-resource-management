@@ -27,7 +27,7 @@ public class WorkingLogService {
         WorkingLog workingLog = modelMapper.map(item, WorkingLog.class);
         workingLog.setId(UUID.randomUUID().toString());
         workingLog.setObjectId(objectId);
-        workingLog.setObjectName(objectId);
+        workingLog.setObjectName(objectName);
         workingLog.setUsed(Constants.STATUS.ACTIVE.value);
         workingLogRepository.save(workingLog);
         return workingLog;
