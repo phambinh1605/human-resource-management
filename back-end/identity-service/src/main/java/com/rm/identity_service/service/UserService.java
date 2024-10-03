@@ -61,13 +61,13 @@ public class UserService {
         user.setUserStatus(UserStatus.ONLINE);
         user = userRepository.save(user);
 
-
         //profile handling
         var profileRequest = profileMapper.toProfileCreationRequest(request);
         profileRequest.setUserId(user.getId());
         profileRequest.setRoles(request.getRoles());
         profileRequest.setUsername(request.getUsername());
         profileRequest.setUserStatus(user.getUserStatus());
+        profileRequest.setDepartmentIds(request.getDepartmentIds());
         String requestJson = objectMapper.writeValueAsString(profileRequest);
         profileClient.createProfile(requestJson,file);
         return userMapper.toUserResponse(user);

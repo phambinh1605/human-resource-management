@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -26,5 +27,5 @@ public class ProfileCreationRequest {
     UserStatus userStatus;
     String avatar;
     LocalDate dob;
-    String department;
+    List<String> departmentIds;
 }

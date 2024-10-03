@@ -54,6 +54,7 @@ public class UserController {
                 .message("Delete user success")
                 .build();
     }
+
     @PatchMapping("/edit/{userId}")
     public ApiResponse<UserResponse> editUser(@PathVariable String userId, @RequestBody UserCreationRequest request) throws JsonProcessingException {
         return ApiResponse.<UserResponse>builder()

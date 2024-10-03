@@ -8,10 +8,11 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.Set;
 
 @Repository
 public interface UserProfileRepository extends JpaRepository<UserProfile, String>, JpaSpecificationExecutor<UserProfile> {
-    Optional<UserProfile> getUserProfileByUserId(String userId);
+    UserProfile getUserProfileByUserId(String userId);
 
     @Override
     Page<UserProfile> findAll(Pageable pageable);

@@ -72,7 +72,7 @@ export class AddUserComponent implements OnInit {
   }
 
   isFormValid(): boolean {
-    return !!(this.user.fullName && this.user.phoneNumber && this.user.email && this.user.department && this.selectedRoles.length > 0);
+    return !!(this.user.fullName && this.user.phoneNumber && this.user.email && this.user.departmentIds && this.selectedRoles.length > 0);
   }
 
   isPasswordValid(): boolean {
@@ -84,8 +84,8 @@ export class AddUserComponent implements OnInit {
 
 onDepartmentChange(event: any): void {
   this.selectedDepartmentId = event.value;
-  this.user.department = this.selectedDepartmentId
-  console.log(this.user.department)
+  this.user.departmentIds = [this.selectedDepartmentId]
+  console.log(this.user.departmentIds)
 }
 
 
@@ -133,7 +133,6 @@ onDepartmentChange(event: any): void {
     const formData = new FormData();
     // Append the JSON request object
     formData.append('request', new Blob([JSON.stringify(this.user)], { type: 'application/json' }));
-    
     // Append the file if it exists, otherwise append the default avatar
     if (this.fileInput.nativeElement.files && this.fileInput.nativeElement.files[0]) {
         formData.append('avatar', this.fileInput.nativeElement.files[0]);
@@ -145,7 +144,6 @@ onDepartmentChange(event: any): void {
             formData.append('avatar', defaultFile);
         } catch (error) {
             console.error('Error fetching default image:', error);
-            // Handle the error appropriately (e.g., show a message to the user)
             return;
         }
     }

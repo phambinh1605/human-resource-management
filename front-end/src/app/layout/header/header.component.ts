@@ -50,6 +50,7 @@ export class HeaderComponent implements OnInit {
       this.user = user || {} as User;
       console.log("user header", this.user);
     });
+    
     // Subscribe to route changes
     this.router.events.subscribe(() => {
       this.currentRoute = this.router.url;
@@ -82,7 +83,9 @@ export class HeaderComponent implements OnInit {
   navigateToLogin() {
     this.router.navigate(['/login']);
   }
-
+  changePassword(): void {
+    this.router.navigate(['/change-password', this.userId]);
+  }
   logout(): void {
     this.authService.logout(this.token).subscribe(
       () => {

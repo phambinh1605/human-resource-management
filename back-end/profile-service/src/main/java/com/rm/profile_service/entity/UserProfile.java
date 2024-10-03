@@ -1,5 +1,6 @@
 package com.rm.profile_service.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.rm.commonlibrary.enums.RoleType;
 import com.rm.commonlibrary.enums.UserStatus;
 import com.rm.profile_service.configuration.RolesConverter;
@@ -8,6 +9,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 
@@ -31,7 +33,11 @@ public class UserProfile {
     String address;
     LocalDate dob;
     UserStatus userStatus;
-    String department;
+
+    @ManyToMany(mappedBy = "members")
+    @JsonBackReference
+    private List<Department> departments;
+
     @Column(columnDefinition = "JSON")
     @Convert(converter = RolesConverter.class)
     Set<RoleType> roles;

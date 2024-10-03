@@ -10,6 +10,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { Department } from '../../models/department.model';
+
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -34,9 +35,9 @@ export class ProfileComponent implements OnInit{
 
   ngOnInit(): void {
      this.route.paramMap.subscribe(params => {
-      const userId = params.get('userId');
-      if (userId) {
-        this.userId = userId;
+      this.userId = params.get('userId') || '';
+      console.log(this.userId)
+      if (this.userId) {
         this.apiService.getProfileByUserId(this.userId).subscribe((profile) => {
           this.profile = profile;
           console.log(this.profile);
@@ -71,7 +72,8 @@ export class ProfileComponent implements OnInit{
   navigateToEditInfo() {
     this.router.navigate([`/profile/edit/${this.userId}`]);
   }
+
   navigateToChangePassword() {
-    this.router.navigate(['/change-password']);
+    this.router.navigate([`/change-password/${this.userId}`]);
   }
 }

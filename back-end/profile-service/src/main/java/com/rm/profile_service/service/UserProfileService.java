@@ -8,8 +8,10 @@ import com.rm.commonlibrary.exception.AppException;
 import com.rm.profile_service.dto.request.ProfileCreationRequest;
 import com.rm.profile_service.dto.response.PageResponse;
 import com.rm.profile_service.dto.response.UserProfileResponse;
+import com.rm.profile_service.entity.Department;
 import com.rm.profile_service.entity.UserProfile;
 import com.rm.profile_service.mapper.UserProfileMapper;
+import com.rm.profile_service.repository.DepartmentRepository;
 import com.rm.profile_service.repository.UserProfileRepository;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -21,21 +23,26 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Slf4j
+
 public class UserProfileService {
     UserProfileRepository userProfileRepository;
     UserProfileMapper userProfileMapper;
     UploadService uploadService;
+    DepartmentRepository departmentRepository;
     ObjectMapper objectMapper;
     KafkaTemplate<String, String> kafkaTemplate;
     DepartmentService departmentService;
+
     //create profile
     public UserProfileResponse createProfile(ProfileCreationRequest request, MultipartFile file) throws JsonProcessingException {
         UserProfile userProfile = this.userProfileMapper.toUserProfile(request);
@@ -45,9 +52,14 @@ public class UserProfileService {
         userProfile.setAvatar(avatar);
 
         userProfile = this.userProfileRepository.save(userProfile);
-        if (userProfile.getDepartment() != null) {
-            List<String> singletonList = Collections.singletonList(userProfile.getUserId());
-            this.departmentService.updateMembers(userProfile.getDepartment(), singletonList);
+
+        //handle saving member department
+        if (request.getDepartmentIds() != null) {
+            log.error(request.getDepartmentIds().toString());
+            for (String dId : request.getDepartmentIds()) {
+                // Calling the service for each departmentId with the userId as a singletonList
+                departmentService.pushNewMember(dId, userProfile.getUserId() );
+            }
         }
         return this.userProfileMapper.toUserProfileResponse(userProfile);
     }
@@ -67,11 +79,11 @@ public class UserProfileService {
     }
 
     //filter profiles
-    public Page<UserProfileResponse> searchProfile(String status, String role,String name, Pageable pageable) {
+    public Page<UserProfileResponse> searchProfile(String userStatus, String role,String name, Pageable pageable) {
         // Create the Specification to fetch all user profiles
         Specification<UserProfile> spec = Specification
                 .where(SpecificationService.hasRole(role))
-                .and(SpecificationService.hasStatus(status))
+                .and(SpecificationService.hasStatus(userStatus))
                 .and(SpecificationService.hasName(name));
         // Use the repository to find all matching user profiles with pagination
         Page<UserProfile> userProfiles = userProfileRepository.findAll(spec, pageable);
@@ -82,16 +94,22 @@ public class UserProfileService {
 
     //get a profile
     public UserProfileResponse getProfile(String userId) {
-        var userProfile = this.userProfileRepository.getUserProfileByUserId(userId)
-                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+        var userProfile = this.userProfileRepository.getUserProfileByUserId(userId);
+
+        if (userProfile == null) {
+            throw new AppException(ErrorCode.PROFILE_NOT_FOUND);
+        }
         return this.userProfileMapper.toUserProfileResponse(userProfile);
 
     }
 
     //edit profile
     public UserProfileResponse editProfile(ProfileCreationRequest request, MultipartFile file, String userId) {
-        var userProfile = this.userProfileRepository.getUserProfileByUserId(userId)
-                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+        var userProfile = this.userProfileRepository.getUserProfileByUserId(userId);
+
+        if (userProfile == null) {
+            throw new AppException(ErrorCode.PROFILE_NOT_FOUND);
+        }
 
         //handle image
         if (file != null && !file.isEmpty()) {
@@ -111,8 +129,11 @@ public class UserProfileService {
 
     //update username
     public UserProfileResponse updateCredential(String username, String userId, String userStatus) {
-        var userProfile = this.userProfileRepository.getUserProfileByUserId(userId)
-                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+        var userProfile = this.userProfileRepository.getUserProfileByUserId(userId);
+
+        if (userProfile == null) {
+            throw new AppException(ErrorCode.PROFILE_NOT_FOUND);
+        }
         //update
         if(username != null) {
             String oldUsername = userProfile.getUsername();
@@ -132,8 +153,11 @@ public class UserProfileService {
 
     //delete profile
     public void deleteProfile(String userId) {
-        var profile = this.userProfileRepository.getUserProfileByUserId(userId)
-                .orElseThrow(() -> new AppException(ErrorCode.PROFILE_NOT_FOUND));
+        var profile = this.userProfileRepository.getUserProfileByUserId(userId);
+
+        if (profile == null) {
+            throw new AppException(ErrorCode.PROFILE_NOT_FOUND);
+        }
         String avatar = profile.getAvatar();
         this.uploadService.handleDeleteAvatar(avatar);
         this.userProfileRepository.delete(profile);

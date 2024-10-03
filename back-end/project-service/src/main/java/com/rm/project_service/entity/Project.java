@@ -1,6 +1,7 @@
 package com.rm.project_service.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.rm.commonlibrary.enums.ProjectStatus;
 import com.rm.commonlibrary.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,11 +26,11 @@ public class Project {
     String projectCode;
     String pmId;
     @ElementCollection
-
     @CollectionTable(name="project_employee", joinColumns = @JoinColumn(name = "project_id"))
     Set<String> employeeIds = new HashSet<>();
+
     @Enumerated(EnumType.STRING)
-    UserStatus userStatus;
+    ProjectStatus status;
     String description;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     LocalDate startDate;

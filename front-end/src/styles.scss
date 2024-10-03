@@ -13,21 +13,8 @@ body {
 body input:enabled:focus{
     box-shadow: unset !important;
     border-color: unset !important;
+}
 
-  }
-
-// <uniquifier>: Use a unique and descriptive class name
-// <weight>: Use a value from 300 to 800
-// .custom-dropdown  {
-//     font-size: 4px; /* Applies to all dropdowns */
-// }
-// .p-dropdown-label {
-//     font-size: 12px; /* Font size for the selected label */
-// }
-
-// .p-dropdown-item {
-//     font-size: 12px;
-// }
 .b-sch-event-wrap:not(.b-milestone-wrap).b-active .b-sch-event {
     outline: 0.3em solid #f44336;
     outline-offset: 3px;

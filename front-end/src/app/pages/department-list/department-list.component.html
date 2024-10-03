@@ -2,6 +2,7 @@
 
     <div class="flex items-center justify-between p-4" (click)="navigateAddDepartment()">
         <app-button text="Thêm phòng ban" icon_name="pi pi-plus"></app-button>
+        
     </div>
         <ul class="department-tree ">
             <ng-container *ngFor="let dept of rootDepartments">       
@@ -12,24 +13,41 @@
         </ul>
       
     <!-- template outlet -->
-      <ng-template #departmentNode let-dept>
-        <div class="department-node">
-          <span  class="mr-4 cursor-pointer flex items-center justify-center" (click)="toggleExpand(dept.id)">
-            <i [class]="'pi ' + (isExpanded(dept.id) ? ' pi-caret-down' : 'pi-caret-right') + ' text-[18px] hover:text-blue-500'"></i>
+    <ng-template #departmentNode let-dept>
+      <div class="department-node flex items-center justify-between p-4 bg-white rounded-lg shadow hover:shadow-lg transition-shadow duration-200 ease-in-out">
+        <div class="flex items-center">
+          <span class="mr-4 cursor-pointer" (click)="toggleExpand(dept.id)">
+            <i [class]="'pi ' + (isExpanded(dept.id) ? 'pi-caret-down' : 'pi-caret-right') + ' text-sm hover:text-blue-500 transition-colors'"></i>
           </span>
-
-          <span (click)="toggleExpand(dept.id)" class="cursor-pointer hover:text-blue-500">{{ dept.departmentName }}</span>
-          <div class="ml-auto flex items-center justify-center gap-4"> 
-              <div class="p-2 border cursor-pointer border-blue-500 rounded-lg ">Xem thành viên</div>
-              <i (click)="deleteDepartment(dept.id)" class="pi pi-pen-to-square  text-[18px] hover:text-blue-500 cursor-pointer"></i>
-              <i (click)="deleteDepartment(dept.id)" class="pi pi-trash text-[18px] hover:text-red-500 cursor-pointer"></i>
+          <span class="cursor-pointer text-sm font-semibold hover:text-blue-600 transition-colors" (click)="toggleExpand(dept.id)">
+            {{ dept.departmentName }}
+          </span>
+        </div>
+    
+        <div class="flex items-center gap-4">
+          <div class="cursor-pointer rounded-lg text-sm font-medium text-gray-700 hover:text-blue-500 underline transition-colors" (click)="showDepartmentMember(dept.id)">
+            Xem thành viên
+          </div>
+          <div class="flex items-center gap-4">
+            <i (click)="editDepartment(dept.id)" class="pi pi-pencil text-sm text-gray-600 hover:text-blue-500 cursor-pointer transition-colors"></i>
+            <i (click)="deleteDepartment(dept.id)" class="pi pi-trash text-sm text-gray-600 hover:text-red-500 cursor-pointer transition-colors"></i>
           </div>
         </div>
-        <ul *ngIf="isExpanded(dept.id) && getChildDepartments(dept.id).length > 0">
-          <li *ngFor="let childDept of getChildDepartments(dept.id)" class="border-b rounded-lg">
-            <ng-container *ngTemplateOutlet="departmentNode; context: {$implicit: childDept}" />
-          </li> 
-        </ul>
-      </ng-template>
+      </div>
+    
+      <ul *ngIf="isExpanded(dept.id) && getChildDepartments(dept.id).length > 0" class="mt-4 pl-6 border-l-2 border-gray-200">
+        <li *ngFor="let childDept of getChildDepartments(dept.id)" class="mb-2 last:mb-0">
+          <ng-container *ngTemplateOutlet="departmentNode; context: { $implicit: childDept }"></ng-container>
+        </li>
+      </ul>
+    </ng-template>
+
+      <app-modal 
+      *ngIf="isModalOpen" 
+      [title]="'Thành viên phòng ban'"
+      [profiles]="departmentMembers"
+      (closeModalEvent)="closeModal()" 
+      [@fadeInOut]
+      ></app-modal>
 </div>
 

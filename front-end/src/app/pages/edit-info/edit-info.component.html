@@ -9,10 +9,6 @@
         </div>
     </div>
     
-     <!-- <div class="border-b p-2 h-12 flex items-center ">
-         <span>Tên đăng nhập</span>
-         <input class="border h-10 w-[60%] rounded-lg ml-auto px-2" [(ngModel)]="profile.username">
-     </div>  -->
      
      <div class="border-b p-2 h-12 flex items-center ">
          <span class="font-semibold">Họ và tên</span>
@@ -31,11 +27,15 @@
         <span class="font-semibold">Sinh nhật</span>
         <div class="flex items-center border h-10 w-[60%] rounded-lg ml-auto px-2">
             <p-calendar 
-            styleClass="w-full"
             [(ngModel)]="dob" 
             dateFormat="dd/mm/yy"
-            [showIcon]="true" 
             (onSelect)="handleSelectDate($event)"
+            [showIcon]="true" 
+            [showOnFocus]="false" 
+            inputId="buttondisplay"
+            [showClear]="true"
+            [readonlyInput]="true"
+            placeholder="Chọn ngày sinh"
             ></p-calendar>
         </div>
     </div>

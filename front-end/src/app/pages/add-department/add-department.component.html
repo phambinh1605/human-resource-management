@@ -1,5 +1,5 @@
-<div class=" pt-10 bg-white w-full rounded-lg h-[100vh]">
-    <form (submit)="handleSubmit()" class="bg-[#f2f2f2] pt-20 px-4 flex flex-col gap-8 items-center m-auto h-[80vh] w-[70%] rounded-lg">
+<div class=" pt-10 bg-white w-full rounded-lg h-[100vh] text-sm">
+    <form (submit)="handleSubmit()" class="pt-20 px-4 flex flex-col gap-8 items-center m-auto h-[80vh] w-[70%] rounded-lg">
         <h2 class="font-semibold text-2xl">Tạo mới phòng ban</h2>
         <div class="flex items-center gap-4 w-full mr-auto">
             <label for="projectCode flex-1 font-semibold">Tên phòng ban</label>
@@ -7,14 +7,14 @@
             type="text"
             name="projectCode"
             [(ngModel)]="department.departmentName"
-            class=" ml-auto border p-2 w-1/2 border-blue-500 rounded-md" 
+            class=" ml-auto border p-2 w-1/2 rounded-md" 
             placeholder="Nhập tên phòng ban" 
             />
         </div>
 
         <div class="flex items-center gap-4 w-full ">
             <label for="projectName">Thuộc phòng ban cấp trên</label>
-            <div class="ml-auto border border-blue-500 rounded-md">
+            <div class="ml-auto rounded-md border p-2 w-1/2">
                 <p-dropdown 
                 name="projectId"
                 styleClass="custom-dropdown w-full h-[30px] items-center border-none"
@@ -28,17 +28,17 @@
                 </p-dropdown>
             </div>   
         </div>
-        <div class="flex items-center gap-4 w-full mr-auto rounded-md">
+        <div class="flex items-center  w-full mr-auto rounded-md">
             <span class="font-normal w-full">Thêm thành viên</span>
-            <div class="flex items-center gap-4 w-full mr-auto">
-                <span class="ml-auto border w-1/2 p-2 border-blue-500 rounded-md w-full cursor-pointer text-center hover:bg-blue-500 hover:text-white"
+            <div class="flex items-center gap-4 w-full mr-auto w-1/2">
+                <span class="ml-auto border w-1/2 p-2 rounded-md w-full cursor-pointer text-center hover:bg-blue-500 hover:text-white"
                     (click)="openModal()"
                 >{{ getEmployeeDisplay() }}</span>
             </div> 
         </div>
         <div class="flex items-center gap-4 w-full justify-end mt-auto">
-            <app-button type="submit" text="Hủy" icon_name="pi pi-times"></app-button>
-            <app-button type="submit" text="Thêm phòng ban" icon_name="pi pi-plus"></app-button>
+            <app-button [text]="'Hủy'" [icon_name]="'pi pi-times'" (click)="handleCancel()"></app-button>
+            <app-button [text]="'Thêm phòng ban'" [icon_name]="'pi pi-plus'" (click)="handleSubmit()"></app-button>
         </div>
     </form>
 

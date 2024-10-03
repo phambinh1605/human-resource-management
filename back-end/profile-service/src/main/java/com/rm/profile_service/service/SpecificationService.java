@@ -68,7 +68,7 @@ public class SpecificationService {
                 return criteriaBuilder.disjunction(); // No match if enum conversion fails
             }
 
-            return criteriaBuilder.equal(root.get("status"), userStatusEnum);
+            return criteriaBuilder.equal(root.get("userStatus"), userStatusEnum);
         };
     }
 }

@@ -52,7 +52,7 @@ public class DepartmentController {
         return ResponseUtils.getResponseEntity(result);
     }
 
-    @PutMapping(value = "/department/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PatchMapping(value = "/department/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> update(@PathVariable String id, @RequestBody DepartmentDTO payload) {
         Object result = departmentService.update(id, payload);
         return ResponseUtils.getResponseEntity(result);

@@ -1,6 +1,5 @@
 package com.rm.identity_service.dto.response;
 
-import com.rm.commonlibrary.enums.Gender;
 import com.rm.commonlibrary.enums.RoleType;
 import com.rm.commonlibrary.enums.UserStatus;
 import lombok.AccessLevel;
@@ -9,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -25,6 +25,6 @@ public class UserProfileResponse {
     String address;
     UserStatus userStatus;
     LocalDate dob;
-    String department;
+    List<String> departmentIds;
     Set<RoleType> roles;
 }

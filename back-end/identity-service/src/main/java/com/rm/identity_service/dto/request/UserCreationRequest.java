@@ -1,10 +1,7 @@
 package com.rm.identity_service.dto.request;
 
-import com.rm.commonlibrary.enums.Gender;
 import com.rm.commonlibrary.enums.RoleType;
 import com.rm.commonlibrary.enums.UserStatus;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
@@ -13,8 +10,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
-import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -34,7 +31,7 @@ public class UserCreationRequest {
     LocalDate dob;
     String avatar;
     Set<RoleType> roles;
-    String department;
+    List<String> departmentIds;
     UserStatus userStatus;
 }
 

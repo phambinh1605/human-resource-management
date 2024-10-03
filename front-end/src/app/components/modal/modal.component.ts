@@ -21,6 +21,7 @@ export class ModalComponent implements OnInit{
   
   @Input() checkedProfiles: Profile[] = [];
   @Input() profiles: Profile[] = [];
+  @Input() title: string = '';
 
   processedProfiles: Profile[] = [];
   constructor(private apiService: ApiService) {}
@@ -33,6 +34,7 @@ export class ModalComponent implements OnInit{
         isSelected: this.checkedProfiles.some(p => p.userId === profile.userId)
       }));
     }
+    console.log(this.profiles)
   }
 
    
@@ -70,5 +72,6 @@ export class ModalComponent implements OnInit{
     this.showCheckedProfilesEvent.emit(profiles);
     this.closeModal();
   }
+  
 
 }

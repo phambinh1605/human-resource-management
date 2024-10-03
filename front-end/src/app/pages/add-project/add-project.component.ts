@@ -11,6 +11,8 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { ModalComponent } from '../../components/modal/modal.component';
 import { animate, style, transition, trigger } from '@angular/animations';
+import { ButtonComponent } from '../../components/button/button.component';
+import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
 @Component({
   selector: 'app-add-project',
   standalone: true,
@@ -20,7 +22,9 @@ import { animate, style, transition, trigger } from '@angular/animations';
     FormsModule,
     DatePipe,
     CommonModule, 
-    ModalComponent
+    ModalComponent,
+    ButtonComponent,
+    SearchBarComponent
   ],
   providers: [DatePipe, MessageService],
   templateUrl: './add-project.component.html',
@@ -53,6 +57,7 @@ export class AddProjectComponent implements OnInit{
   isModalOpen: boolean = false;
   profiles: Profile[] = [];
   checkedProfiles: Profile[] = [];
+  isSubmitted: boolean = false;
 
   constructor(
     private apiService: ApiService,
@@ -62,9 +67,11 @@ export class AddProjectComponent implements OnInit{
     private location: Location,
   ) {}
 
-
-
   token = localStorage.getItem('token') || ''
+
+  isFormValid(): boolean {
+    return !!(this.project.projectName && this.project.projectCode && this.project.pmId);
+  }
 
   ngOnInit(): void {
     this.project.status = this.status;
@@ -92,11 +99,17 @@ export class AddProjectComponent implements OnInit{
     const token = localStorage.getItem('token')
   }
 
+
   onStatusChange(event: any): void {
     this.project.status = event.value
   }
 
   handleSubmit(): void {
+    this.isSubmitted = true;
+    console.log(this.project)
+    if (!this.isFormValid()) {
+      return;
+    }
     const formattedDate = this.datePipe.transform(this.startDate, 'dd/MM/yyyy') || '';
     this.project.startDate = formattedDate;
     this.project.employeeIds = this.checkedProfiles.map(profile => profile.userId)
@@ -108,7 +121,17 @@ export class AddProjectComponent implements OnInit{
         summary: 'Success',
         detail: 'Thêm dự án thành công'
       });
+    }, (err) => {
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Error',
+        detail: 'Có lỗi xảy ra, vui lòng thử lại'
+      });
     })
+  }
+
+  handleCancel(): void {
+    this.location.back()
   }
 
   selectProfile(profile: Profile): void {
@@ -119,8 +142,9 @@ export class AddProjectComponent implements OnInit{
     this.checkedProfiles = profiles
   }
 
-   openModal(): void {
-    this.isModalOpen = true;
+  openModal(): void {
+    this.profiles = this.profiles.filter(p => p.userId !== this.project.pmId)
+    this.isModalOpen = true;    
   }
 
 

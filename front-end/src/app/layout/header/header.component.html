@@ -12,7 +12,7 @@
         <p *ngIf="currentRoute === '/add-project'" class="font-semibold text-xl">Tạo dự án</p>
         <p *ngIf="currentRoute.includes('/project/')" class="font-semibold text-xl">Chi tiết dự án</p>
         <p *ngIf="currentRoute.includes('/add-work')" class="font-semibold text-xl">Khai báo công việc</p>
-        <p *ngIf="currentRoute === '/change-password'" class="font-semibold text-xl">Đổi thông tin đăng nhập</p>
+        <p *ngIf="currentRoute.includes('/change-password')" class="font-semibold text-xl">Đổi thông tin đăng nhập</p>
         <p *ngIf="currentRoute === '/work'" class="font-semibold text-xl">Danh sách công việc</p>
         <p *ngIf="currentRoute === '/department'" class="font-semibold text-xl">Danh sách phòng ban</p>
         <p *ngIf="currentRoute.includes('/add-department')" class="font-semibold text-xl">Tạo phòng ban</p>
@@ -36,9 +36,8 @@
          [routerLink]="roles.includes('ADMIN') ? null : '/profile/' + userId" 
          class="font-semibold" 
          [class.cursor-pointer]="!roles.includes('ADMIN')" 
-         [class.hover:text-blue-500]="!roles.includes('ADMIN')">{{username}}
-        </span>
-         
+         [class.hover:text-blue-500]="!roles.includes('ADMIN')">{{user.username ? user.username : username}}
+        </span>         
         <div class="dropdown">
             <ng-container *ngIf="user$ | async as user">
                 <img *ngIf="user" class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 z-20"
@@ -47,14 +46,11 @@
                     : 'https://cdn0.iconfinder.com/data/icons/unigrid-flat-human-vol-2/90/011_101_anonymous_anonym_hacker_vendetta_user_human_avatar-512.png'"
                   alt="User Avatar"
                   (click)="toggleDropdown()" />
-                  <!-- <img *ngIf="user$ | async as user" class="object-cover hover:border-2 hover:border-blue-500 cursor-pointer rounded-full w-8 h-8 z-20"
-                  [src]="'http://localhost:4040/api/v1/profile/img/' + user?.avatar"
-                  alt="User Avatar"
-                  (click)="toggleDropdown()" /> -->
               </ng-container>
               
             <div *ngIf="isDropdownOpen" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10">
-                <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer">Đổi mật khẩu</a>
+                <a (click)="changePassword()"
+                class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer">Đổi mật khẩu</a>
                 <a (click)="logout()"
                     class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer">Đăng xuất</a>
             </div>

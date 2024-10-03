@@ -28,7 +28,7 @@ export const routes: Routes = [
       { path: 'profile/:userId', component: ProfileComponent },
       { path: 'add-user', component: AddUserComponent},
       { path: 'add-project', component: AddProjectComponent},
-      { path: 'change-password', component: ChangePasswordComponent },
+      { path: 'change-password/:userId', component: ChangePasswordComponent },
       { path: 'project', component: ProjectListComponent},
       { path: 'project/:id', component: ProjectDetailComponent},
       { path: 'department', component: DepartmentListComponent },
