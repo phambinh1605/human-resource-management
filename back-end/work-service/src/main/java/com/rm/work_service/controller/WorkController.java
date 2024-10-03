@@ -1,8 +1,10 @@
 package com.rm.work_service.controller;
 
 import com.rm.work_service.dto.WorkDTO;
+import com.rm.work_service.dto.WorkingLogDTO;
 import com.rm.work_service.dto.request.WorkSearchRequest;
 import com.rm.work_service.service.WorkService;
+import com.rm.work_service.service.WorkingLogService;
 import com.rm.work_service.utils.ResponseUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 public class WorkController {
 
     final WorkService workService;
+    final WorkingLogService workingLogService;
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> findById(@PathVariable String id) {
