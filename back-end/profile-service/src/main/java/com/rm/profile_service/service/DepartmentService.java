@@ -15,6 +15,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -82,11 +84,13 @@ public class DepartmentService {
     }
 
 
+
     public void pushNewMember(String departmentId, String memberId){
         Department department = departmentRepository.findById(departmentId).orElseThrow(() -> new CustomException(ErrorApp.NOT_FOUND));
         UserProfile newMember = this.userProfileRepository.getUserProfileByUserId(memberId);
         if (newMember == null) {
             throw new AppException(ErrorCode.PROFILE_NOT_FOUND);
+
         }
         log.error(newMember.toString());
         List<UserProfile> memberList = department.getMembers();
@@ -107,6 +111,7 @@ public class DepartmentService {
     }
 
 
+
 //    public void deleteByDepartment(Department department) {
 //        departmentMemberRepository.findAllByDepartmentIdAndUsed(department.getId(), department.getUsed()).forEach(entity -> {
 //            if (entity.getUsed().equals(0)) {
@@ -116,4 +121,11 @@ public class DepartmentService {
 //            departmentMemberRepository.save(entity);
 //        });
 //    }
+
+    public Page<Department> search(Pageable pageable) {
+        if (pageable == null || pageable.isUnpaged()) {
+            return departmentRepository.search(Pageable.unpaged());
+        }
+        return departmentRepository.search(pageable);
+    }
 }

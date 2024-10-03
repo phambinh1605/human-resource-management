@@ -22,21 +22,11 @@
           <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct/1.5.5.Final/mapstruct-1.5.5.Final.jar" />
         </processorPath>
         <module name="profile-service" />
-        <module name="work-service" />
-        <module name="project-service" />
         <module name="identity-service" />
+        <module name="project-service" />
+        <module name="work-service" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="api-gateway" target="19" />
-      <module name="backend" target="1.5" />
-      <module name="common-library" target="17" />
-      <module name="eureka-server" target="19" />
-      <module name="identity-service" target="17" />
-      <module name="profile-service" target="17" />
-      <module name="project-service" target="17" />
-      <module name="work-service" target="17" />
-    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">

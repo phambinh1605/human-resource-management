@@ -4,162 +4,51 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d73b039a-b6e6-422d-b0d7-0fe13923a230" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__com_github_luben_zstd_jni_1_5_6_3.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_apache_kafka_kafka_clients_3_7_1.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_lz4_lz4_java_1_8_0.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_mongodb_bson_5_0_1.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_mongodb_bson_record_codec_5_0_1.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_mongodb_mongodb_driver_core_5_0_1.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_mongodb_mongodb_driver_sync_5_0_1.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_boot_spring_boot_starter_data_mongodb_3_3_2.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_data_spring_data_mongodb_4_3_2.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_kafka_spring_kafka_3_2_2.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_retry_spring_retry_2_0_7.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_springframework_spring_messaging_6_1_11.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Maven__org_xerial_snappy_snappy_java_1_1_10_5.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/backend.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/configuration/RolesConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/dto/response/PageResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/service/SpecificationService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/service/UploadService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/project-service/src/main/java/com/rm/project_service/controller/ProjectController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/project-service/src/main/java/com/rm/project_service/dto/request/ProjectCreationRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/project-service/src/main/java/com/rm/project_service/dto/response/ProjectResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/project-service/src/main/java/com/rm/project_service/entity/Project.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/project-service/src/main/java/com/rm/project_service/mapper/ProjectMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/project-service/src/main/java/com/rm/project_service/repository/ProjectRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/project-service/src/main/java/com/rm/project_service/service/ProjectService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/project-service/src/main/java/com/rm/project_service/utils/LocalDateDeserializer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/WorkServiceApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/work_service/controller/WorkController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/work_service/dto/request/WorkRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/work_service/dto/response/WorkResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/work_service/enums/Status.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/work_service/enums/WorkType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/work_service/mapper/WorkMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/work_service/repository/WorkRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back-end/work-service/src/main/java/com/rm/work_service/service/WorkService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/uiDesigner.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/api-gateway/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/api-gateway/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/api-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/api-gateway/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/api-gateway/src/main/java/com/rm/api_gateway/ApiGatewayApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/api-gateway/src/main/java/com/rm/api_gateway/ApiGatewayApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/api-gateway/src/main/java/com/rm/api_gateway/config/WebClientConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/api-gateway/src/main/java/com/rm/api_gateway/config/WebClientConfiguration.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/api-gateway/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/api-gateway/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/configuration/CustomJwtDecoder.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/configuration/CustomJwtDecoder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/dto/response/ApiResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/dto/response/ApiResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/Department.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/Department.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/ErrorCode.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/ErrorCode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/Gender.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/Gender.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/RoleType.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/RoleType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/Status.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/enums/Status.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/exception/AppException.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/exception/AppException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/common-library/src/main/java/com/rm/commonlibrary/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/eureka-server/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/eureka-server/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/eureka-server/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/eureka-server/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/IdentityServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/IdentityServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/configuration/AppInitConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/configuration/AppInitConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/configuration/CorsConfig.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/configuration/CustomJwtDecoder.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/configuration/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/controller/AuthenticationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/controller/AuthenticationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/controller/RoleController.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/controller/RoleController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/controller/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/request/ProfileCreationRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/request/ProfileCreationRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/request/RoleRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/request/RoleRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/request/UserCreationRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/request/UserCreationRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/response/AuthenticationResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/response/AuthenticationResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/response/RoleResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/response/RoleResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/response/UserProfileResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/response/UserProfileResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/response/UserResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/dto/response/UserResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/entity/Role.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/entity/Role.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/entity/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/mapper/ProfileMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/mapper/ProfileMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/mapper/UserMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/mapper/UserMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/repository/RoleRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/repository/RoleRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/repository/UserRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/repository/httpClient/ProfileClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/repository/httpClient/ProfileClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/service/AuthenticationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/service/AuthenticationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/java/com/rm/identity_service/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/identity-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/identity-service/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/ProfileServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/ProfileServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/configuration/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/controller/UserProfileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/controller/UserProfileController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/dto/request/ProfileCreationRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/dto/request/ProfileCreationRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/dto/response/UserProfileResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/dto/response/UserProfileResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/entity/UserProfile.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/entity/UserProfile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/mapper/UserProfileMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/mapper/UserProfileMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/repository/UserProfileRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/repository/UserProfileRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/service/UserProfileService.java" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/java/com/rm/profile_service/service/UserProfileService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back-end/profile-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/back-end/profile-service/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/angular.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/app.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/app.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/app.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/app.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/components/button/button.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/components/button/button.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/components/search-bar/search-bar.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/components/search-bar/search-bar.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/components/search-bar/search-bar.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/components/search-bar/search-bar.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/layout/header/header.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/layout/header/header.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/layout/header/header.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/layout/header/header.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/layout/layout.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/layout/layout.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/layout/layout.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/layout/layout.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/layout/side-bar/side-bar.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/layout/side-bar/side-bar.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/layout/side-bar/side-bar.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/layout/side-bar/side-bar.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/models/profile.model.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/models/profile.model.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/models/user.model.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/models/user.model.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/add-user/add-user.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/add-user/add-user.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/add-user/add-user.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/add-user/add-user.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/add-user/add-user.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/add-user/add-user.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/employee-list/employee-list.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/employee-list/employee-list.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/employee-list/employee-list.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/employee-list/employee-list.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/employee-list/employee-list.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/employee-list/employee-list.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/login/login.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/login/login.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/login/login.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/login/login.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/profile/profile.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/profile/profile.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/pages/profile/profile.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/pages/profile/profile.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/services/api.service.spec.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/services/api.service.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/app/utils/api-path.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/app/utils/api-path.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front-end/src/styles.scss" beforeDir="false" afterPath="$PROJECT_DIR$/front-end/src/styles.scss" afterDir="false" />
-    </list>
+    <list default="true" id="d73b039a-b6e6-422d-b0d7-0fe13923a230" name="Changes" comment="&lt;fix&gt; create" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="MavenImportPreferences">
-    <option name="generalSettings">
-      <MavenGeneralSettings>
-        <option name="useMavenConfig" value="true" />
-      </MavenGeneralSettings>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
     </option>
   </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="dev" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="JpbToolWindowState">
+    <option name="isToolWindowVisible" value="false" />
+  </component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="2mH5YFovJSfdRavlLoQCfF1Y2FO" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.com.rm.profile_service.repository in profile-service.executor": "Run",
     "RequestMappingsPanelOrder0": "0",
     "RequestMappingsPanelOrder1": "1",
     "RequestMappingsPanelWidth0": "75",
@@ -167,23 +56,83 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.ApiGatewayApplication.executor": "Debug",
+    "Spring Boot.EurekaServerApplication.executor": "Debug",
+    "Spring Boot.ProfileServiceApplication.executor": "Debug",
+    "Spring Boot.WorkServiceApplication.executor": "Debug",
     "WebServerToolWindowFactoryState": "false",
-    "last_opened_file_path": "C:/Users/DELL/IdeaProjects/resource_management",
+    "git-widget-placeholder": "dev-department",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Tool/resource_management/back-end/work-service/src/main/java/com/rm/work_service/utils",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
+    ]
   }
 }]]></component>
+  <component name="ReactorSettings">
+    <option name="notificationShown" value="true" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Tool\resource_management\back-end\work-service\src\main\java\com\rm\work_service\utils" />
+      <recent name="D:\Tool\resource_management\back-end\work-service\src\main\java\com\rm\work_service\service" />
+      <recent name="D:\Tool\resource_management\back-end\work-service\src\main\java\com\rm\work_service\repository" />
+      <recent name="D:\Tool\resource_management\back-end\work-service\src\main\java\com\rm\work_service\entity" />
+      <recent name="D:\Tool\resource_management\back-end\work-service\src\main\java\com\rm\work_service\dto" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.rm.work_service.entity" />
+      <recent name="com.rm.work_service.dto.request" />
+      <recent name="com.rm.work_service.controller" />
+    </key>
+  </component>
   <component name="RunDashboard">
     <option name="configurationTypes">
       <set>
+        <option value="MicronautRunConfigurationType" />
+        <option value="QuarkusRunConfigurationType" />
         <option value="SpringBootApplicationConfigurationType" />
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.EurekaServerApplication">
+  <component name="RunManager" selected="Spring Boot.WorkServiceApplication">
+    <configuration name="com.rm.profile_service.repository in profile-service" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="profile-service" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.rm.profile_service.repository.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.rm.profile_service.repository" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="eureka-server" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="eureka-server" />
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="ApiGatewayApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="api-gateway" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.rm.api_gateway.ApiGatewayApplication" />
@@ -226,6 +175,58 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="docker-compose.yml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="docker-compose.yml.mongodb: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="mongodb" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="docker-compose.yml.mysql: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="envFilePath" value="" />
+          <option name="services">
+            <list>
+              <option value="mysql" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.com.rm.profile_service.repository in profile-service" />
+        <item itemvalue="Docker.docker-compose.yml: Compose Deployment" />
+        <item itemvalue="Docker.docker-compose.yml.mysql: Compose Deployment" />
+        <item itemvalue="Docker.docker-compose.yml.mongodb: Compose Deployment" />
+        <item itemvalue="JUnit.com.rm.profile_service.repository in profile-service" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-17.0.9-corretto-17.0.9-249ae16d76d6-98297cd8" />
+        <option value="jdk-21.0.2-corretto-21.0.2-f644763e9732-54352fe9" />
+      </set>
+    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -236,10 +237,73 @@
       <option name="presentableId" value="Default" />
       <updated>1726720706971</updated>
       <workItem from="1726720708050" duration="771000" />
+      <workItem from="1727340363202" duration="893000" />
+      <workItem from="1727341369092" duration="431000" />
+      <workItem from="1727342258760" duration="50000" />
+      <workItem from="1727343269536" duration="2639000" />
+      <workItem from="1727401484326" duration="1701000" />
+      <workItem from="1727404308154" duration="508000" />
+      <workItem from="1727405098999" duration="423000" />
+      <workItem from="1727405929099" duration="933000" />
+      <workItem from="1727409396717" duration="1650000" />
+      <workItem from="1727670550967" duration="157000" />
+      <workItem from="1727670744668" duration="2822000" />
+      <workItem from="1727680293160" duration="1238000" />
+      <workItem from="1727681827359" duration="1479000" />
+      <workItem from="1727683349677" duration="643000" />
+      <workItem from="1727684043151" duration="928000" />
+      <workItem from="1727685006238" duration="948000" />
+      <workItem from="1727686056745" duration="978000" />
+      <workItem from="1727687067354" duration="189000" />
+      <workItem from="1727687276621" duration="271000" />
+      <workItem from="1727687576031" duration="48000" />
+      <workItem from="1727688273412" duration="784000" />
+      <workItem from="1727689133614" duration="208000" />
+      <workItem from="1727689452392" duration="34000" />
+      <workItem from="1727689499194" duration="1645000" />
     </task>
+    <task id="LOCAL-00001" summary="&lt;add&gt; Department">
+      <option name="closed" value="true" />
+      <created>1727343307855</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1727343307855</updated>
+    </task>
+    <task id="LOCAL-00002" summary="&lt;add&gt; Department">
+      <option name="closed" value="true" />
+      <created>1727401585899</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1727401585899</updated>
+    </task>
+    <task id="LOCAL-00003" summary="&lt;add&gt; xml">
+      <option name="closed" value="true" />
+      <created>1727665776568</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1727665776568</updated>
+    </task>
+    <task id="LOCAL-00004" summary="&lt;fix&gt; create">
+      <option name="closed" value="true" />
+      <created>1727866522133</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1727866522133</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="&lt;add&gt; Department" />
+    <MESSAGE value="&lt;add&gt; xml" />
+    <MESSAGE value="&lt;fix&gt; create" />
+    <option name="LAST_COMMIT_MESSAGE" value="&lt;fix&gt; create" />
   </component>
 </project>

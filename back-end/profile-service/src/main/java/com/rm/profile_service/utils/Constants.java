@@ -11,4 +11,14 @@ public class Constants {
     public static final String TIMEZONE_VN = "Asia/Ho_Chi_Minh";
     public static final MathContext MATH_CONTEXT = MathContext.UNLIMITED;
 
+    public enum STATUS {
+        ACTIVE(1),
+        IN_ACTIVE(0);
+
+        public final int value;
+
+        STATUS(int value) {
+            this.value = value;
+        }
+    }
 }

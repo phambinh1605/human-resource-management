@@ -11,6 +11,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -39,6 +40,11 @@ public class DepartmentController {
         Object result = departmentService.findAll();
         return ResponseUtils.getResponseEntity(result);
 }
+    @GetMapping(value = "/department/page", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> search(Pageable pageable) {
+        Object result = departmentService.search(pageable);
+        return ResponseUtils.getResponseEntity(result);
+    }
 
     @PostMapping(value = "/department", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> create(@RequestBody DepartmentDTO payload) {
