@@ -46,6 +46,7 @@ export class DepartmentListComponent implements OnInit {
       this.departments = data?.data;
       this.rootDepartments = this.departments.filter(d => !d.parentDepartmentId);
       this.childDepartments = new Set(this.departments.map(dept => dept.id));
+      console.log(this.departments)
     });
   }
 

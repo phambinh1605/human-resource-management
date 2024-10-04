@@ -88,7 +88,7 @@ export class ApiService {
   //get all work
   getWorks(token: String, page: number, size: number) : Observable<Work[]> {
     const headers = this.createHeaders(token)
-    return this.http.get<Work[]>(CONFIG.GATEWAY+API_PATH.WORK_LIST+`? page=${page}&size=${size}`, {headers})
+    return this.http.get<Work[]>(CONFIG.GATEWAY+API_PATH.WORK_LIST+`?page=${page}&size=${size}`, {headers})
   }
 
   //add work
@@ -100,7 +100,7 @@ export class ApiService {
   //delete works
   deleteWorks(token: String, workIds: string[]) : Observable<Work> {
     const headers = this.createHeaders(token)
-    return this.http.delete<Work>(CONFIG.GATEWAY+API_PATH.DELETE_WORK, {headers, body: workIds})
+    return this.http.delete<Work>(CONFIG.GATEWAY+API_PATH.DELETE_WORK_LIST, {headers, body: workIds})
   }
 
   //get department by id

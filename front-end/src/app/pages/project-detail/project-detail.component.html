@@ -151,7 +151,7 @@
             <tr *ngFor="let employee of projectEmployees" >
                 <td class="p-2 ">{{ employee.fullName }}</td>
                 <td class="p-2 ">{{ employee.roles.join(', ') }}</td>
-                <td class="p-2 ">{{ employee.department }}</td>
+                <td class="p-2 ">{{ employee.departments?.join(', ') || 'N/A' }}</td>
                 <td class="p-2 ">{{ employee.email }}</td>
                 <td class="p-2 ">{{ employee.phoneNumber }}</td>       
             </tr>

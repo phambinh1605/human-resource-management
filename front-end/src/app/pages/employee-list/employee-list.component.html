@@ -52,7 +52,7 @@
                             >{{ profile.fullName}}</td>
                             <td class="p-2 ml-auto border-r">{{ profile.email }}</td>
                             <td class="p-2 ml-auto border-r">{{ profile.phoneNumber }}</td>
-                            <td class="p-2 ml-auto border-r">{{ profile.department }}</td>
+                            <td class="p-2 ml-auto border-r">{{ getDepartmentNames(profile)}}</td>
                             <td class="p-2 ml-auto border-r">{{ profile.roles.join(', ') || 'N/A'}}</td>
                             <td class="p-2 ml-auto font-normal border-r"
                             [ngClass]="{'text-blue-500': profile.userStatus === 'ONLINE', 'text-gray-300': profile.userStatus === 'OFFLINE'}"

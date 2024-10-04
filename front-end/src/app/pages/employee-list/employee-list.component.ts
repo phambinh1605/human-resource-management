@@ -93,25 +93,28 @@ export class EmployeeListComponent implements OnInit {
 
      ngOnInit(): void {
       if (this.token) {
-        this.fetchDepartment().subscribe({
-          next: () => {
+        // this.fetchDepartment().subscribe({
+        //   next: () => {
             this.onFilterChange()
-          },
-          error: (error) => {
-            console.error('Error fetching departments:', error);
-          }
-        });
+        //   },
+        //   error: (error) => {
+        //     console.error('Error fetching departments:', error);
+        //   }
+        // });
       } else {
         console.error("No token found!");
       }
     }
 
-  fetchDepartment(): Observable<any> {
-    return this.apiService.getDepartments(this.token).pipe(
-      tap((res: any) => {
-        this.departments = res?.data;
-      })
-    );
+  // fetchDepartment(): Observable<any> {
+  //   return this.apiService.getDepartments(this.token).pipe(
+  //     tap((res: any) => {
+  //       this.departments = res?.data;
+  //     })
+  //   );
+  // }
+  getDepartmentNames(profile: any): string {
+    return profile.departments?.map((d: any) => d.departmentName).join(', ') || 'N/A';
   }
 
   onFilterChange(): void {
@@ -125,9 +128,10 @@ export class EmployeeListComponent implements OnInit {
             return {
               ...p,
               roles: p.roles.map((role: string) => convertRole(role)),
-              department: this.departments.find(d => d.id === p.department)?.departmentName || 'N/A'
+              // departments: this.departments.find(d => d.id === p.department)?.departmentName || 'N/A'
             }
-          });
+          })
+          console.log(this.profiles)
         },
         error: (error) => {
           console.error('Error filtering profiles:', error);

@@ -9,6 +9,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface WorkRepository extends JpaRepository<Work, String> {
     @Query("SELECT w FROM Work w " +
@@ -18,4 +20,5 @@ public interface WorkRepository extends JpaRepository<Work, String> {
             "AND ((:#{#request.startDate} IS NULL AND :#{#request.endDate} IS NULL) OR CAST(w.createTime AS date) BETWEEN CAST(:#{#request.startDate} AS date) AND CAST(:#{#request.endDate} AS date))")
     Page<Work> search(@Param("request") WorkSearchRequest request, Pageable pageable);
 
+    List<Work> findAllByIdIn(List<String> ids);
 }

@@ -41,9 +41,9 @@ export class ProfileComponent implements OnInit{
         this.apiService.getProfileByUserId(this.userId).subscribe((profile) => {
           this.profile = profile;
           console.log(this.profile);
-          this.fetchDepartment(this.profile.department).subscribe({
+          this.fetchDepartment(this.profile.departments[0]).subscribe({
             next: (res) => {
-              this.profile.department = res.data.departmentName;
+              this.profile.departments = res.data.departmentName;
             },
             error: (err) => {
               console.log("Error fetch department: ",err);
@@ -53,6 +53,11 @@ export class ProfileComponent implements OnInit{
       }
      });
   }
+
+  getDepartmentNames(profile: any): string {
+    return profile.departments?.map((d: any) => d.departmentName).join(', ') || 'N/A';
+  }
+
 
   fetchDepartment(deptId: string): Observable<any> {
     return this.apiService.getDepartmentById(this.token, deptId)

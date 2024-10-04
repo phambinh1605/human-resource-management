@@ -7,7 +7,7 @@ export interface Profile {
     phoneNumber : string,
     address : string,
     dob : string,
-    department : string,
+    departments : string[],
     roles : string[],
     userStatus: string,
     isSelected: boolean

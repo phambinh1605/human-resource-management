@@ -31,13 +31,17 @@ export class WorkListComponent implements OnInit{
   ngOnInit(): void {
     this.apiService.getWorks(this.token, this.page, this.size).subscribe({
       next: (res: any) => {
-        this.works = res?.result?.data;
+        this.works = res?.data?.content;
+        console.log(res.data.content.id)
         this.works.map(work => {
-          this.apiService.getProjectDetail(this.token, work.projectId).subscribe((res: any) => {
-            work.projectName = res?.result?.projectName
-            console.log(work.projectName)
+          this.apiService.getProjectDetail(this.token, work.projectId).subscribe({
+            next: (res: any) => {
+              work.projectName = res?.result?.projectName || 'Chưa có dự án'
+            },
+            error: (error) => {
+              work.projectName = 'Chưa có dự án'
+            }
           })
-          console.log(work.doerId)
           this.fetchDoers(work)
         })
       },
@@ -47,13 +51,14 @@ export class WorkListComponent implements OnInit{
     })
   }
 
+
+
   fetchDoers(work: Work) {
-    this.apiService.getProfileByUserId(work.doerId).subscribe((res: any) => {
+    this.apiService.getProfileByUserId(work.performerId).subscribe((res: any) => {
       console.log(res)
-      work.doerName = res?.fullName
+      work.performerId = res?.fullName
     })
   }
-
 
   toggleSelection(work: Work) {
     if (this.selectedWorks.includes(work)) {
@@ -64,6 +69,7 @@ export class WorkListComponent implements OnInit{
     this.workIds = this.selectedWorks.map(work => work.id)
     console.log(this.workIds)
   }
+
   deleteWorks() {
     this.apiService.deleteWorks(this.token, this.workIds).subscribe({
       next: (res: any) => {

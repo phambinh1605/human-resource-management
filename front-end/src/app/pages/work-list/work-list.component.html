@@ -1,4 +1,4 @@
-<div class="overflow-x-auto bg-white rounded-lg p-4">
+<div class=" bg-white rounded-lg p-4">
     <div class="flex gap-4 items-center mb-4 border-b pb-2">
         <app-button [icon_name]="'pi pi-plus'" [text]="'Khai báo công việc'" (click)="moveToAddWork()"></app-button>
         <app-button [icon_name]="'pi pi-download'" [text]="'Tải dữ liệu'" ></app-button>
@@ -24,15 +24,15 @@
         <tbody class="bg-white divide-y divide-gray-200 text-sm">
             <tr *ngFor="let work of works">
                 <td class="px-4 py-4 whitespace-nowrap">
-                    <input type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 flex items-center justify-center cursor-pointer"
+                    <input  *ngIf="work.status !== 'APPROVED'" type="checkbox" class="form-checkbox h-5 w-5 text-gray-600 flex items-center justify-center cursor-pointer"
                     (change)="toggleSelection(work)">
                 </td>
                 <td *ngIf="work.projectName" class="px-4 py-4 whitespace-nowrap">{{work.projectName}}</td>
-                <td class="px-4 py-4 whitespace-nowrap">{{work.workContent}}</td>
-                <td class="px-4 py-4 whitespace-nowrap">{{work.workType === 'OFFICE' ? 'Hành chính' : 'OT'}}</td>
-                <td class="px-4 py-4 whitespace-nowrap">{{work.doerName}}</td>
-                <td class="px-4 py-4 whitespace-nowrap">{{work.declareTime | date:'dd/MM/yyyy HH:mm' }}</td>
-                <td class="px-4 py-4 whitespace-nowrap text-center">{{work.workHour}}</td> 
+                <td class="px-4 py-4 whitespace-nowrap">{{work.description}}</td>
+                <td class="px-4 py-4 whitespace-nowrap">{{work.type === 'OFFICE' ? 'Hành chính' : 'OT'}}</td>
+                <td class="px-4 py-4 whitespace-nowrap">{{work.performerId}}</td>
+                <td class="px-4 py-4 whitespace-nowrap">{{work.workDate | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td class="px-4 py-4 whitespace-nowrap text-center">{{work.workHours}}</td> 
                 <td class="px-4 py-4 whitespace-nowrap">
                     <div *ngIf="work.status" class="flex gap-2 items-center p-2 rounded-full justify-center"
                      [ngClass]="{'bg-blue-100': work.status === 'PENDING', 'bg-green-100': work.status === 'APPROVED', 'bg-red-100': work.status === 'REJECTED'}">

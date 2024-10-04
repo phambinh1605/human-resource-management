@@ -29,7 +29,7 @@
         <div class=" justify-between bg-[#f2f2f2] rounded-lg w-full p-2 h-16 flex items-center ">
             <span>Phòng ban</span>
          <div class="flex flex-col rounded-lg gap-1 justify-center ml-auto w-[60%]">
-            <span *ngIf="isSubmitted && !user.department" class="text-red-500 text-xs">* Vui lòng chọn phòng ban</span>
+            <span *ngIf="isSubmitted && !user.departmentIds" class="text-red-500 text-xs">* Vui lòng chọn phòng ban</span>
                  <p-dropdown 
                  name="projectId"
                  styleClass="custom-dropdown w-full h-10 p-2 items-center border-none"

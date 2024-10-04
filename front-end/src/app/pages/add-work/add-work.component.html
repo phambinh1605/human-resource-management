@@ -17,7 +17,7 @@
                         name="projectId"
                         styleClass="custom-dropdown w-full h-[30px] flex items-center border-none"
                         autofocusFilter="false"
-                        [(ngModel)]="work.workType"
+                        [(ngModel)]="work.type"
                         [options]="workTypeOptions" 
                         (onChange)="onWorkTypeChange($event)"
                         placeholder="Chọn loại công việc"
@@ -69,7 +69,7 @@
                 type="text" 
                 class="text-sm font-normal  border w-1/2 p-2 rounded-md" 
                 placeholder="Nhập số giờ thực hiện"
-                [(ngModel)]="work.workHour"
+                [(ngModel)]="work.workHours"
                 >     
             </div>
 
@@ -96,7 +96,7 @@
                 <textarea 
                 class="text-sm font-normal border w-1/2 h-20 p-2 rounded-md" 
                 placeholder="Nhập nội dung công việc"
-                [(ngModel)]="work.workContent"
+                [(ngModel)]="work.description"
                 ></textarea>
             </div>
 
