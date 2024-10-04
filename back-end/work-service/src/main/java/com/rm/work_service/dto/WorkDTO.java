@@ -5,6 +5,8 @@ import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -18,11 +20,11 @@ public class WorkDTO {
 
     Integer workHours;
 
-    LocalDate workDate;
+    LocalDateTime workDate;
 
-    LocalDate reportDate;
+    LocalDateTime reportDate;
 
-    LocalDate approveDate;
+    LocalDateTime approveDate;
 
     String projectId;
 
@@ -35,4 +37,6 @@ public class WorkDTO {
     String status;
 
     String description;
+
+    List<WorkingLogDTO> workingLogs;
 }

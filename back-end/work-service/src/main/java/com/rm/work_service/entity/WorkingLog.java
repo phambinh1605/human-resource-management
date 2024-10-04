@@ -38,4 +38,6 @@ public class WorkingLog extends BaseEntity{
     String descriptionOld;
 
     String descriptionNew;
+
+    String note;
 }

@@ -27,4 +27,6 @@ public class WorkingLogDTO {
     String descriptionOld;
 
     String descriptionNew;
+
+    String note;
 }

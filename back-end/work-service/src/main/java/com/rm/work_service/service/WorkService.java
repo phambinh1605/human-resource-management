@@ -5,8 +5,10 @@ import com.rm.work_service.dto.WorkDTO;
 import com.rm.work_service.dto.WorkingLogDTO;
 import com.rm.work_service.dto.request.WorkSearchRequest;
 import com.rm.work_service.entity.Work;
+import com.rm.work_service.entity.WorkingLog;
 import com.rm.work_service.repository.WorkRepository;
 import com.rm.work_service.repository.WorkingLogRepository;
+import com.rm.work_service.utils.Constants;
 import com.rm.work_service.utils.ErrorApp;
 import com.rm.work_service.utils.Exceptions.CustomException;
 import jakarta.validation.constraints.NotNull;
@@ -19,8 +21,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -49,14 +51,13 @@ public class WorkService {
             modelMapper.map(payload, work);
             if (!Objects.equals(previousStatus, payload.getStatus())) {
                 WorkingLogDTO workingLogDTO = new WorkingLogDTO();
-                workingLogDTO.setObjectName("Work");
                 workingLogDTO.setStatusNew(payload.getStatus());
                 workingLogDTO.setStatusOld(work.getStatus());
                 workingLogDTO.setWorkHourNew(String.valueOf(payload.getWorkHours()));
                 workingLogDTO.setWorkHourOld(String.valueOf(work.getWorkHours()));
                 workingLogDTO.setDescriptionNew(payload.getDescription());
                 workingLogDTO.setDescriptionOld(work.getDescription());
-                workingLogService.createWorkLog(workingLogDTO, work.getId());
+                workingLogService.createWorkLog(workingLogDTO, work.getId(), "Work");
             }
         } else {
             // Nếu không có id hoặc id không tồn tại thì tạo mới
@@ -64,7 +65,7 @@ public class WorkService {
             work.setId(UUID.randomUUID().toString());
             work.setUsed(1);
             WorkingLogDTO workingLogDTO = getWorkingLogDTO(payload, work);
-            workingLogService.createWorkLog(workingLogDTO, work.getId());
+            workingLogService.createWorkLog(workingLogDTO, work.getId(), "Work");
         }
 
         return workRepository.save(work);
@@ -72,10 +73,35 @@ public class WorkService {
 
 
     public Work update(String id, WorkDTO payload) {
-        var workTemp = workRepository.findById(id).orElseThrow(() -> new CustomException("Work not found"));
+        Work workTemp = workRepository.findById(id).orElseThrow(() -> new CustomException("Work not found"));
         modelMapper.map(payload, workTemp);
+        if (payload.getWorkingLogs() != null && !payload.getWorkingLogs().isEmpty()) {
+            WorkingLog workingLogUpdate = workingLogService.update(payload.getWorkingLogs(), workTemp.getId(), "Work");
+            if (workingLogUpdate != null) {
+                workTemp.setStatus(workingLogUpdate.getStatusNew());
+            }
+        }
         return workRepository.save(workTemp);
     }
+
+    public List<Work> updateList(List<WorkDTO> payloads) {
+        List<Work> updatedWorks = new ArrayList<>();
+        for (WorkDTO payload : payloads) {
+            Work workTemp = workRepository.findById(payload.getId())
+                    .orElseThrow(() -> new CustomException("Work with ID " + payload.getId() + " not found"));
+            modelMapper.map(payload, workTemp);
+            if (payload.getWorkingLogs() != null && !payload.getWorkingLogs().isEmpty()) {
+                WorkingLog workingLogUpdate = workingLogService.update(payload.getWorkingLogs(), workTemp.getId(), "Work");
+                if (workingLogUpdate != null) {
+                    workTemp.setStatus(workingLogUpdate.getStatusNew());
+                }
+            }
+
+            updatedWorks.add(workRepository.save(workTemp));
+        }
+        return updatedWorks;
+    }
+
 
     public Work findById(String id) {
         Work work = workRepository.findById(id).orElseThrow(() -> new CustomException(ErrorApp.NOT_FOUND));
@@ -97,7 +123,6 @@ public class WorkService {
     private WorkingLogDTO getWorkingLogDTO(WorkDTO payload, Work work) {
         WorkingLogDTO workingLogDTO = new WorkingLogDTO();
         workingLogDTO.setObjectId(work.getId());
-        workingLogDTO.setObjectName("Work");
         if (payload.getStatus() != null)
             workingLogDTO.setStatusNew(work.getStatus());
         else workingLogDTO.setStatusNew(null);

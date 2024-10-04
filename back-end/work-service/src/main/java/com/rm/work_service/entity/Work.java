@@ -9,6 +9,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -30,14 +31,14 @@ public class Work extends BaseEntity {
 
     Integer workHours;
 
-    @JsonFormat(pattern = "dd/MM/YYYY")
-    LocalDate workDate;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    LocalDateTime workDate;
 
-    @JsonFormat(pattern = "dd/MM/YYYY")
-    LocalDate reportDate;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    LocalDateTime reportDate;
 
-    @JsonFormat(pattern = "dd/MM/YYYY")
-    LocalDate approveDate;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    LocalDateTime approveDate;
 
     String projectId;
 
