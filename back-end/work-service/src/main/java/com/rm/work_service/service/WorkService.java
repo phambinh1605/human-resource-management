@@ -84,6 +84,25 @@ public class WorkService {
         return workRepository.save(workTemp);
     }
 
+    public List<Work> updateList(List<WorkDTO> payloads) {
+        List<Work> updatedWorks = new ArrayList<>();
+        for (WorkDTO payload : payloads) {
+            Work workTemp = workRepository.findById(payload.getId())
+                    .orElseThrow(() -> new CustomException("Work with ID " + payload.getId() + " not found"));
+            modelMapper.map(payload, workTemp);
+            if (payload.getWorkingLogs() != null && !payload.getWorkingLogs().isEmpty()) {
+                WorkingLog workingLogUpdate = workingLogService.update(payload.getWorkingLogs(), workTemp.getId(), "Work");
+                if (workingLogUpdate != null) {
+                    workTemp.setStatus(workingLogUpdate.getStatusNew());
+                }
+            }
+
+            updatedWorks.add(workRepository.save(workTemp));
+        }
+        return updatedWorks;
+    }
+
+
     public Work findById(String id) {
         Work work = workRepository.findById(id).orElseThrow(() -> new CustomException(ErrorApp.NOT_FOUND));
         work.setWorkingLogs(workingLogRepository.findAllByObjectIdAndUsed(id, work.getUsed()));

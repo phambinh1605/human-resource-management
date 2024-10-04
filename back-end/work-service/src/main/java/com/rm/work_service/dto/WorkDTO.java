@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -19,11 +20,11 @@ public class WorkDTO {
 
     Integer workHours;
 
-    LocalDate workDate;
+    LocalDateTime workDate;
 
-    LocalDate reportDate;
+    LocalDateTime reportDate;
 
-    LocalDate approveDate;
+    LocalDateTime approveDate;
 
     String projectId;
 

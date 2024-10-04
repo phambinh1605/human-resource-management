@@ -13,6 +13,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -43,6 +45,12 @@ public class WorkController {
     @PutMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> update(@PathVariable String id,@RequestBody WorkDTO dto) {
         Object result = workService.update(id, dto);
+        return ResponseUtils.getResponseEntity(result);
+    }
+
+    @PutMapping(value = "/update-list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> updateList(@RequestBody List<WorkDTO> dtos) {
+        Object result = workService.updateList(dtos);
         return ResponseUtils.getResponseEntity(result);
     }
 
