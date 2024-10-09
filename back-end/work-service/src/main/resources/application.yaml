@@ -11,6 +11,7 @@ spring:
     driverClassName: "com.mysql.cj.jdbc.Driver"
     username: internal_tool
     password: internal_tool
+
   servlet:
     multipart:
       enabled: true
@@ -21,6 +22,12 @@ spring:
     hibernate:
       ddl-auto: update
 
+  messages:
+    basename: messages
+    encoding: UTF-8
+    mvc:
+      locale: en_US
+      locale-resolver: fixed
 
   kafka:
     bootstrap-servers: localhost:9094

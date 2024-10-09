@@ -1,38 +1,40 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Profile } from '../../models/profile.model';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApiService } from '../../services/api/api.service';
 import { FormsModule } from '@angular/forms';
-import { CommonModule, DatePipe } from '@angular/common';
-import { DropdownModule } from 'primeng/dropdown';
+import { CommonModule, DatePipe, Location } from '@angular/common';
 import { CalendarModule } from 'primeng/calendar';
 import { ButtonComponent } from '../../components/button/button.component';
 import { UserStore } from '../../../store';
+
 @Component({
   selector: 'app-edit-info',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatePipe, CalendarModule, ButtonComponent],
+  imports: [CommonModule, FormsModule, 
+    DatePipe, CalendarModule, ButtonComponent, RouterLink],
   templateUrl: './edit-info.component.html',
   styleUrl: './edit-info.component.scss'
 })
+
 export class EditInfoComponent implements OnInit{
   profile: Profile = {} as Profile;
   username: string = '';
   imageSrc: string | ArrayBuffer | null = null;
   userId: string = '';
-  dob: Date = new Date();
+  dob: Date | null = null;
   genderOptions = [
     { label: 'Nam', value: 'MALE' },
     { label: 'Nữ', value: 'FEMALE' }
   ];
-  
-
+  currentUserId: string = localStorage.getItem('userId') || '';
 
   constructor(
     private router: Router,
     private route: ActivatedRoute,
     private apiService: ApiService,
-    private userStore: UserStore
+    private userStore: UserStore,
+    private location: Location
   ){
     this.userStore.getUser().subscribe((user) => {
       
@@ -69,6 +71,7 @@ export class EditInfoComponent implements OnInit{
     }
   }
 
+
   private previewImage(file: File) : void {
     const reader = new FileReader();
     reader.readAsDataURL(file)
@@ -84,6 +87,20 @@ export class EditInfoComponent implements OnInit{
     console.log("dob",this.profile.dob)
   }
 
+  handleInputDate(event: any) {
+    const inputValue = event.target.value;
+    if (inputValue) {
+      const [day, month, year] = inputValue.split('/').map(Number);
+      if (day && month && year) {
+        this.dob = new Date(year, month - 1, day);
+      } else {
+        this.dob = new Date();
+      }
+    } else {
+      this.dob = new Date();
+    }
+  }
+
 
 
   handleSaveInfo():void {
@@ -97,17 +114,16 @@ export class EditInfoComponent implements OnInit{
   this.sendFormData(formData);
   }
 
-  handleCancel():void {
-    this.router.navigate([`/profile/${this.userId}`]);
+  handleCancel() : void {
+    this.location.back();
   }
 
   private sendFormData(formData: FormData): void {
     this.apiService.editProfile(formData, this.userId).subscribe(
       (res: any) => {
-        console.log('Profile updated successfully', res);
-        console.log(res)
-
-        this.userStore.setUser({ avatar: res?.result?.avatar || '' });
+        if(this.userId === this.currentUserId) {
+          this.userStore.setUser({ avatar: res?.result?.avatar || '' });
+        } 
         console.log("avatar",this.profile.avatar)
         this.router.navigate([`/profile/${this.userId}`]);
       },

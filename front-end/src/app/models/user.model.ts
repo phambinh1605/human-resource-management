@@ -6,6 +6,6 @@ export interface User {
     email : string,
     phoneNumber : string,
     roles: string[],
-    department : string ,
-    status: string
+    departmentIds: string[] ,
+    userStatus: string
 }

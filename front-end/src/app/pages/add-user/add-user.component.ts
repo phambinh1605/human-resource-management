@@ -9,6 +9,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { MessageService } from 'primeng/api';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
+import { Department } from '../../models/department.model';
 @Component({
   selector: 'app-add-user',
   standalone: true,
@@ -20,15 +21,15 @@ import { Location } from '@angular/common';
 
 export class AddUserComponent implements OnInit {
   ngOnInit(): void {
-  
+    this.fetchDepartments();
   }
 
   rolesList = [
-    { label: 'Employee', value: 'EMPLOYEE' },
-    { label: 'HR', value: 'HR' },
-    { label: 'Project Manager', value: 'PM' },
-    { label: 'Accountant', value: 'ACCOUNTANT' },
-    { label: 'Director', value: 'DIRECTOR' },
+    { label: 'Nhân viên', value: 'EMPLOYEE' },
+    { label: 'Nhân sự', value: 'HR' },
+    { label: 'Quản lý dự án', value: 'PM' },
+    { label: 'Kế toán', value: 'ACCOUNTANT' },
+    { label: 'Giám đốc', value: 'DIRECTOR' },
     { label: 'Admin', value: 'ADMIN' },
   ];
 
@@ -40,6 +41,11 @@ export class AddUserComponent implements OnInit {
   selectedRoles: string[] = []; 
   selectedStatus: string = ''; 
   user: User = {} as User
+
+  departments: Department[] = [];
+  department: Department = {} as Department;
+  selectedDepartmentId: string = '';
+  departmentOptions: { label: string, value: string }[] = [];
 
   imageSrc: string | ArrayBuffer | null = null;
   defaultImage: string = '/img/default-avt.jpg';
@@ -57,38 +63,16 @@ export class AddUserComponent implements OnInit {
     private location: Location
   ) {}
 
-
-  async handleAddUser(isGoBack: boolean): Promise<void> { 
-    this.isGoBack = isGoBack;
-    this.isSubmitted = true;
-    if (!this.isFormValid() || !this.isPasswordValid()) {
-      return;
-    }
-    const formData = new FormData();
-    // Append the JSON request object
-    formData.append('request', new Blob([JSON.stringify(this.user)], { type: 'application/json' }));
-    
-    // Append the file if it exists, otherwise append the default avatar
-    if (this.fileInput.nativeElement.files && this.fileInput.nativeElement.files[0]) {
-        formData.append('avatar', this.fileInput.nativeElement.files[0]);
-    } else {
-        try {
-            const res = await fetch(this.defaultImage);
-            const blob = await res.blob();
-            const defaultFile = new File([blob], 'default-avatar.jpg', { type: 'image/jpeg' });
-            formData.append('avatar', defaultFile);
-        } catch (error) {
-            console.error('Error fetching default image:', error);
-            // Handle the error appropriately (e.g., show a message to the user)
-            return;
-        }
-    }
-    this.sendFormData(formData);
-  
+  fetchDepartments(): void { 
+      this.apiService.getDepartments(this.token).subscribe((data: any) => {
+      this.departments = data?.data;
+      this.departmentOptions = this.departments.map((department: any) => ({ label: department.departmentName, value: department.id }));
+      console.log(this.departmentOptions)
+    });
   }
 
   isFormValid(): boolean {
-    return !!(this.user.fullName && this.user.phoneNumber && this.user.email && this.user.department && this.selectedRoles.length > 0);
+    return !!(this.user.fullName && this.user.phoneNumber && this.user.email && this.user.departmentIds && this.selectedRoles.length > 0);
   }
 
   isPasswordValid(): boolean {
@@ -96,18 +80,12 @@ export class AddUserComponent implements OnInit {
   }
 
 
-  private sendFormData(formData: FormData): void {
-    this.apiService.addUser(this.token,formData).subscribe(
-        res => {
-            this.messageService.add({ severity: 'success', summary: 'Success', detail: 'User added successfully' });
-            if (this.isGoBack) {
-              this.location.back();
-            }
-        },
-        error => {
-            this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Error when adding user' });
-        }
-    );
+  
+
+onDepartmentChange(event: any): void {
+  this.selectedDepartmentId = event.value;
+  this.user.departmentIds = [this.selectedDepartmentId]
+  console.log(this.user.departmentIds)
 }
 
 
@@ -138,11 +116,52 @@ export class AddUserComponent implements OnInit {
   
   
   onStatusChange(event : any): void {
-    this.user.status = event.value.value
+    this.user.userStatus = event.value.value
   }
 
   onRoleChange(event: any): void {
     this.user.roles = event.value
+  }
+
+
+  async handleAddUser(isGoBack: boolean): Promise<void> { 
+    this.isGoBack = isGoBack;
+    this.isSubmitted = true;
+    if (!this.isFormValid() || !this.isPasswordValid()) {
+      return;
+    }
+    const formData = new FormData();
+    // Append the JSON request object
+    formData.append('request', new Blob([JSON.stringify(this.user)], { type: 'application/json' }));
+    // Append the file if it exists, otherwise append the default avatar
+    if (this.fileInput.nativeElement.files && this.fileInput.nativeElement.files[0]) {
+        formData.append('avatar', this.fileInput.nativeElement.files[0]);
+    } else {
+        try {
+            const res = await fetch(this.defaultImage);
+            const blob = await res.blob();
+            const defaultFile = new File([blob], 'default-avatar.jpg', { type: 'image/jpeg' });
+            formData.append('avatar', defaultFile);
+        } catch (error) {
+            console.error('Error fetching default image:', error);
+            return;
+        }
+    }
+    this.sendFormData(formData);
+  }
+
+  private sendFormData(formData: FormData): void {
+    this.apiService.addUser(this.token,formData).subscribe(
+        res => {
+            this.messageService.add({ severity: 'success', summary: 'Success', detail: 'User added successfully' });
+            if (this.isGoBack) {
+              this.location.back();
+            }
+        },
+        error => {
+            this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Error when adding user' });
+        }
+    );
   }
 
 }

@@ -6,6 +6,7 @@ import com.nimbusds.jose.crypto.MACVerifier;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
 import com.rm.commonlibrary.enums.ErrorCode;
+import com.rm.commonlibrary.enums.UserStatus;
 import com.rm.commonlibrary.exception.AppException;
 import com.rm.identity_service.dto.request.AuthenticationRequest;
 import com.rm.identity_service.dto.request.IntrospectRequest;
@@ -28,8 +29,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import java.text.ParseException;
+import java.time.Duration;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import java.util.StringJoiner;
 import java.util.UUID;
@@ -76,6 +77,10 @@ public class AuthenticationService {
         boolean authenticated = passwordEncoder.matches(request.getPassword(), user.getPassword());
         if(!authenticated) throw new AppException(ErrorCode.UNAUTHENTICATED);
 
+        //check status
+        boolean isActive = user.getUserStatus() == UserStatus.ONLINE;
+        if(!isActive) throw new AppException(ErrorCode.LOCKED);
+
         // gen token
         var token = generateToken(user);
         return AuthenticationResponse.builder()
@@ -86,7 +91,7 @@ public class AuthenticationService {
                 .build();
     }
 
-    //generate token
+
     private String generateToken(User user) throws JOSEException {
         //make Header with alg HS512
         JWSHeader jwsHeader = new JWSHeader(JWSAlgorithm.HS512);
@@ -95,7 +100,7 @@ public class AuthenticationService {
                .subject(user.getUsername())
                .issuer("resource-mn")
                .issueTime(new Date())
-               .expirationTime(new Date(Instant.now().plus(EXPIRE_TIME,ChronoUnit.HOURS).toEpochMilli()))
+               .expirationTime(new Date(Instant.now().plus(Duration.ofHours(EXPIRE_TIME)).toEpochMilli()))
                .claim("scope", buildScope(user))
                .jwtID(UUID.randomUUID().toString())
                .build();
@@ -121,7 +126,7 @@ public class AuthenticationService {
         //get expire time,...
         Date expireTime = (isToRefresh)
                 ? new Date(signedJWT.getJWTClaimsSet().getIssueTime()
-                        .toInstant().plus(REFRESH_TIME, ChronoUnit.SECONDS).toEpochMilli())
+                        .toInstant().plus(Duration.ofSeconds(REFRESH_TIME)).toEpochMilli())
                 : signedJWT.getJWTClaimsSet().getExpirationTime();
         //compare
         var verify = signedJWT.verify(verifier);
@@ -162,8 +167,9 @@ public class AuthenticationService {
         } catch (AppException appException) {
             log.warn("Token already expired");
         }
-
     }
+
+
     //Build a scope format for user's role
     private String buildScope(User user) {
         StringJoiner stringJoiner = new StringJoiner(" ");

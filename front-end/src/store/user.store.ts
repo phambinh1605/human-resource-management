@@ -33,8 +33,8 @@ export class UserStore {
       email : '',
       phoneNumber : '',
       roles: [],
-      department : '',
-      status: ''
+      departmentIds : [],
+      userStatus: ''
     };
     this.user$.next(initialState);
     

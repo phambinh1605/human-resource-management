@@ -16,20 +16,49 @@ import { DropdownModule } from 'primeng/dropdown';
 import { User } from '../../models/user.model';
 import { UserStore } from '../../../store';
 import { convertRole } from '../../utils/converter';
-
+import { Department } from '../../models/department.model';
+import { Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
+import { animate, style, transition, trigger } from '@angular/animations';
+import { NgScrollbarModule } from 'ngx-scrollbar';
 @Component({
   selector: 'app-employee-list',
   standalone: true,
   imports: [TableModule, CommonModule, PaginatorModule,
      SearchBarComponent, ButtonComponent, PaginatorComponent, 
-     RouterLink, ToastModule, DropdownModule, InputTextModule],
+     RouterLink, ToastModule, DropdownModule, InputTextModule, ConfirmDialogComponent, NgScrollbarModule],
 
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.scss',
-  providers: [MessageService, DropdownModule, InputTextModule]
+  providers: [MessageService, DropdownModule, InputTextModule, ConfirmDialogComponent],
+  animations: [
+    trigger('fadeInOut', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'translateY(100%)' }),
+        animate('200ms', style({ opacity: 1, transform: 'translateY(0)' }))
+      ]),
+      transition(':leave', [
+        animate('200ms', style({ opacity: 0, transform: 'translateY(100%)' }))
+      ])
+    ])
+  ]
 })
 
 export class EmployeeListComponent implements OnInit {
+  statusOptions: { label: string; value: string }[] = [
+    { label: 'Đang hoạt động', value: 'ONLINE' },
+    { label: 'Ngừng hoạt động', value: 'OFFLINE' }
+  ];
+  roleOptions: { label: string; value: string }[] = [
+    { label: 'Admin', value: 'ADMIN' },
+    { label: 'Nhân sự', value: 'HR' },
+    { label: 'Quản lý dự án', value: 'PM' },
+    { label: 'Ban giám đốc', value: 'DIRECTOR' },
+    { label: 'Kế toán', value: 'ACCOUNTANT' },
+    { label: 'Nhân viên', value: 'EMPLOYEE' }
+  ]
+
   user : User = {} as User
   profiles : Profile[] = []
   paginatedProfiles: Profile[] = [];
@@ -37,23 +66,18 @@ export class EmployeeListComponent implements OnInit {
   currentPage: number = 1;
   itemsPerPage: number = 10;
   totalPages: number = 0;
-  showConfirmDialog = false;
+  departments: Department[] = [];
+  showConfirmDeleteDialog = false;
+  showConfirmChangeStatusDialog = false;
   profileToDelete: Profile | null = null;
-  statusOptions: { label: string; value: string }[] = [
-    { label: 'ONLINE', value: 'ONLINE' },
-    { label: 'OFFLINE', value: 'OFFLINE' }
-  ];
-  roleOptions: { label: string; value: string }[] = [
-    { label: 'ADMIN', value: 'ADMIN' },
-    { label: 'HR', value: 'HR' },
-    { label: 'PM', value: 'PM' },
-    { label: 'DIRECTOR', value: 'DIRECTOR' },
-    { label: 'ACCOUNTANT', value: 'ACCOUNTANT' },
-    { label: 'EMPLOYEE', value: 'EMPLOYEE' }
-  ]
+  profileToChangeStatus: Profile | null = null;
+  changedStatus: string = '';
   selectedStatus: string = '';
   selectedRole: string = '';
   searchTerm: string = '';
+  token: string = localStorage.getItem('token') || '';
+  userChangedStatus: User = {} as User
+
   constructor(private apiService: ApiService,
      private http: HttpClient, 
      private messageService: MessageService, 
@@ -67,36 +91,30 @@ export class EmployeeListComponent implements OnInit {
       });
      }
 
-  ngOnInit(): void {
-    const token = localStorage.getItem('token');
-    if (token) {
-      this.apiService.getProfiles(token, this.currentPage, this.itemsPerPage).subscribe({
-        next: (res: any) => {
-          if (res?.result?.data) {
-            this.profiles = res.result.data.map((p: Profile) =>{
-              return {
-                ...p,
-                roles: p.roles.map((role: string) => convertRole(role))
-              }
-            });
-            this.totalItems = res.result.totalElements;
-            this.totalPages = res.result.totalPages;
-          } else {
-            console.error('Unexpected API response structure:', res);
-          }
-        },
-        error: (error) => {
-          console.error('Error fetching profiles:', error);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: 'Có lỗi xảy ra, vui lòng thử lại'
-          });
-        }
-      });
-    } else {
-      console.error("No token found!");
+     ngOnInit(): void {
+      if (this.token) {
+        // this.fetchDepartment().subscribe({
+        //   next: () => {
+            this.onFilterChange()
+        //   },
+        //   error: (error) => {
+        //     console.error('Error fetching departments:', error);
+        //   }
+        // });
+      } else {
+        console.error("No token found!");
+      }
     }
+
+  // fetchDepartment(): Observable<any> {
+  //   return this.apiService.getDepartments(this.token).pipe(
+  //     tap((res: any) => {
+  //       this.departments = res?.data;
+  //     })
+  //   );
+  // }
+  getDepartmentNames(profile: any): string {
+    return profile.departments?.map((d: any) => d.departmentName).join(', ') || 'N/A';
   }
 
   onFilterChange(): void {
@@ -104,9 +122,16 @@ export class EmployeeListComponent implements OnInit {
     if(token) {
       this.apiService.filterProfiles(token, this.currentPage - 1, this.itemsPerPage, this.selectedStatus, this.selectedRole, this.searchTerm).subscribe({
         next: (res: any) => {
-          this.profiles = res?.content;
           this.totalItems = res?.totalElements;
           this.totalPages = res?.totalPages;
+          this.profiles = res.content.map((p: Profile) => {
+            return {
+              ...p,
+              roles: p.roles.map((role: string) => convertRole(role)),
+              // departments: this.departments.find(d => d.id === p.department)?.departmentName || 'N/A'
+            }
+          })
+          console.log(this.profiles)
         },
         error: (error) => {
           console.error('Error filtering profiles:', error);
@@ -121,6 +146,7 @@ export class EmployeeListComponent implements OnInit {
       console.error("No token found!");
     }
   }
+
 
   onSearchChange(searchValue: string): void {
     this.searchTerm = searchValue;
@@ -145,41 +171,50 @@ export class EmployeeListComponent implements OnInit {
     this.router.navigate(['/profile/edit', profile.userId])
   }
 
-  changeStatus(profile: any, status: string): void {
-    const formData = new FormData();
-    formData.append('request', new Blob([JSON.stringify({status: status})], {type: 'application/json'}));
-    const token = localStorage.getItem('token');
-    if (token) {
-      this.apiService.editProfile(formData, profile.userId).subscribe({
-        next: (res: any) => {
-          this.onFilterChange()
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: `Cập nhật trạng thái thành công`
-          });
-        },
-        error: (error) => {
-          console.error('Error changing status:', error);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: 'Có lỗi xảy ra, vui lòng thử lại'
-          });
-        }
-      });
-    } else {
-      console.error("No token found!");
+ 
+  openConfirmDialog(profile: any, status: string) {
+    this.showConfirmChangeStatusDialog = true;
+    this.profileToChangeStatus = profile;
+    this.changedStatus = status
+  }
+
+  confirmChangeStatus(event: { status: string , profile: Profile | null }) {
+    this.showConfirmChangeStatusDialog = false;
+    if (event.profile) {
+      this.handleChangeStatus(event.profile, event.status)
     }
+  }
+  
+  handleChangeStatus(profile: Profile, status: string): void {
+    this.userChangedStatus.userStatus = status
+    this.apiService.changeCredentials(this.token, profile.userId, this.userChangedStatus).subscribe({
+      next: (res: any) => {
+        this.onFilterChange()
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Success',
+          detail: `Cập nhật trạng thái thành công`
+        });
+      }
+    })
+  }
+
+
+  changeStatus(profile : Profile, status: string): void {
+    this.showConfirmChangeStatusDialog = true;
+  }
+
+  cancelChangeStatus(): void {
+    this.showConfirmChangeStatusDialog = false;
   }
 
   confirmDelete(profile: any): void {
-    this.showConfirmDialog = true;
+    this.showConfirmDeleteDialog = true;
     this.profileToDelete = profile;
   }
 
   cancelDelete(): void {
-    this.showConfirmDialog = false;
+    this.showConfirmDeleteDialog = false;
     this.profileToDelete = null;
   }
 
@@ -198,18 +233,17 @@ export class EmployeeListComponent implements OnInit {
       const headers = new HttpHeaders({
         'Authorization': `Bearer ${token}`
       });
-
       const deleteUrl = `http://localhost:4040/api/v1/identity/delete/${this.profileToDelete.userId}`;
       this.http.delete(deleteUrl, { headers }).subscribe(
         () => {
           this.profiles = this.profiles.filter(p => p.username !== this.profileToDelete?.username);
-          // this.updatePaginatedProfiles();
           this.messageService.add({
             severity: 'success',
             summary: 'Success',
             detail: `Xóa nhân viên ${this.profileToDelete?.fullName} thành công`
           });
-          this.showConfirmDialog = false;
+          this.onFilterChange()
+          this.showConfirmDeleteDialog = false;
           this.profileToDelete = null;
         },
         (error) => {

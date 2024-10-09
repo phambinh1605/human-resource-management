@@ -1,10 +1,13 @@
-<nav class="flex gap-6 items-center p-4 bg-white shadow relative border-b border-blue-500 font-semibold rounded-lg overflow-hidden">
-    <a #tabLink (click)="setActiveTab('detail')" [class.text-blue-700]="activeTab === 'detail'"
-        class="text-gray-500 hover:text-blue-500 cursor-pointer relative">Chi tiết dự án</a>
-    <a #tabLink (click)="setActiveTab('employees')" [class.text-blue-700]="activeTab === 'employees'"
-        class="text-gray-500 hover:text-blue-500 cursor-pointer relative">Nhân viên dự án</a>
-    <a #tabLink (click)="setActiveTab('resources')" [class.text-blue-700]="activeTab === 'resources'"
-        class="text-gray-500 hover:text-blue-500 cursor-pointer relative">Nguồn lực</a>   
+<nav class="flex gap-6 items-center p-4 bg-white shadow relative font-semibold rounded-lg overflow-hidden">
+    <a #tabLink (click)="setActiveTab('detail')" 
+       [ngClass]="{'text-blue-500': activeTab === 'detail', 'text-gray-500': activeTab !== 'detail'}"
+       class="hover:text-blue-500 cursor-pointer relative">Chi tiết dự án</a>
+    <a #tabLink (click)="setActiveTab('employees')" 
+       [ngClass]="{'text-blue-500': activeTab === 'employees', 'text-gray-500': activeTab !== 'employees'}"
+       class="hover:text-blue-500 cursor-pointer relative">Nhân viên dự án</a>
+    <a #tabLink (click)="setActiveTab('resources')" 
+       [ngClass]="{'text-blue-500': activeTab === 'resources', 'text-gray-500': activeTab !== 'resources'}"
+       class="hover:text-blue-500 cursor-pointer relative">Nguồn lực</a>   
     <div class="absolute bottom-0 left-0 h-1 bg-blue-500 transition-all duration-300 ease-in-out rounded-full" 
          [ngStyle]="getUnderlineStyles()">
     </div>
@@ -15,51 +18,51 @@
 <div *ngIf="activeTab === 'detail'" class=" bg-white shadow rounded-lg p-4">
     <form class="w-full px-[10%] p-4">
         <!-- <h2 class="text-2xl font-bold mb-12 text-center">Chi tiết dự án</h2> -->
-        <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
+        <div class="mb-4 flex items-center justify-between border-gray-300 pb-2">
             <label for="projectName" class="text-sm font-medium  ">Tên dự án:</label>
             <input 
             type="text" 
             id="projectName" 
             name="projectName" 
             [value]="projectDetail.projectName"  
-            class="ml-2 mt-1 block w-1/2 rounded-md border border-blue-500 p-2 shadow-sm focus:border-blue-500 sm:text-sm"
+            class="ml-2 mt-1 block w-1/2 rounded-md border  p-2 shadow-sm focus: sm:text-sm"
             [readonly]="!isEditing" 
             [(ngModel)]="projectDetail.projectName">
         </div>
 
-        <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
-            <label for="projectCode" class="text-sm font-medium  ">Mã dự án:</label>
+        <div class="mb-4 flex items-center justify-between border-gray-300 pb-2">
+            <label for="projectCode" class="text-sm font-medium ">Mã dự án:</label>
             <input 
             type="text" 
             id="projectCode" 
             name="projectCode" 
             [value]="projectDetail.projectCode" 
-            class="ml-2 mt-1 block w-1/2 rounded-md border border-blue-500 p-2 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+            class="ml-2 mt-1 block w-1/2 rounded-md border  p-2 shadow-sm  sm:text-sm"
             [readonly]="!isEditing"
             [(ngModel)]="projectDetail.projectCode">
         </div>
-        <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
+        <div class="mb-4 flex items-center justify-between border-gray-300 pb-2">
             <label for="pmId" class="text-sm font-medium  ">Người quản lý:</label>
             <input 
             *ngIf="!isEditing" 
             type="text" id="pmId" name="pmId" 
             [value]="projectManager.fullName" 
-            class="ml-2 mt-1 block w-1/2 rounded-md border border-blue-500 p-2 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+            class="ml-2 mt-1 block w-1/2 rounded-md border  p-2 shadow-sm focus:  sm:text-sm"
             readonly>
 
-            <div *ngIf="isEditing" class=" ml-auto border w-1/2 border-blue-500 rounded-md">
+            <div *ngIf="isEditing" class=" ml-auto border w-1/2  rounded-md">
                 <p-dropdown 
                 name="pmId"
                 id="pmId" 
                 [(ngModel)]="projectDetail.pmId"
                 [options]="pmOptions" 
                 placeholder="Chọn quản lý"
-                styleClass="w-full text-red-500 custom-dropdown"
+                styleClass="w-full text-red-500 custom-dropdown p-2"
                 >
                 </p-dropdown>
             </div>
         </div>
-        <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
+        <div class="mb-4 flex items-center justify-between border-gray-300 pb-2">
             <label for="status" class="text-sm font-medium  ">Trạng thái:</label>
             <input 
             *ngIf="!isEditing" 
@@ -68,27 +71,27 @@
             name="status" 
             [value]="projectDetail.status === 'ONLINE' ? 'Đang hoạt động' : 'Ngừng hoạt động'" 
             [ngClass] = "{'text-blue-500' : projectDetail.status === 'ONLINE', 'text-gray-500' : projectDetail.status === 'OFFLINE'}"
-             class=" font-semibold ml-2 mt-1 block w-1/2 rounded-md border border-blue-500 p-2 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+             class=" font-semibold ml-2 mt-1 block w-1/2 rounded-md border  p-2 shadow-sm focus: focus:ring-blue-500 sm:text-sm"
              readonly>
 
-            <div *ngIf="isEditing" class=" ml-auto border w-1/2 border-blue-500 rounded-md">
+            <div *ngIf="isEditing" class=" ml-auto border w-1/2  rounded-md">
                 <p-dropdown 
                 name="status" 
                 id="status" 
                 [(ngModel)]="projectDetail.status" 
                 [options]="statusOptions" 
                 placeholder="Trạng thái" 
-                styleClass="w-full text-red-500 custom-dropdown">
+                styleClass="w-full text-red-500 custom-dropdown p-2">
                 </p-dropdown>
             </div>
         </div>
 
-        <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
+        <div class="mb-4 flex items-center justify-between border-gray-300 pb-2">
             <label for="startDate" class="text-sm font-medium  ">Ngày bắt đầu:</label>
-            <input *ngIf="!isEditing" type="text" id="startDate" name="startDate" [value]="projectDetail.startDate | date:'dd/MM/yyyy'" class="ml-2 mt-1 block w-1/2 rounded-md border border-blue-500 p-2 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+            <input *ngIf="!isEditing" type="text" id="startDate" name="startDate" [value]="projectDetail.startDate | date:'dd/MM/yyyy'" class="ml-2 mt-1 block w-1/2 rounded-md border  p-2 shadow-sm focus: focus:ring-blue-500 sm:text-sm"
              readonly>
 
-             <div *ngIf="isEditing" class="border border-blue-500 w-1/2 p-2 rounded-md ml-auto">
+             <div *ngIf="isEditing" class="border  w-1/2 p-2 rounded-md ml-auto">
                 <p-calendar id="startDate" 
                 name="startDate"
                 [showIcon]="true" 
@@ -99,25 +102,25 @@
                 dateFormat="dd/mm/yy"
                 ></p-calendar>
             </div>
-
         </div>
-        <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
+
+        <div class="mb-4 flex items-center justify-between border-gray-300 pb-2">
             <label for="description" class="text-sm font-medium  ">Mô tả:</label>
             <textarea 
             id="description" 
             name="description" 
             rows="3" [value]="projectDetail.description" 
             [(ngModel)]="projectDetail.description"
-            class="ml-2 mt-1 block w-1/2 rounded-md border border-blue-500 p-2 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+            class="ml-2 mt-1 block w-1/2 rounded-md border p-2 shadow-sm focus: focus:ring-blue-500 sm:text-sm"
             [readonly]="!isEditing"></textarea>
+        </div>
+        <div class="flex justify-end mt-4 gap-4">
+            <app-button *ngIf="!isEditing"  [text]="'Chỉnh sửa'" [icon_name]="'pi pi-file-edit'" (click)="handleEdit()">Chỉnh sửa</app-button>
+            <app-button *ngIf="isEditing" [text]="'Hủy'" [icon_name]="'pi pi-times'" (click)="handleCancelEdit()">Hủy</app-button>
+            <app-button *ngIf="isEditing" [text]="'Lưu'" [icon_name]="'pi pi-save'" (click)="handleSave()">Lưu</app-button>
         </div>
     </form>
 
-    <div class="flex justify-end mt-4 gap-4">
-        <app-button *ngIf="!isEditing"  [text]="'Chỉnh sửa'" [icon_name]="'pi pi-pencil'" (click)="handleEdit()">Chỉnh sửa</app-button>
-        <app-button *ngIf="isEditing" [text]="'Hủy'" [icon_name]="'pi pi-times'" (click)="handleCancelEdit()">Hủy</app-button>
-        <app-button *ngIf="isEditing" [text]="'Lưu'" [icon_name]="'pi pi-save'" (click)="handleSave()">Lưu</app-button>
-    </div>
 
     <!-- <div *ngIf="isEditing" class="flex justify-end mt-4">
     </div>  -->
@@ -133,8 +136,8 @@
 
 <!-- project employees -->
 <div *ngIf="activeTab === 'employees'" class=" bg-white shadow rounded-lg p-4">
-    <h1 class="text-xl font-semibold mb-4 text-center border-b pb-2 ">Nhân viên dự án</h1>
-    <table class="w-full">
+    <h1 class="text-xl font-semibold mb-4 text-center pb-2 ">Nhân viên dự án</h1>
+    <table class="w-full text-sm">
         <thead>
             <tr>
                 <th class="text-left p-2">Họ và tên</th>
@@ -146,11 +149,11 @@
         </thead>
         <tbody>
             <tr *ngFor="let employee of projectEmployees" >
-                <td class="p-2 bg-gray-100">{{ employee.fullName }}</td>
-                <td class="p-2 bg-gray-100">{{ employee.roles.join(', ') }}</td>
-                <td class="p-2 bg-gray-100">{{ employee.department }}</td>
-                <td class="p-2 bg-gray-100">{{ employee.email }}</td>
-                <td class="p-2 bg-gray-100">{{ employee.phoneNumber }}</td>       
+                <td class="p-2 ">{{ employee.fullName }}</td>
+                <td class="p-2 ">{{ employee.roles.join(', ') }}</td>
+                <td class="p-2 ">{{ employee.departments?.join(', ') || 'N/A' }}</td>
+                <td class="p-2 ">{{ employee.email }}</td>
+                <td class="p-2 ">{{ employee.phoneNumber }}</td>       
             </tr>
         </tbody>
     </table>

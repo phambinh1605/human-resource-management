@@ -7,6 +7,10 @@ import { User } from '../../models/user.model';
 import { UserStore } from '../../../store';
 import { ApiService } from '../../services/api/api.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { Department } from '../../models/department.model';
+
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -17,7 +21,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 
 export class ProfileComponent implements OnInit{
-      
+  token = localStorage.getItem('token') as string || '';
   profile : Profile = {} as Profile;
   user : User = {} as User
   userId: string = '';
@@ -31,17 +35,33 @@ export class ProfileComponent implements OnInit{
 
   ngOnInit(): void {
      this.route.paramMap.subscribe(params => {
-      const userId = params.get('userId');
-      if (userId) {
-        this.userId = userId;
+      this.userId = params.get('userId') || '';
+      console.log(this.userId)
+      if (this.userId) {
         this.apiService.getProfileByUserId(this.userId).subscribe((profile) => {
           this.profile = profile;
           console.log(this.profile);
+          this.fetchDepartment(this.profile.departments[0]).subscribe({
+            next: (res) => {
+              this.profile.departments = res.data.departmentName;
+            },
+            error: (err) => {
+              console.log("Error fetch department: ",err);
+            }
+          });
         });
       }
      });
   }
 
+  getDepartmentNames(profile: any): string {
+    return profile.departments?.map((d: any) => d.departmentName).join(', ') || 'N/A';
+  }
+
+
+  fetchDepartment(deptId: string): Observable<any> {
+    return this.apiService.getDepartmentById(this.token, deptId)
+  }
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   uploadImage() {
@@ -57,7 +77,8 @@ export class ProfileComponent implements OnInit{
   navigateToEditInfo() {
     this.router.navigate([`/profile/edit/${this.userId}`]);
   }
+
   navigateToChangePassword() {
-    this.router.navigate(['/change-password']);
+    this.router.navigate([`/change-password/${this.userId}`]);
   }
 }

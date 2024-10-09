@@ -6,6 +6,7 @@ import {CONFIG, API_PATH} from '../../utils/api-path'
 import { User } from '../../models/user.model';
 import { Project } from '../../models/project.model';
 import { Work } from '../../models/work.model';
+import { Department } from '../../models/department.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -87,7 +88,7 @@ export class ApiService {
   //get all work
   getWorks(token: String, page: number, size: number) : Observable<Work[]> {
     const headers = this.createHeaders(token)
-    return this.http.get<Work[]>(CONFIG.GATEWAY+API_PATH.WORK_LIST+`? page=${page}&size=${size}`, {headers})
+    return this.http.get<Work[]>(CONFIG.GATEWAY+API_PATH.WORK_LIST+`?page=${page}&size=${size}`, {headers})
   }
 
   //add work
@@ -99,6 +100,28 @@ export class ApiService {
   //delete works
   deleteWorks(token: String, workIds: string[]) : Observable<Work> {
     const headers = this.createHeaders(token)
-    return this.http.delete<Work>(CONFIG.GATEWAY+API_PATH.DELETE_WORK, {headers, body: workIds})
+    return this.http.delete<Work>(CONFIG.GATEWAY+API_PATH.DELETE_WORK_LIST, {headers, body: workIds})
+  }
+
+  //get department by id
+  getDepartmentById(token: String, deptId: string) : Observable<Department> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Department>(CONFIG.GATEWAY+API_PATH.DEPARTMENT_DETAIL, {headers, params: {id: deptId}})
+   }
+  //get all departments 
+  getDepartments(token: String) : Observable<Department[]> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Department[]>(CONFIG.GATEWAY+API_PATH.DEPARTMENTS, {headers})
+  }
+  //add department
+  addDepartment(token: String, department: Department) : Observable<Department> {
+    const headers = this.createHeaders(token)
+    return this.http.post<Department>(CONFIG.GATEWAY+API_PATH.ADD_DEPARTMENT, department, {headers})
+  }
+
+  //detele department by id
+  deleteDepartment(token: String, deptId: number) : Observable<Department> {
+    const headers = this.createHeaders(token)
+    return this.http.delete<Department>(CONFIG.GATEWAY+API_PATH.DELETE_DEPARTMENT+`/${deptId}`, {headers})
   }
 }

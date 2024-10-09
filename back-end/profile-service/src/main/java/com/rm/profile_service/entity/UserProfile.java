@@ -1,15 +1,15 @@
 package com.rm.profile_service.entity;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-import com.rm.commonlibrary.enums.Gender;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.rm.commonlibrary.enums.RoleType;
-import com.rm.commonlibrary.enums.Status;
+import com.rm.commonlibrary.enums.UserStatus;
 import com.rm.profile_service.configuration.RolesConverter;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 
@@ -24,7 +24,6 @@ public class UserProfile {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     String id;
-
     String userId;
     String username;
     String avatar;
@@ -33,9 +32,13 @@ public class UserProfile {
     String phoneNumber;
     String address;
     LocalDate dob;
-    String department;
+    UserStatus userStatus;
+
+    @ManyToMany(mappedBy = "members")
+    @JsonBackReference
+    private List<Department> departments;
+
     @Column(columnDefinition = "JSON")
     @Convert(converter = RolesConverter.class)
     Set<RoleType> roles;
-    Status status;
 }

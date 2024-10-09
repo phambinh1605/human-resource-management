@@ -22,13 +22,14 @@ import { ModalComponent } from '../../components/modal/modal.component';
 import { AddProjectComponent } from "../add-project/add-project.component";
 import { animate, style, transition, trigger } from '@angular/animations';
 import { convertRole } from '../../utils/converter';
+import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-project-list',
   standalone: true,
   imports: [TableModule, CommonModule, PaginatorModule,
     SearchBarComponent, ButtonComponent, PaginatorComponent,
-    RouterLink, ToastModule, DropdownModule, InputTextModule, ModalComponent, AddProjectComponent],
+    RouterLink, ToastModule, DropdownModule, InputTextModule, ModalComponent, AddProjectComponent, ConfirmDialogComponent],
 
   templateUrl: './project-list.component.html',
   styleUrl: './project-list.component.scss',

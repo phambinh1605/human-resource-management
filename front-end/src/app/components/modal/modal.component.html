@@ -1,9 +1,9 @@
 <div class="fixed top-0 left-0 bottom-0 right-0 w-full bg-black bg-opacity-50 flex justify-center items-center z-50">
     <div class="bg-white p-4 rounded-md w-[80%] ">
-        
+        <h2 class="text-lg font-semibold text-center">{{title}}</h2> 
         <div class="flex flex-col h-[calc(100vh-64px)] w-full text-sm">
             <div class="flex items-center justify-between">
-                <div class="w-[30%] mb-4 rounded-lg">
+                <div class="w-[40%] my-4 rounded-lg m-auto">
                     <app-search-bar></app-search-bar>
                 </div>
                 <i class="pi pi-times text-black pr-2 cursor-pointer hover:text-blue-500 hover:border hover:border-blue-500 hover:rounded-lg p-2" (click)="closeModal()"></i>
@@ -26,7 +26,6 @@
                     </div>
                 </div>
             </ng-scrollbar>
-
             <div class="flex justify-end gap-4 mt-4">
                 <button class="px-4 py-2 bg-red-500 text-white rounded-lg" (click)="closeModal()">Hủy</button>
                 <button class="px-4 py-2 bg-blue-500 text-white rounded-lg " (click)="showCheckedProfiles(checkedProfiles)">Thêm nhân viên</button>

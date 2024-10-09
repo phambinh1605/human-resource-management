@@ -71,8 +71,8 @@ export class LoginComponent {
             this.user.fullName = res?.fullName
             this.user.email = res?.email
             this.user.phoneNumber = res?.phoneNumber
-            this.user.department = res?.department
-            this.user.status = res?.status
+            // this.user.departmentIds = res?.department
+            this.user.userStatus = res?.userStatus
             localStorage.setItem('user_state', JSON.stringify(this.user))
             this.userStore.setUser(this.user)
             this.router.navigateByUrl('/home');

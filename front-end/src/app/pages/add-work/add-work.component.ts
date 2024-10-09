@@ -40,8 +40,8 @@ export class AddWorkComponent implements OnInit{
     pmName: string = '';
     projectOptions: { label:string, value:string} [] = [] 
     workTypeOptions: { label:string, value:string} [] = [
-      {label: 'Hành chính', value: 'OFFICE'},
-      {label: 'OT', value: 'OT'},
+      {label: 'Hành chính', value: '0'},
+      {label: 'OT', value: '1'},
     ] 
     user$!: Observable<User | null>;
     doerId: string = '';
@@ -87,16 +87,17 @@ export class AddWorkComponent implements OnInit{
 
     onWorkTypeChange(event: any) {
         this.workType = event.value;
-        this.work.workType = this.workType;
+        this.work.type = this.workType;
     }
 
     handleAddWork() {
-      this.work.workCode = "ABC";
-      this.work.workTime = this.startDate.toISOString();
-      this.work.declareTime = new Date().toISOString();
+      this.work.code = "ABC";
+      this.work.workDate = this.startDate.toISOString();
+      this.work.reportDate = new Date().toISOString();
       this.work.status = "PENDING";
-      this.work.doerId = localStorage.getItem("userId") as string;
-      
+      this.work.creatorId = localStorage.getItem("userId") as string;
+      this.work.performerId = localStorage.getItem("userId") as string;
+
       console.log(this.work);
       this.apiService.addWork(this.token, this.work).subscribe({
         next: (res: any) => {
@@ -109,7 +110,7 @@ export class AddWorkComponent implements OnInit{
     }
 
     onDateChange(event: any) {
-      this.work.workTime = event.value;
+      this.work.workDate = event.value;
     }
 
 }

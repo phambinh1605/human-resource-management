@@ -1,10 +1,12 @@
-<div class=" h-screen bg-white border-blue-500 w-full rounded-lg ">
-        <form (submit)="handleSubmit()" class="pt-10 px-4 flex flex-col gap-4 items-baseline w-[60%] m-auto">
+<div class=" h-screen bg-white w-full rounded-lg text-sm">
+    <form (submit)="handleSubmit()" class="pt-10 px-4 flex flex-col gap-4 items-baseline w-[60%] m-auto">
+            <span class="mr-auto" class="text-xl font-bold">Tạo mới dự án</span>
             <div class="flex items-center gap-4 w-full">
                 <label for="startDate flex-1">Ngày bắt đầu</label>
-                <div class="border border-blue-500 w-1/2 rounded-md ml-auto">
+                <div class="border p-2 w-1/2 rounded-md ml-auto">
                     <p-calendar id="startDate" 
                     name="startDate"
+                    styleClass="w-full"
                     [showIcon]="true" 
                     [showOnFocus]="false" 
                     inputId="buttondisplay" 
@@ -17,7 +19,8 @@
 
             <div class="flex items-center gap-4 w-full mr-auto">
                 <label for="status flex-1">Trạng thái</label>
-                <div class=" ml-auto border w-1/2 border-blue-500 rounded-md">
+                <div class=" ml-auto border w-1/2 rounded-md">
+                    <span *ngIf="isSubmitted && !project.status" class="text-red-500 text-xs">* Vui lòng chọn trạng thái</span>
                     <p-dropdown 
                     name="status"
                     id="status" 
@@ -26,7 +29,7 @@
                     [options]="statusOptions" 
                     placeholder="Trạng thái"
                     (onChange)="onStatusChange($event)"
-                    styleClass="w-full text-red-500 custom-dropdown"
+                    styleClass="w-full text-red-500 p-2 custom-dropdown"
                 >
                 </p-dropdown>
                 </div>
@@ -34,10 +37,11 @@
 
             <div class="flex items-center gap-4 w-full mr-auto">
                 <label for="projectCode flex-1">Mã dự án</label>
+                <span *ngIf="isSubmitted && !project.projectCode" class="text-red-500 text-xs">* Vui lòng nhập mã dự án</span>
                 <input id="projectCode" 
                 type="text"
                 name="projectCode"
-                class=" ml-auto border w-1/2 border-blue-500 rounded-md" 
+                class=" ml-auto border p-2 w-1/2 rounded-md" 
                 placeholder="Nhập mã dự án" 
                 [(ngModel)]="project.projectCode"
                 />
@@ -45,11 +49,12 @@
 
             <div class="flex items-center gap-4 w-full mr-auto ">
                 <label for="projectName flex-1">Tên dự án</label>
+                <span *ngIf="isSubmitted && !project.projectName" class="text-red-500 text-xs">* Vui lòng nhập tên dự án</span>
                 <input 
                 name="projectName"
                 id="projectName" 
                 type="text" 
-                class=" ml-auto border w-1/2 border-blue-500 rounded-md" 
+                class=" ml-auto border p-2 w-1/2 rounded-md" 
                 placeholder="Nhập tên dự án" 
                 [(ngModel)]="project.projectName"
                 />
@@ -57,22 +62,23 @@
 
             <div class="flex items-center gap-4 w-full mr-auto">
                 <label for="manager flex-1">Quản lý</label>
-                <div class=" ml-auto border w-1/2 border-blue-500 rounded-md">
+                <span *ngIf="isSubmitted && !project.pmId" class="text-red-500 text-xs">* Vui lòng chọn quản lý dự án</span>
+                <div class=" ml-auto border w-1/2 rounded-md">
                     <p-dropdown 
-                        name="pmId"
+                    name="pmId"
                         id="pmId" 
                         [(ngModel)]="project.pmId"
                         [ngModel]="pmId"
                         [options]="pmOptions" 
                         placeholder="Chọn quản lý"
-                        styleClass="w-full text-red-500 custom-dropdown"
+                        styleClass="w-full text-red-500 p-2 custom-dropdown"
                     >
                     </p-dropdown>
                 </div>
             </div>
             <div class="flex items-center gap-4 w-full mr-auto">
                 <label for="employee flex-1">Nhân viên</label>
-                <span class="ml-auto border w-1/2 p-2 border-blue-500 rounded-md cursor-pointer text-center hover:bg-blue-500 hover:text-white"
+                <span class="ml-auto border w-1/2 p-2 rounded-md cursor-pointer text-center hover:bg-blue-500 hover:text-white"
                     (click)="openModal()"
                 >{{ getEmployeeDisplay() }}</span>
             </div>
@@ -82,17 +88,21 @@
                 <textarea 
                 name="description"
                 id="description" 
-                class=" pl-2 pt-2 ml-auto border w-1/2 border-blue-500 rounded-md" 
+                class=" pl-2 pt-2 ml-auto border p-2 w-1/2 rounded-md" 
                 placeholder="Nhập mô tả"
                 [(ngModel)]="project.description"
                 ></textarea>
             </div>
-            <button type="submit" class="mt-4 ml-auto w-[30%] px-4 py-2 bg-blue-500 text-white rounded">Thêm dự án</button>
+            <div class="flex ml-auto gap-4 mt-10">
+                <app-button [text]="'Huỷ'" [icon_name]="'pi pi-times'" (click)="handleCancel()" ></app-button>
+                <app-button [text]="'Thêm dự án'" [icon_name]="'pi pi-plus'" (click)="handleSubmit()" ></app-button>
+            </div>
         </form>
 
         <app-modal 
         *ngIf="isModalOpen" 
         [profiles]="profiles"
+        [title]="'Thêm nhân viên dự án'"
         (closeModalEvent)="closeModal()" 
         (showCheckedProfilesEvent)="showCheckedProfiles($event)" 
         [@fadeInOut]

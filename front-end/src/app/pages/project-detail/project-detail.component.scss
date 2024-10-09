@@ -1,0 +1,39 @@
+::ng-deep .custom-dropdown .p-dropdown-label {
+    font-size: 14px; /* Font size for the selected label */
+    margin: 0;
+    padding: 0;
+    border: unset !important;
+    box-shadow: none !important;
+}
+::ng-deep .custom-dropdown .p-inputtext:enabled:focus {
+    box-shadow: none !important;
+    border-color: unset !important;
+}
+p-inputtext:enabled:focus {
+    box-shadow: none !important;
+    border-color: unset !important;
+}
+
+::ng-deep .custom-dropdown .p-dropdown.p-focus {
+    box-shadow: none !important;   /* Removes the box shadow */
+    border: 0;
+    margin: 0;
+    padding: 0;
+    border: unset !important;
+}
+
+::ng-deep .custom-dropdown .p-dropdown-item {
+    font-size: 14px; /* Font size for dropdown items */
+    border: none !important;
+    box-shadow: none !important;
+}
+
+::ng-deep .custom-dropdown.p-focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+::ng-deep .custom-dropdown:focus {
+    outline: none;
+    border-color: transparent;
+}

@@ -16,7 +16,7 @@ input{
     margin-left: auto; /* Align to the right */
     font-size: 1rem; /* Font size */
     background-color: #fff; /* Background color */
-    color: #333; /* Text color */
+    color: #007bff; /* Text color */
     transition: border-color 0.3s; /* Smooth transition on focus */
   }
   
@@ -24,3 +24,45 @@ input{
     border-color: #007bff; /* Border color on focus */
     outline: none; /* Remove default outline */
   }
+  ::ng-deep .custom-dropdown .p-dropdown-label {
+    font-size: 14px; /* Font size for the selected label */
+    margin: 0;
+    padding: 0;
+    border: unset !important;
+    box-shadow: none !important;
+}
+::ng-deep .custom-dropdown .p-inputtext:enabled:focus {
+    box-shadow: none !important;
+    border-color: unset !important;
+}
+p-inputtext:enabled:focus {
+    box-shadow: none !important;
+    border-color: unset !important;
+}
+
+::ng-deep .custom-dropdown .p-dropdown.p-focus {
+    box-shadow: none !important;   /* Removes the box shadow */
+    border: 0;
+    margin: 0;
+    padding: 0;
+    border: unset !important;
+}
+
+::ng-deep .custom-dropdown .p-dropdown-item {
+    font-size: 14px; /* Font size for dropdown items */
+    border: none !important;
+    box-shadow: none !important;
+}
+
+::ng-deep .custom-dropdown.p-focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+::ng-deep .custom-dropdown:focus {
+    outline: none;
+    border-color: transparent;
+}
+
+
+

@@ -18,7 +18,6 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@RequestMapping("/work")
 public class WorkController {
 
     final WorkService workService;
@@ -42,7 +41,7 @@ public class WorkController {
         return ResponseUtils.getResponseEntity(result);
     }
 
-    @PutMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PatchMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> update(@PathVariable String id,@RequestBody WorkDTO dto) {
         Object result = workService.update(id, dto);
         return ResponseUtils.getResponseEntity(result);
@@ -54,10 +53,15 @@ public class WorkController {
         return ResponseUtils.getResponseEntity(result);
     }
 
-    @DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @DeleteMapping(value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> delete(@PathVariable String id) {
         Object result = workService.delete(id);
         return ResponseUtils.getResponseEntity(result);
     }
 
+    @DeleteMapping(value = "/delete-list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> deleteWorks(@RequestBody List<String> workIds ) {
+        this.workService.deleteWorks(workIds);
+        return ResponseUtils.getResponseEntity(200, "Delete list of works success!");
+    }
 }

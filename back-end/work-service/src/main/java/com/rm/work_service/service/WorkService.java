@@ -11,6 +11,7 @@ import com.rm.work_service.repository.WorkingLogRepository;
 import com.rm.work_service.utils.Constants;
 import com.rm.work_service.utils.ErrorApp;
 import com.rm.work_service.utils.Exceptions.CustomException;
+import jakarta.transaction.Transactional;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -21,8 +22,10 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -73,8 +76,10 @@ public class WorkService {
 
 
     public Work update(String id, WorkDTO payload) {
-        Work workTemp = workRepository.findById(id).orElseThrow(() -> new CustomException("Work not found"));
-        modelMapper.map(payload, workTemp);
+        var workTemp = workRepository.findById(id).orElseThrow(() -> new CustomException("Work not found"));
+        modelMapper.typeMap(WorkDTO.class, Work.class).addMappings(mapper -> {
+            mapper.skip(Work::setId); // Skip setting the ID
+        });
         if (payload.getWorkingLogs() != null && !payload.getWorkingLogs().isEmpty()) {
             WorkingLog workingLogUpdate = workingLogService.update(payload.getWorkingLogs(), workTemp.getId(), "Work");
             if (workingLogUpdate != null) {
@@ -117,6 +122,21 @@ public class WorkService {
         workingLogService.deleteByObjectId(id);
         work.setUsed(0);
         return workRepository.save(work);
+    }
+
+    @Transactional
+    public void deleteWorks(List<String> workIds){
+        List<Work> works = this.workRepository.findAllByIdIn(workIds);
+        List<Work> worksToUpdate = new ArrayList<>();
+        for( Work w : works) {
+            if(w.getUsed().equals(0)){
+                throw new CustomException("Already deleted");
+            }
+            workingLogService.deleteByObjectId(w.getId());
+            w.setUsed(0);
+            worksToUpdate.add(w);
+        }
+        this.workRepository.saveAll(worksToUpdate);
     }
 
     @NotNull

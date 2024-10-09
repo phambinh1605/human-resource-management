@@ -15,24 +15,24 @@ services:
       - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT,PLAINTEXT:PLAINTEXT
       - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
 
-  mysql:
-    image: 'mysql:latest'  # Make sure this is the same version you have in Docker Desktop
-    container_name: mysql_rm
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-    ports:
-      - '3304:3306'
-    volumes:
-      - mysql_data:/var/lib/mysql
-      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql   
+#   mysql:
+#     image: 'mysql:latest'  # Make sure this is the same version you have in Docker Desktop
+#     container_name: mysql_rm
+#     environment:
+#       MYSQL_ROOT_PASSWORD: root
+#     ports:
+#       - '3304:3306'
+#     volumes:
+#       - mysql_data:/var/lib/mysql
+#       - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql   
 
-  mongodb:
-    image: 'bitnami/mongodb'
-    container_name: mongodb_rm
-    ports:
-      - '27017:27017'
-    environment:
-      MONGO_INITDB_DATABASE: work_service
-volumes:
-  mysql_data:
-    external: true
+#   mongodb:
+#     image: 'bitnami/mongodb'
+#     container_name: mongodb_rm
+#     ports:
+#       - '27017:27017'
+#     environment:
+#       MONGO_INITDB_DATABASE: work_service
+# volumes:
+#   mysql_data:
+#     external: true

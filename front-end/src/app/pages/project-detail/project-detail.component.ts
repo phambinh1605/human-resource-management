@@ -14,6 +14,7 @@ import { CalendarModule } from 'primeng/calendar';
 import { ModalComponent } from '../../components/modal/modal.component';
 import { MessageService } from 'primeng/api';
 import { animate, style, transition, trigger } from '@angular/animations';
+import { Department } from '../../models/department.model';
 
 @Component({
   selector: 'app-project-detail',
@@ -60,6 +61,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
   checkedProfiles: Profile[] = [];
   startDate: Date = new Date();
   isModalOpen: boolean = false;
+  departmentList: Department[] = [];
   constructor(
     private apiService: ApiService, 
     private route: ActivatedRoute, 
@@ -84,6 +86,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
     this.route.queryParams.subscribe(params => {
       this.activeTab = params['tab'] || 'detail';
     });
+    this.getDepartmentList();
     this.fetchProjectDetail();
     this.fetchProfiles(); 
   }
@@ -108,10 +111,16 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
       this.apiService.getProfileByUserId(id).subscribe((res: any) => {
         res.roles = res.roles.map((role: string) => convertRole(role));
         this.projectEmployees.push(res);
+        res.department = this.departmentList.find(department => department.id === res.department)?.departmentName;
         this.checkedProfiles.push(res);
       });
     })
-    console.log("checkedProfiles", this.checkedProfiles)
+  }
+
+  getDepartmentList(): void {
+    this.apiService.getDepartments(this.token).subscribe((res: any) => {
+      this.departmentList = res.data;
+    });
   }
 
   handleEdit(): void {

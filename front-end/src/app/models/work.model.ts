@@ -1,17 +1,16 @@
 export interface Work {
     id: string,
-    workCode: string,
-    workContent: string,
-    workType: string,
-    workHour: string,
-    status: string,
+    code: string,
+    type: string,
+    workHours: string,
+    workDate: string,
+    reportDate: string,
+    approveDate: string,
     projectId: string,
-    doerId: string,
+    performerId: string,
+    creatorId: string,
     approverId: string,
-    workTime: string,
-    declareTime: string,
-    acceptTime: string,
-    rejectTime: string,
+    status: string,
+    description: string,
     projectName: string
-    doerName: string
 }

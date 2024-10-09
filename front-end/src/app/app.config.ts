@@ -8,6 +8,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { provideAnimations } from '@angular/platform-browser/animations';
+import { OrganizationChartModule } from 'primeng/organizationchart';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
@@ -18,5 +19,6 @@ export const appConfig: ApplicationConfig = {
     MultiSelectModule,
     BrowserModule,
     BrowserAnimationsModule,
+    OrganizationChartModule
     ]
 };
