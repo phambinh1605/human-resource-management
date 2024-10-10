@@ -3,55 +3,61 @@ package com.rm.work_service.dto;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.rm.work_service.dto.response.IMMByYear;
 import com.rm.work_service.utils.format_number.BigDecimalSerializer;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.experimental.FieldDefaults;
 
+import java.beans.Transient;
 import java.math.BigDecimal;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class IMMByYearDTO {
-    private String projectId;
-    private String projectName;
+    String projectId;
+    String projectName;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal janMM;
+    BigDecimal janMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal febMM;
+    BigDecimal febMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal marMM;
+    BigDecimal marMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal aprMM;
+    BigDecimal aprMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal mayMM;
+    BigDecimal mayMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal junMM;
+    BigDecimal junMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal julMM;
+    BigDecimal julMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal augMM;
+    BigDecimal augMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal sepMM;
+    BigDecimal sepMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal octMM;
+    BigDecimal octMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal novMM;
+    BigDecimal novMM;
 
     @JsonSerialize(using = BigDecimalSerializer.class)
-    private BigDecimal decMM;
+    BigDecimal decMM;
 
+    @JsonSerialize(using = BigDecimalSerializer.class)
+    BigDecimal totalMM;
 
     public IMMByYearDTO(IMMByYear response) {
         this.projectId = response.getProjectId();

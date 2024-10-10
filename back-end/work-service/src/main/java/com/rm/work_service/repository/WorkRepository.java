@@ -56,9 +56,9 @@ public interface WorkRepository extends JpaRepository<Work, String> {
               AND (:projectId IS NULL OR w.project_id = :projectId)
               AND w.work_date BETWEEN :startDate AND :endDate
             GROUP BY w.project_id, w.performer_id""", nativeQuery = true)
-    List<IMMByProjectResponse> reportByProject(@Param("projectId") String projectId,
+    Page<IMMByProjectResponse> reportByProject(@Param("projectId") String projectId,
                                                @Param("startDate") LocalDate startDate,
-                                               @Param("endDate") LocalDate endDate);
+                                               @Param("endDate") LocalDate endDate, Pageable pageable);
 
     @Query(value = """
             SELECT w.project_id AS projectId, p.project_name AS projectName,
