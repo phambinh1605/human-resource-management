@@ -1,9 +1,11 @@
 package com.rm.work_service.dto;
 
 import com.rm.work_service.dto.response.IMMByProjectResponse;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -11,18 +13,19 @@ import java.time.LocalDate;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class MMByProjectDTO {
-    private String projectId;
-    private String employeeId;
-    private String employeeName;
-    private BigDecimal totalWorkHours;
-    private Integer workingDays;
-    private BigDecimal totalMD;
-    private BigDecimal totalMM;
-    private String projectName;
-    private String roleName;
-    private LocalDate startDate;
-    private LocalDate endDate;
+    String projectId;
+    String employeeId;
+    String employeeName;
+    BigDecimal totalWorkHours;
+    Integer workingDays;
+    BigDecimal totalMD;
+    BigDecimal totalMM;
+    String projectName;
+    String roleName;
+    LocalDate startDate;
+    LocalDate endDate;
 
     public MMByProjectDTO(IMMByProjectResponse response) {
         this.projectId = response.getProjectId();
