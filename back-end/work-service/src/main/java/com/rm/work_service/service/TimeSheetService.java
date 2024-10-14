@@ -16,7 +16,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -60,4 +62,42 @@ public class TimeSheetService {
         }
     }
 
+//    public List<TimeSheetSearchDTO> calculateWorkingDays(List<TimeSheetSearchDTO> timeSheetList) {
+//        Map<String, List<TimeSheetSearchDTO>> groupedByEmployeeId = timeSheetList.stream()
+//                .collect(Collectors.groupingBy(TimeSheetSearchDTO::getEmployeeId));
+//
+//        return groupedByEmployeeId.entrySet().stream()
+//                .map(entry -> {
+//                    String employeeId = entry.getKey();
+//                    List<TimeSheetSearchDTO> employeeTimeSheets = entry.getValue();
+//
+//                    BigDecimal actualWorkingDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+//                            .filter(ts -> new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0 && !ts.getHoliday())
+//                            .count());
+//
+//                    BigDecimal paidHolidayDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+//                            .filter(ts -> ts.getHoliday() && new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0)
+//                            .count());
+//
+//                    BigDecimal paidWorkingDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+//                            .filter(ts -> (new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0 && !ts.getHoliday())
+//                                          || (ts.getHoliday() && new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0))
+//                            .count());
+//
+//                    TimeSheetSearchDTO firstTimeSheet = employeeTimeSheets.get(0);
+//                    return new TimeSheetSearchDTO(
+//                            employeeId,
+//                            firstTimeSheet.getFullName(),
+//                            firstTimeSheet.getRoles(),
+//                            firstTimeSheet.getDate(),
+//                            firstTimeSheet.getHoliday(),
+//                            firstTimeSheet.getWorkHours(),
+//                            firstTimeSheet.getOtHours(),
+//                            actualWorkingDays,
+//                            paidHolidayDays,
+//                            paidWorkingDays
+//                    );
+//                })
+//                .collect(Collectors.toList());
+//    }
 }

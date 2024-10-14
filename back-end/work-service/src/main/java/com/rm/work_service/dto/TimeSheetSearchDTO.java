@@ -1,5 +1,6 @@
 package com.rm.work_service.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rm.work_service.dto.response.TimeSheetSearchResponse;
@@ -9,6 +10,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -16,6 +18,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class TimeSheetSearchDTO {
 
     String employeeId;
@@ -31,6 +34,10 @@ public class TimeSheetSearchDTO {
     String workHours;
 
     String otHours;
+
+    BigDecimal actualWorkingDays;
+    BigDecimal paidHolidayDays;
+    BigDecimal paidWorkingDays;
 
     public TimeSheetSearchDTO(TimeSheetSearchResponse response) {
         this.employeeId = response.getEmployeeId();
