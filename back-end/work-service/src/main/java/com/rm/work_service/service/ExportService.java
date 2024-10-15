@@ -2,6 +2,7 @@ package com.rm.work_service.service;
 
 import com.rm.work_service.dto.IMMByYearDTO;
 import com.rm.work_service.dto.response.MMYearFinalResponse;
+import com.rm.work_service.utils.XLXUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -29,7 +30,7 @@ public class ExportService {
         data.put("projectName", list.getMmByYearDTOList());
         data.put("sum", list.getTotalMMByMonth());
         String template = "report_mm_year.xlsx";
-        return exportExcelService.downloadXlsUtils(template, data);
+        return XLXUtils.autoSizeColumnsAllSheetV2(exportExcelService.downloadXlsUtils(template, data).toByteArray(), 3, 16);
     }
 
     private Map<String, Object> countAndTotalMMByYear(Map<String, Object> searchModel) {
