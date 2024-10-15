@@ -82,8 +82,22 @@ public class ReportService {
         totalMMByMonth.put("Oct", formatBigDecimal(responses.stream().map(IMMByYear::getOctMM).reduce(BigDecimal.ZERO, BigDecimal::add)));
         totalMMByMonth.put("Nov", formatBigDecimal(responses.stream().map(IMMByYear::getNovMM).reduce(BigDecimal.ZERO, BigDecimal::add)));
         totalMMByMonth.put("Dec", formatBigDecimal(responses.stream().map(IMMByYear::getDecMM).reduce(BigDecimal.ZERO, BigDecimal::add)));
-
+        BigDecimal totalMM = responses.stream()
+                .map(response -> response.getJanMM()
+                        .add(response.getFebMM())
+                        .add(response.getMarMM())
+                        .add(response.getAprMM())
+                        .add(response.getMayMM())
+                        .add(response.getJunMM())
+                        .add(response.getJulMM())
+                        .add(response.getAugMM())
+                        .add(response.getSepMM())
+                        .add(response.getOctMM())
+                        .add(response.getNovMM())
+                        .add(response.getDecMM()))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
         // Tạo đối tượng trả về
+        totalMMByMonth.put("totalMM", formatBigDecimal(totalMM));
         MMYearFinalResponse response = new MMYearFinalResponse();
         response.setMmByYearDTOList(mmByYearDTOList);
         response.setTotalMMByMonth(totalMMByMonth);
