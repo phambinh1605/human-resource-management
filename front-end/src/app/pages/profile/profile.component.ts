@@ -36,7 +36,6 @@ export class ProfileComponent implements OnInit{
   ngOnInit(): void {
      this.route.paramMap.subscribe(params => {
       this.userId = params.get('userId') || '';
-      console.log(this.userId)
       if (this.userId) {
         this.apiService.getProfileByUserId(this.userId).subscribe((profile) => {
           this.profile = profile;

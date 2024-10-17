@@ -3,6 +3,7 @@ package com.rm.work_service.service;
 
 import com.rm.work_service.dto.WorkDTO;
 import com.rm.work_service.dto.WorkingLogDTO;
+import com.rm.work_service.dto.request.WorkRequest;
 import com.rm.work_service.dto.request.WorkSearchRequest;
 import com.rm.work_service.entity.Work;
 import com.rm.work_service.entity.WorkingLog;
@@ -16,20 +17,20 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
+@Slf4j
 public class WorkService {
 
     final WorkRepository workRepository;
@@ -44,44 +45,55 @@ public class WorkService {
     }
 
 
-    public Work create(WorkDTO payload) {
+    public Work create(WorkRequest request) {
         Work work;
         String previousStatus = null;
-        if (payload.getId() != null && workRepository.existsById(payload.getId())) {
+        if (request.getId() != null && workRepository.existsById(request.getId())) {
             // Nếu có id và tồn tại trong cơ sở dữ liệu thì lấy ra đối tượng để cập nhật
-            work = workRepository.findById(payload.getId()).orElseThrow(() -> new CustomException("Work not found"));
+            work = workRepository.findById(request.getId()).orElseThrow(() -> new CustomException("Work not found"));
             previousStatus = work.getStatus();
-            modelMapper.map(payload, work);
-            if (!Objects.equals(previousStatus, payload.getStatus())) {
+            modelMapper.map(request, work);
+            if (!Objects.equals(previousStatus, request.getStatus())) {
                 WorkingLogDTO workingLogDTO = new WorkingLogDTO();
-                workingLogDTO.setStatusNew(payload.getStatus());
+                workingLogDTO.setStatusNew(request.getStatus());
                 workingLogDTO.setStatusOld(work.getStatus());
-                workingLogDTO.setWorkHourNew(String.valueOf(payload.getWorkHours()));
+                workingLogDTO.setWorkHourNew(String.valueOf(request.getWorkHours()));
                 workingLogDTO.setWorkHourOld(String.valueOf(work.getWorkHours()));
-                workingLogDTO.setDescriptionNew(payload.getDescription());
+                workingLogDTO.setDescriptionNew(request.getDescription());
                 workingLogDTO.setDescriptionOld(work.getDescription());
                 workingLogService.createWorkLog(workingLogDTO, work.getId(), "Work");
             }
         } else {
             // Nếu không có id hoặc id không tồn tại thì tạo mới
-            work = modelMapper.map(payload, Work.class);
+            work = modelMapper.map(request, Work.class);
             work.setId(UUID.randomUUID().toString());
             work.setUsed(1);
-            WorkingLogDTO workingLogDTO = getWorkingLogDTO(payload, work);
-            workingLogService.createWorkLog(workingLogDTO, work.getId(), "Work");
+            WorkingLogDTO workingLogDTO = getWorkingLogDTO(request, work);
+            WorkingLog newWorkingLog = this.workingLogService.createWorkLog(workingLogDTO, work.getId(), "Work");
+            if(newWorkingLog != null) {
+                work.setStatus(newWorkingLog.getStatusNew());
+                log.error(newWorkingLog.toString());
+            }
         }
-
         return workRepository.save(work);
     }
 
+    public List<Work> getWorksByProjectId(String id) {
+        List<Work> works = this.workRepository.findAllByProjectId(id);
+        works.forEach(w -> w.setWorkingLogs(workingLogRepository.findAllByObjectIdAndUsed(w.getId(), w.getUsed())));
+        return works.stream().filter(w -> w.getUsed() != null && w.getUsed().equals(1)).collect(Collectors.toList());
+    }
 
-    public Work update(String id, WorkDTO payload) {
-        var workTemp = workRepository.findById(id).orElseThrow(() -> new CustomException("Work not found"));
-        modelMapper.typeMap(WorkDTO.class, Work.class).addMappings(mapper -> {
-            mapper.skip(Work::setId); // Skip setting the ID
+    public Work update(String id, WorkRequest request) {
+        Work workTemp = workRepository.findById(id).orElseThrow(() -> new CustomException("Work not found"));
+        ModelMapper modelMapper = new ModelMapper();
+        modelMapper.typeMap(WorkRequest.class, Work.class).addMappings(mapper -> {
+            mapper.skip(Work::setId);  // Prevents ModelMapper from setting the ID
         });
-        if (payload.getWorkingLogs() != null && !payload.getWorkingLogs().isEmpty()) {
-            WorkingLog workingLogUpdate = workingLogService.update(payload.getWorkingLogs(), workTemp.getId(), "Work");
+        workTemp.setStatus(request.getStatus());
+//        if(request.getStatus() == workTemp.getStatus())
+        if (request.getWorkingLog() != null ) {
+            WorkingLog workingLogUpdate = workingLogService.update(request.getWorkingLog(), workTemp.getId(), "Work");
             if (workingLogUpdate != null) {
                 workTemp.setStatus(workingLogUpdate.getStatusNew());
             }
@@ -89,19 +101,19 @@ public class WorkService {
         return workRepository.save(workTemp);
     }
 
-    public List<Work> updateList(List<WorkDTO> payloads) {
+    public List<Work> updateList(List<WorkRequest> requests) {
         List<Work> updatedWorks = new ArrayList<>();
-        for (WorkDTO payload : payloads) {
-            Work workTemp = workRepository.findById(payload.getId())
-                    .orElseThrow(() -> new CustomException("Work with ID " + payload.getId() + " not found"));
-            modelMapper.map(payload, workTemp);
-            if (payload.getWorkingLogs() != null && !payload.getWorkingLogs().isEmpty()) {
-                WorkingLog workingLogUpdate = workingLogService.update(payload.getWorkingLogs(), workTemp.getId(), "Work");
+        for (WorkRequest request : requests) {
+            Work workTemp = workRepository.findById(request.getId())
+                    .orElseThrow(() -> new CustomException("Work with ID " + request.getId() + " not found"));
+            modelMapper.map(requests, workTemp);
+            if (request.getWorkingLog() != null) {
+                log.error("workingLog {}", request.getWorkingLog());
+                WorkingLog workingLogUpdate = workingLogService.update(request.getWorkingLog(), workTemp.getId(), "Work");
                 if (workingLogUpdate != null) {
                     workTemp.setStatus(workingLogUpdate.getStatusNew());
                 }
             }
-
             updatedWorks.add(workRepository.save(workTemp));
         }
         return updatedWorks;
@@ -140,13 +152,13 @@ public class WorkService {
     }
 
     @NotNull
-    private WorkingLogDTO getWorkingLogDTO(WorkDTO payload, Work work) {
+    private WorkingLogDTO getWorkingLogDTO(WorkRequest request, Work work) {
         WorkingLogDTO workingLogDTO = new WorkingLogDTO();
         workingLogDTO.setObjectId(work.getId());
-        if (payload.getStatus() != null)
+        if (request.getStatus() != null)
             workingLogDTO.setStatusNew(work.getStatus());
         else workingLogDTO.setStatusNew(null);
-        if (payload.getDescription() != null)
+        if (request.getDescription() != null)
             workingLogDTO.setDescriptionNew(work.getDescription());
         else workingLogDTO.setDescriptionNew(null);
         return workingLogDTO;

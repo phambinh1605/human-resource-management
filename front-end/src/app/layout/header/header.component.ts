@@ -83,6 +83,9 @@ export class HeaderComponent implements OnInit {
   navigateToLogin() {
     this.router.navigate(['/login']);
   }
+  navigateToWorkDeclare(){
+    this.router.navigate(['/add-work'])
+  }
   changePassword(): void {
     this.router.navigate(['/change-password', this.userId]);
   }

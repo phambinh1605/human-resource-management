@@ -13,15 +13,19 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Controller;
 import org.springframework.stereotype.Service;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequiredArgsConstructor
@@ -62,12 +66,30 @@ public class ProjectService {
                 .build();
     }
 
-    //show project by id
+    //show project by project id
     public ProjectResponse getProjectById(String id) {
         Project project = this.projectRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.PROJECT_NOT_FOUND));
         return this.projectMapper.toProjectResponse(project);
     }
+
+    //show project by member id
+    public List<ProjectResponse> getProjectsByMemberId(String id) {
+        List<Project> projects = this.projectRepository.findProjectsByEmployeeId(id);
+        return projects.stream().map(projectMapper::toProjectResponse).collect(Collectors.toList());
+    }
+
+    //filter project
+    public Page<ProjectResponse> searchProject(String searchTerm, String status, Pageable pageable){
+        Specification<Project> specification = Specification
+                .where(SpecificationService.hasName(searchTerm))
+                .and(SpecificationService.hasStatus(status));
+        Page<Project> projects = projectRepository.findAll(specification, pageable);
+        return projects.map(projectMapper::toProjectResponse);
+    }
+
+
+
 
     //delete project
     public void deleteProjectById(String projectId) {

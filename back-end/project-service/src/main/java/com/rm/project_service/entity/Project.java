@@ -8,7 +8,9 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 @Getter
@@ -24,7 +26,14 @@ public class Project {
     String id;
     String projectName;
     String projectCode;
-    String pmId;
+
+
+    @ElementCollection
+    @CollectionTable(name = "project_pm", joinColumns = @JoinColumn(name = "project_id"))
+    @MapKeyColumn(name = "pm_id") // Column for pmId
+    Map<String, PmInfo> pmIds = new HashMap<>(); // Store PMInfo as value instead of just status
+
+
     @ElementCollection
     @CollectionTable(name="project_employee", joinColumns = @JoinColumn(name = "project_id"))
     Set<String> employeeIds = new HashSet<>();

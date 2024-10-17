@@ -1,7 +1,10 @@
 <div class=" h-screen bg-white w-full rounded-lg ">
 
     <div class="flex items-center justify-between p-4" (click)="navigateAddDepartment()">
-        <app-button text="Thêm phòng ban" icon_name="pi pi-plus"></app-button>
+        <app-button text="Thêm phòng ban" icon_name="pi pi-plus"
+        [border_color]="'border-blue-500'"
+        [hover_bg_color]="'hover:bg-blue-500'"
+        ></app-button>
         
     </div>
         <ul class="department-tree ">
@@ -25,11 +28,11 @@
         </div>
     
         <div class="flex items-center gap-4">
-          <div class="cursor-pointer rounded-lg text-sm font-medium text-gray-700 hover:text-blue-500 underline transition-colors" (click)="showDepartmentMember(dept.id)">
+          <div class="cursor-pointer rounded-lg text-sm font-medium text-gray-700 hover:text-blue-500 underline transition-colors" (click)="showDepartmentMember(dept)">
             Xem thành viên
           </div>
           <div class="flex items-center gap-4">
-            <i (click)="editDepartment(dept.id)" class="pi pi-pencil text-sm text-gray-600 hover:text-blue-500 cursor-pointer transition-colors"></i>
+            <i (click)="showDepartmentMember(dept)" class="pi pi-pencil text-sm text-gray-600 hover:text-blue-500 cursor-pointer transition-colors"></i>
             <i (click)="deleteDepartment(dept.id)" class="pi pi-trash text-sm text-gray-600 hover:text-red-500 cursor-pointer transition-colors"></i>
           </div>
         </div>
@@ -50,4 +53,6 @@
       [@fadeInOut]
       ></app-modal>
 </div>
+
+
 

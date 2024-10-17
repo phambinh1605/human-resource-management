@@ -17,8 +17,7 @@ import { Profile } from '../../models/profile.model';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { ApiService } from '../../services/api/api.service';
 import { Project } from '../../models/project.model';
-import { map, Observable } from 'rxjs';
-import { ModalComponent } from '../../components/modal/modal.component';
+import { forkJoin, map, Observable } from 'rxjs';
 import { AddProjectComponent } from "../add-project/add-project.component";
 import { animate, style, transition, trigger } from '@angular/animations';
 import { convertRole } from '../../utils/converter';
@@ -29,7 +28,10 @@ import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-
   standalone: true,
   imports: [TableModule, CommonModule, PaginatorModule,
     SearchBarComponent, ButtonComponent, PaginatorComponent,
-    RouterLink, ToastModule, DropdownModule, InputTextModule, ModalComponent, AddProjectComponent, ConfirmDialogComponent],
+    RouterLink, ToastModule, DropdownModule, InputTextModule,
+    AddProjectComponent, ConfirmDialogComponent,
+    SearchBarComponent
+  ],
 
   templateUrl: './project-list.component.html',
   styleUrl: './project-list.component.scss',
@@ -51,7 +53,8 @@ export class ProjectListComponent implements OnInit{
   user : User = {} as User
   projects : Project[] = []
   employees : Profile[] = []
-  managerNames : {[key: string] : Observable<string>} = {}
+  managerNames : string [] = []
+  employeeNames: string [] = []
   totalItems: number = 0;
   currentPage: number = 1;
   itemsPerPage: number = 10;
@@ -60,21 +63,15 @@ export class ProjectListComponent implements OnInit{
   projectToDelete: Project | null = null;
   isLoading = false;
   statusOptions: { label: string; value: string }[] = [
-    { label: 'ONLINE', value: 'ONLINE' },
-    { label: 'OFFLINE', value: 'OFFLINE' }
+    { label: 'Đang hoạt động', value: 'ONLINE' },
+    { label: 'Ngừng hoạt động', value: 'OFFLINE' }
   ];
-  isModalOpen = false;
-  // roleOptions: { label: string; value: string }[] = [
-  //   { label: 'ADMIN', value: 'ADMIN' },
-  //   { label: 'HR', value: 'HR' },
-  //   { label: 'PM', value: 'PM' },
-  //   { label: 'DIRECTOR', value: 'DIRECTOR' },
-  //   { label: 'ACCOUNTANT', value: 'ACCOUNTANT' },
-  //   { label: 'EMPLOYEE', value: 'EMPLOYEE' }
-  // ]
-  // selectedStatus: string = '';
-  // selectedRole: string = '';
-  // searchTerm: string = '';
+  selectedStatus: string = '';
+
+  isTooltipVisible = false
+  hoveredProjectId: string | null = null;
+  searchTerm: string = ''
+
   constructor(
     private apiService: ApiService,
     private http: HttpClient,
@@ -90,7 +87,50 @@ export class ProjectListComponent implements OnInit{
   }
 
   ngOnInit(): void {
-    this.fetchProjects()
+    this.onFilterChange()
+  }
+
+  
+  onFilterChange(): void {
+    const token = localStorage.getItem('token')
+    if(token) {
+      this.apiService.filterProjects(token,0,this.itemsPerPage,this.selectedStatus,this.searchTerm).subscribe({
+        next: (res: any) => {
+          this.projects = res?.content;
+          this.totalItems = res?.totalElements;
+          this.totalPages = res?.totalPages;
+          this.projects = this.projects.map((p) => {
+            this.fetchEmployees(p.employeeIds)
+            return{
+              ...p,
+              employeeNames: []
+            }
+          })
+          this.projects.forEach((project, index) => {
+            this.fetchManagers(Object.keys(project.pmIds).filter(id => project.pmIds[id].status === 'ACTIVE')).subscribe(names =>{
+              this.projects[index].managerNames = names
+            })
+            this.fetchEmployees(project.employeeIds).subscribe(names =>{
+              this.projects[index].employeeNames = names
+            })
+            console.log(this.projects)
+          })
+        },
+        error: (error) => {
+          console.error('Error filtering profiles:', error);
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Có lỗi xảy ra, vui lòng thử lại'
+          });
+        }
+      });
+    } else {
+      console.error("No token found!");
+    }
+    console.log(this.selectedStatus)
+    console.log(this.itemsPerPage)
+    console.log(this.currentPage -1 )
   }
 
   fetchProjects(): void {
@@ -98,15 +138,26 @@ export class ProjectListComponent implements OnInit{
     if (token) {
       this.apiService.getProjects(token, this.currentPage, this.itemsPerPage).subscribe({
         next: (res: any) => {
-          console.log(res)
           if (res?.result?.data) {
             this.projects = res.result.data;
             this.totalItems = res.result.totalElements;
             this.totalPages = res.result.totalPages;
-            this.projects.forEach(project => {
-              this.managerNames[project.pmId] = this.getManagerName(project.pmId)
-
+           
+            this.projects = this.projects.map((p) => {
+              const employeeNames$ = this.fetchEmployees(p.employeeIds)
+              return{
+                ...p,
+                employeeNames: []
+              }
             })
+            this.projects.forEach((project, index) => {
+              // this.managerNames[project.pmIds] = this.getManagerName(project.pmId) 
+              this.fetchEmployees(project.employeeIds).subscribe(names =>{
+                this.projects[index].employeeNames = names
+              })
+              console.log(this.projects)
+            })
+            
           } else {
             console.error('Unexpected API response structure:', res);
           }
@@ -123,66 +174,39 @@ export class ProjectListComponent implements OnInit{
     } else {
       console.error("No token found!");
     }
+    console.log(this.selectedStatus)
   }
 
-  getManagerName(userId: string): Observable<string> {
-      return this.apiService.getProfileByUserId(userId).pipe(
+  fetchEmployees(employeeIds: string[]): Observable<string[]> {
+    const employeeObservables = employeeIds.map(id => 
+      this.apiService.getProfileByUserId(id).pipe(
         map((res: any) => res.fullName)
-      );        
+      )
+    );
+  
+    return forkJoin(employeeObservables);
   }
 
-  fetchEmployees(employeeIds: string[]): void {
-    this.isLoading = true
-    employeeIds.forEach(id => {
-      this.apiService.getProfileByUserId(id).subscribe((res: any) => {
-        this.employees.push(res),
-        this.employees = this.employees.map(employee => ({
-          ...employee,
-          roles: employee.roles.map(role => convertRole(role))
-        }));
-        this.closeModal
-      })
-    })
-    this.isLoading = false
+  fetchManagers(pmIds: string[]): Observable<string[]> {
+    const manageObservables = pmIds.map(id => 
+      this.apiService.getProfileByUserId(id).pipe(
+        map((res: any) => res.fullName)
+      )
+    );
+    return forkJoin(manageObservables);
   }
 
-  viewEmployees(project: Project): void {
-    this.fetchEmployees(project.employeeIds)
-    this.isModalOpen = true;
-  }
 
   navigateToProjectDetail(projectId: string): void {
     this.router.navigate([`/project/${projectId}`])
   }
 
-  // onFilterChange(): void {
-  //   const token = localStorage.getItem('token')
-  //   if(token) {
-  //     this.apiService.filterProfiles(token, this.currentPage - 1, this.itemsPerPage, this.selectedStatus, this.selectedRole, this.searchTerm).subscribe({
-  //       next: (res: any) => {
-  //         console.log(res)
-  //         this.profiles = res?.content;
-  //         this.totalItems = res?.totalElements;
-  //         this.totalPages = res?.totalPages;
-  //       },
-  //       error: (error) => {
-  //         console.error('Error filtering profiles:', error);
-  //         this.messageService.add({
-  //           severity: 'error',
-  //           summary: 'Error',
-  //           detail: 'Có lỗi xảy ra, vui lòng thử lại'
-  //         });
-  //       }
-  //     });
-  //   } else {
-  //     console.error("No token found!");
-  //   }
-  // }
 
-  // onSearchChange(searchValue: string): void {
-  //   this.searchTerm = searchValue;
-  //   this.onFilterChange()
-  // } 
+  onSearchChange(searchValue: string): void {
+    this.searchTerm = searchValue;
+    console.log(searchValue)
+    this.onFilterChange()
+  } 
 
   // onPageChange(event: any): void {
   //   this.currentPage = event.page + 1;
@@ -196,6 +220,10 @@ export class ProjectListComponent implements OnInit{
     this.router.navigate(['/add-project'])
   }
 
+  navigateToEditProject(projectId: string): void {
+    this.router.navigate(['/project/edit', projectId])
+  }
+
   viewProfile(userId: string): void {
     this.router.navigate(['/profile', userId])
   }
@@ -203,34 +231,6 @@ export class ProjectListComponent implements OnInit{
   editProfile(profile: any): void {
     this.router.navigate(['/profile/edit', profile.userId])
   }
-
-  // changeStatus(profile: any, status: string): void {
-  //   const formData = new FormData();
-  //   formData.append('request', new Blob([JSON.stringify({status: status})], {type: 'application/json'}));
-  //   const token = localStorage.getItem('token');
-  //   if (token) {
-  //     this.apiService.editProfile(formData, profile.userId).subscribe({
-  //       next: (res: any) => {
-  //         this.onFilterChange()
-  //         this.messageService.add({
-  //           severity: 'success',
-  //           summary: 'Success',
-  //           detail: `Cập nhật trạng thái thành công`
-  //         });
-  //       },
-  //       error: (error) => {
-  //         console.error('Error changing status:', error);
-  //         this.messageService.add({
-  //           severity: 'error',
-  //           summary: 'Error',
-  //           detail: 'Có lỗi xảy ra, vui lòng thử lại'
-  //         });
-  //       }
-  //     });
-  //   } else {
-  //     console.error("No token found!");
-  //   }
-  // }
 
   confirmDelete(project: any): void {
     this.showConfirmDialog = true;
@@ -274,8 +274,4 @@ export class ProjectListComponent implements OnInit{
       })
     }
   }  
-  closeModal(): void {
-    this.isModalOpen = false;
-    this.employees = []
-  }
 }

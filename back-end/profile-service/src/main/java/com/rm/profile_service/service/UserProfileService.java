@@ -89,7 +89,6 @@ public class UserProfileService {
         Page<UserProfile> userProfiles = userProfileRepository.findAll(spec, pageable);
         // Map the UserProfile entities to UserProfileResponse objects
         return userProfiles.map(userProfileMapper::toUserProfileResponse);
-
     }
 
     //get a profile

@@ -20,10 +20,12 @@ public interface WorkRepository extends JpaRepository<Work, String> {
             "WHERE w.used = 1 " +
             "AND (:#{#request.projectId} IS NULL OR w.projectId = :#{#request.projectId}) " +
             "AND (:#{#request.text} IS NULL OR (LOWER(w.code) LIKE LOWER(CONCAT('%', :#{#request.text}, '%')) OR LOWER(w.description) LIKE LOWER(CONCAT('%', :#{#request.text}, '%')))) " +
-            "AND ((:#{#request.startDate} IS NULL AND :#{#request.endDate} IS NULL) OR CAST(w.createTime AS date) BETWEEN CAST(:#{#request.startDate} AS date) AND CAST(:#{#request.endDate} AS date))")
+            "AND ((:#{#request.startDate} IS NULL AND :#{#request.endDate} IS NULL) OR CAST(w.createTime AS date) BETWEEN CAST(:#{#request.startDate} AS date) AND CAST(:#{#request.endDate} AS date))" +
+    "ORDER BY w.workDate DESC ")
     Page<Work> search(@Param("request") WorkSearchRequest request, Pageable pageable);
 
     List<Work> findAllByIdIn(List<String> ids);
+
 
     @Query(value = """
             SELECT w.project_id                                             AS projectId,
@@ -139,4 +141,8 @@ public interface WorkRepository extends JpaRepository<Work, String> {
                 GROUP BY w.project_id
                 ORDER BY w.project_id""", nativeQuery = true)
     List<IMMByYear> reportByYear(@Param("year") Integer year);
+
+    // Find all works by projectId
+    List<Work> findAllByProjectId(String projectI);
+
 }

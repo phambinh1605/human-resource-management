@@ -4,12 +4,16 @@ import com.rm.commonlibrary.dto.response.ApiResponse;
 import com.rm.project_service.dto.request.ProjectCreationRequest;
 import com.rm.project_service.dto.response.PageResponse;
 import com.rm.project_service.dto.response.ProjectResponse;
+import com.rm.project_service.entity.Project;
 import com.rm.project_service.service.ProjectService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.shaded.com.google.protobuf.Api;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.parameters.P;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -49,6 +53,21 @@ public class ProjectController {
     ApiResponse<ProjectResponse> getProjectById(@PathVariable String projectId) {
         return ApiResponse.<ProjectResponse>builder()
                 .result(this.projectService.getProjectById(projectId))
+                .build();
+    }
+
+    @GetMapping("/filter")
+    Page<ProjectResponse> getFilterProjects(
+            @RequestParam(required = false) String searchTerm,
+            @RequestParam(required = false) String status,
+            Pageable pageable) {
+        return projectService.searchProject(searchTerm, status, pageable);
+    }
+
+    @GetMapping("/member/{id}")
+    ApiResponse<List<ProjectResponse>> getProjectByMemberId(@PathVariable String id) {
+        return ApiResponse.<List<ProjectResponse>>builder()
+                .result(this.projectService.getProjectsByMemberId(id))
                 .build();
     }
 

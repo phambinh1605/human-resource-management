@@ -7,6 +7,7 @@ import { User } from '../../models/user.model';
 import { Project } from '../../models/project.model';
 import { Work } from '../../models/work.model';
 import { Department } from '../../models/department.model';
+import { WorkingLog } from '../../models/workingLog.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -65,7 +66,13 @@ export class ApiService {
   getProjects(token: String, page: number, size: number) : Observable<Project[]> {
     const headers = this.createHeaders(token)
     return this.http.get<Project[]>(CONFIG.GATEWAY+API_PATH.PROJECTS+`?page=${page}&size=${size}`, {headers})
-   }
+  }
+
+  //filter projects
+  filterProjects(token: String, page: number, size: number, status: string, searchTerm: string) :Observable<Project[]> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Project[]>(CONFIG.GATEWAY+API_PATH.FILTER_PROJECT+`?page=${page}&size=${size}&searchTerm=${searchTerm}&status=${status}`, {headers})
+  }
 
   //delete project
   deleteProject(token: String, projectId: String) : Observable<Project> {
@@ -78,6 +85,13 @@ export class ApiService {
     const headers = this.createHeaders(token)
     return this.http.get<Project>(CONFIG.GATEWAY+API_PATH.PROJECT_DETAIL+`/${projectId}`, {headers})
   }
+
+  //get projects by member id
+  getProjectsByMemberId(token: String, memberId: String) : Observable<Project[]> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Project[]>(CONFIG.GATEWAY+API_PATH.PROJECT_DETAILS_BY_MEMBER_ID+`/${memberId}`, {headers})
+  }
+
 
   //edit project
   editProject(token: String, projectId: String, project: Project) : Observable<Project> {
@@ -97,10 +111,35 @@ export class ApiService {
     return this.http.post<Work>(CONFIG.GATEWAY+API_PATH.ADD_WORK, work, {headers})
   } 
 
-  //delete works
+  //delete work list
   deleteWorks(token: String, workIds: string[]) : Observable<Work> {
     const headers = this.createHeaders(token)
     return this.http.delete<Work>(CONFIG.GATEWAY+API_PATH.DELETE_WORK_LIST, {headers, body: workIds})
+  }
+
+
+   //approve, reject, update work list
+   updateWorks(token: String, works: Work[]) : Observable<Work> {
+    const headers = this.createHeaders(token)
+    return this.http.put<Work>(CONFIG.GATEWAY+API_PATH.APPROVE_WORK_LIST, works, {headers})
+  }
+
+  //approve, reject, update a work by id
+  updateWorkById(token: String, workId: string, work: Work) : Observable<Work> {
+    const headers = this.createHeaders(token)
+    return this.http.patch<Work>(CONFIG.GATEWAY+API_PATH.UPDATE_WORK_BY_ID+`/${workId}`, work, {headers})
+  }
+
+  //get work detail by id
+  getWorkDetail(token: String, workId: string) : Observable<Work> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Work>(CONFIG.GATEWAY+API_PATH.WORK_DETAIL+`/${workId}`, {headers})
+  }
+
+  //get project working history
+  getProjectWorkingHistory(token: String, projectId: string) : Observable<WorkingLog[]> {
+    const headers = this.createHeaders(token)
+    return this.http.get<WorkingLog[]>(CONFIG.GATEWAY+API_PATH.PROJECT_WORKING_HISTORY+`/${projectId}`, {headers})
   }
 
   //get department by id

@@ -13,6 +13,7 @@ import { ModalComponent } from '../../components/modal/modal.component';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { ButtonComponent } from '../../components/button/button.component';
 import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
+import { MultiSelectModule } from 'primeng/multiselect';
 @Component({
   selector: 'app-add-project',
   standalone: true,
@@ -24,7 +25,8 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar.compo
     CommonModule, 
     ModalComponent,
     ButtonComponent,
-    SearchBarComponent
+    SearchBarComponent,
+    MultiSelectModule
   ],
   providers: [DatePipe, MessageService],
   templateUrl: './add-project.component.html',
@@ -46,14 +48,14 @@ export class AddProjectComponent implements OnInit{
  
   startDate: Date = new Date();
   project = {} as Project;
+  status: string = 'ONLINE';
   pmData: Profile[] = [];
   pmOptions: { label: string; value: string }[] = [];
-  status: string = 'ONLINE';
+  selectedPmIds: string[] = [];
   statusOptions: { label: string; value: string }[] = [
     { label: 'Đang hoạt động', value: 'ONLINE' },
     { label: 'Ngừng hoạt động', value: 'OFFLINE' }
   ];
-  pmId: string = '';
   isModalOpen: boolean = false;
   profiles: Profile[] = [];
   checkedProfiles: Profile[] = [];
@@ -70,7 +72,7 @@ export class AddProjectComponent implements OnInit{
   token = localStorage.getItem('token') || ''
 
   isFormValid(): boolean {
-    return !!(this.project.projectName && this.project.projectCode && this.project.pmId);
+    return !!(this.project.projectName && this.project.projectCode && this.project.pmIds);
   }
 
   ngOnInit(): void {
@@ -104,15 +106,28 @@ export class AddProjectComponent implements OnInit{
     this.project.status = event.value
   }
 
+  onPmChange(event: any): void {
+    const selectedValues = event.value
+    this.project.pmIds = {}
+    selectedValues.forEach((pmId: string) => {
+      this.project.pmIds[pmId] = {
+        status: 'ACTIVE',
+        time: this.datePipe.transform(new Date(), 'dd/MM/yyyy') || '',
+        fullName: this.profiles.find(profile => profile.userId === pmId)?.fullName || ''
+      }  
+    });
+    console.log(this.project.pmIds)
+  }
+
   handleSubmit(): void {
     this.isSubmitted = true;
-    console.log(this.project)
     if (!this.isFormValid()) {
       return;
     }
     const formattedDate = this.datePipe.transform(this.startDate, 'dd/MM/yyyy') || '';
     this.project.startDate = formattedDate;
     this.project.employeeIds = this.checkedProfiles.map(profile => profile.userId)
+    console.log(this.project)
     this.apiService.addProject(this.token, this.project)
     .subscribe((res : any) => {
       this.location.back()
@@ -143,7 +158,7 @@ export class AddProjectComponent implements OnInit{
   }
 
   openModal(): void {
-    this.profiles = this.profiles.filter(p => p.userId !== this.project.pmId)
+    this.profiles = this.profiles.filter(p => !Object.keys(this.project.pmIds).includes(p.userId)) 
     this.isModalOpen = true;    
   }
 

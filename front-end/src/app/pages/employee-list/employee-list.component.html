@@ -1,8 +1,8 @@
-<div class="flex bg-white justify-center rounded-lg mb-20 h-[calc(100vh-60px)]">
+<div class="flex bg-white justify-center rounded-lg mb-20 h-[calc(100vh-60px)] text-sm">
     <div class="w-full rounded-lg p-2 overflow-hidden border relative">
         <div class="flex items-center gap-4 my-4">
             <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar>
-            <div class="flex gap-4 border border-yellow-500 p-2 rounded-lg">
+            <div class="flex gap-4 border-b-2 hover:border-yellow-500 p-2 rounded-lg">
                 <!-- filter role -->
                 <p-dropdown 
                 [options]="roleOptions" 
@@ -13,7 +13,7 @@
                 [showClear]="selectedRole !== ''"
                 (onClear)="selectedRole = ''; onFilterChange()"></p-dropdown>
             </div>
-            <div class="flex gap-4 border border-yellow-500 p-2 rounded-lg">
+            <div class="flex gap-4 border-b-2  hover:border-yellow-500 p-2 rounded-lg">
                 <!-- filter status -->
                 <p-dropdown 
                 [options]="statusOptions" 
@@ -26,39 +26,50 @@
             </div>
         </div>
         <div class="flex gap-4 items-center">
-            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text]="'Thêm người dùng'" [icon_name]="'pi pi-plus'" (click)="navigateToAddUser()"></app-button>
-            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text] ="'Import danh sách'" [icon_name]="'pi pi-download'"></app-button>
+            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text]="'Thêm người dùng'" [icon_name]="'pi pi-plus'" 
+            (click)="navigateToAddUser()"
+            [border_color]="'border-blue-500'"
+            [hover_bg_color]="'hover:bg-blue-500'"
+            ></app-button>
+            <!-- <app-button *ngIf="user?.roles?.includes('ADMIN')" [text] ="'Import danh sách'" [icon_name]="'pi pi-download'"
+            [border_color]="'border-green-700'"
+            [hover_bg_color]="'hover:bg-green-700'"
+            ></app-button> -->
             <span class="ml-auto pr-2 text-sm text-gray-500">{{totalItems}} bản ghi</span>
         </div>
         <ng-scrollbar class=" w-full h-[calc(80vh-100px)] rounded-lg">
             <div class="table-container h-full">
                 <table class="w-full my-4">
                     <thead>
-                        <tr class="">
-                            <th>Họ và tên</th>
-                            <th>Email</th>
-                            <th>Số điện thoại</th>
-                            <th>Phòng ban</th>
-                            <th>Vai trò</th>
-                            <th>Trạng thái</th>
-                            <th *ngIf="user?.roles?.includes('ADMIN')">Thao tác</th>
+                        <tr class="bg-gray-100 ">
+                            <th class="p-2">Tài khoản</th>
+                            <th class="p-2">Họ và tên</th>
+                            <th class="p-2">Email</th>
+                            <th class="p-2">Số điện thoại</th>
+                            <th class="p-2 text-center">Phòng ban</th>
+                            <th class="p-2 text-center">Vai trò</th>
+                            <th class="p-2 text-center">Trạng thái</th>
+                            <th class="p-2" *ngIf="user?.roles?.includes('ADMIN')">Thao tác</th>
                         </tr>
                     </thead>
 
                     <tbody class="">
                         <tr class="mt-2" *ngFor="let profile of profiles">
-                            <td class="p-2 ml-auto text-blue-500 cursor-pointer hover:underline border-r"
-                                (click)="viewProfile(profile.userId)"
-                            >{{ profile.fullName}}</td>
-                            <td class="p-2 ml-auto border-r">{{ profile.email }}</td>
-                            <td class="p-2 ml-auto border-r">{{ profile.phoneNumber }}</td>
-                            <td class="p-2 ml-auto border-r">{{ getDepartmentNames(profile)}}</td>
-                            <td class="p-2 ml-auto border-r">{{ profile.roles.join(', ') || 'N/A'}}</td>
-                            <td class="p-2 ml-auto font-normal border-r"
+                            <td class="p-4 ml-auto text-blue-500 cursor-pointer hover:underline border-r flex items-center gap-2"
+                                (click)="viewProfile(profile.userId)">
+                                <img [src]="'http://localhost:4040/api/v1/profile/img/' + profile.avatar" alt="avatar" class="w-[30px] h-[30px] rounded-full object-cover"/>
+                                <span>{{ profile.username }}</span>
+                            </td>
+                            <td class="p-4 ml-auto border-r">{{ profile.fullName  }}</td>
+                            <td class="p-4 ml-auto border-r">{{ profile.email }}</td>
+                            <td class="p-4 ml-auto border-r">{{ profile.phoneNumber }}</td>
+                            <td class="p-4 ml-auto border-r" [ngClass]="{'text-gray-300 italic': getDepartmentNames(profile) === 'N/A'}">{{getDepartmentNames(profile)}}</td>
+                            <td class="p-4 ml-auto border-r" [ngClass]="{'text-red-500': profile.roles.join(', ') === 'N/A'}">{{ profile.roles.join(', ') || 'N/A'}}</td>
+                            <td class="p-4 ml-auto font-normal border-r"
                             [ngClass]="{'text-blue-500': profile.userStatus === 'ONLINE', 'text-gray-300': profile.userStatus === 'OFFLINE'}"
                             >{{ profile.userStatus === 'ONLINE' ? 'Đang hoạt động' : 'Ngừng hoạt động' }}</td>
-                            <td class="p-2 ml-auto flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
-                                <i class='cursor-pointer pi pi-pen-to-square cursor-pointer hover:text-blue-500' (click)="editProfile(profile)"></i>
+                            <td class="p-4 ml-auto flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
+                                <i class='cursor-pointer pi pi-pen-to-square cursor-pointer hover:text-yellow-500' (click)="editProfile(profile)"></i>
                                 <i *ngIf="profile.userStatus === 'ONLINE'" class="cursor-pointer pi pi-lock hover:text-red-500"
                                     (click)="openConfirmDialog(profile, 'OFFLINE')"
                                 ></i>
@@ -101,7 +112,7 @@
     [message]="changedStatus === 'ONLINE' ? 'Bạn có chắc chắn muốn mở khóa tài khoản này?' : 'Bạn có chắc chắn muốn khóa tài khoản này?'"
     [confirmButtonText]="changedStatus === 'ONLINE' ? 'Mở khóa tài khoản' : 'Khóa tài khoản'" 
     [cancelButtonText]="'Huỷ'" 
-    [isPossitive]="changedStatus === 'ONLINE'"
+    [theme]="changedStatus === 'ONLINE' ? 'blue' : 'red'"
     (cancelEvent)="cancelChangeStatus()"
     (confirmEvent)="confirmChangeStatus({status: changedStatus, profile: profileToChangeStatus})"  
     [@fadeInOut]
