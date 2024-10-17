@@ -17,6 +17,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.DayOfWeek;
+import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -48,56 +51,104 @@ public class TimeSheetService {
         return timeSheetRepository.saveAll(timeSheets);
     }
 
-    public Object search(TimeSheetSearchRequest request) {
+//    public Object search(TimeSheetSearchRequest request) {
+//        if (request.getPage() == null || request.getSize() == null) {
+//            List<TimeSheetSearchResponse> responses = timeSheetRepository.searchWithoutPagination(request);
+//            return responses.stream()
+//                    .map(TimeSheetSearchDTO::new)
+//                    .collect(Collectors.toList());
+//        } else {
+//
+//            Pageable pageable = PageRequest.of(request.getPage(), request.getSize());
+//            Page<TimeSheetSearchResponse> responses = timeSheetRepository.search(request, pageable);
+//            return responses.map(TimeSheetSearchDTO::new);
+//        }
+//    }
+
+    public Object searchV2(TimeSheetSearchRequest request) {
+        // Tìm kiếm dữ liệu không phân trang
         if (request.getPage() == null || request.getSize() == null) {
             List<TimeSheetSearchResponse> responses = timeSheetRepository.searchWithoutPagination(request);
-            return responses.stream()
-                    .map(TimeSheetSearchDTO::new)
+
+            // Nhóm theo employeeId để tính các số liệu tổng
+            Map<String, List<TimeSheetSearchResponse>> groupedByEmployeeId = responses.stream()
+                    .collect(Collectors.groupingBy(TimeSheetSearchResponse::getEmployeeId));
+
+            // Tính toán tổng và ánh xạ sang DTO
+            return groupedByEmployeeId.entrySet().stream()
+                    .flatMap(entry -> {
+                        List<TimeSheetSearchResponse> employeeTimeSheets = entry.getValue();
+                        String employeeId = entry.getKey();
+
+                        // Tính actualWorkingDays (số ngày công thực tế đi làm)
+                        BigDecimal actualWorkingDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+                                .filter(ts -> new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0 && !ts.getHoliday())
+                                .count());
+
+                        // Tính paidHolidayDays (số ngày nghỉ lễ tính lương)
+                        BigDecimal paidHolidayDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+                                .filter(ts -> ts.getHoliday() && new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0)
+                                .count());
+
+                        // Tính paidWorkingDays (số ngày công tính lương trong tháng)
+                        BigDecimal paidWorkingDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+                                .filter(ts -> {
+                                    LocalDateTime date = ts.getDate();
+                                    DayOfWeek dayOfWeek = date.getDayOfWeek();
+                                    // Tính số ngày từ Thứ 2 đến Thứ 6
+                                    return dayOfWeek != DayOfWeek.SATURDAY && dayOfWeek != DayOfWeek.SUNDAY;
+                                })
+                                .count());
+
+                        // Trả về từng bản ghi với tổng số liệu
+                        return employeeTimeSheets.stream()
+                                .map(response -> new TimeSheetSearchDTO(
+                                        response,
+                                        actualWorkingDays,
+                                        paidHolidayDays,
+                                        paidWorkingDays
+                                ));
+                    })
                     .collect(Collectors.toList());
         } else {
-
+            // Tìm kiếm dữ liệu có phân trang
             Pageable pageable = PageRequest.of(request.getPage(), request.getSize());
             Page<TimeSheetSearchResponse> responses = timeSheetRepository.search(request, pageable);
-            return responses.map(TimeSheetSearchDTO::new);
+
+            // Tính toán cho từng bản ghi có phân trang
+            return responses.map(response -> {
+                // Nhóm các bản ghi theo employeeId để tính tổng
+                List<TimeSheetSearchResponse> employeeTimeSheets = Collections.singletonList(response);
+
+                // Tính actualWorkingDays
+                BigDecimal actualWorkingDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+                        .filter(ts -> new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0 && !ts.getHoliday())
+                        .count());
+
+                // Tính paidHolidayDays
+                BigDecimal paidHolidayDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+                        .filter(ts -> ts.getHoliday() && new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0)
+                        .count());
+
+                // Tính paidWorkingDays
+                BigDecimal paidWorkingDays = BigDecimal.valueOf(employeeTimeSheets.stream()
+                        .filter(ts -> {
+                            LocalDateTime date = ts.getDate();
+                            DayOfWeek dayOfWeek = date.getDayOfWeek();
+                            return dayOfWeek != DayOfWeek.SATURDAY && dayOfWeek != DayOfWeek.SUNDAY;
+                        })
+                        .count());
+
+                // Trả về TimeSheetSearchDTO cho từng bản ghi
+                return new TimeSheetSearchDTO(
+                        response,
+                        actualWorkingDays,
+                        paidHolidayDays,
+                        paidWorkingDays
+                );
+            });
         }
     }
 
-//    public List<TimeSheetSearchDTO> calculateWorkingDays(List<TimeSheetSearchDTO> timeSheetList) {
-//        Map<String, List<TimeSheetSearchDTO>> groupedByEmployeeId = timeSheetList.stream()
-//                .collect(Collectors.groupingBy(TimeSheetSearchDTO::getEmployeeId));
-//
-//        return groupedByEmployeeId.entrySet().stream()
-//                .map(entry -> {
-//                    String employeeId = entry.getKey();
-//                    List<TimeSheetSearchDTO> employeeTimeSheets = entry.getValue();
-//
-//                    BigDecimal actualWorkingDays = BigDecimal.valueOf(employeeTimeSheets.stream()
-//                            .filter(ts -> new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0 && !ts.getHoliday())
-//                            .count());
-//
-//                    BigDecimal paidHolidayDays = BigDecimal.valueOf(employeeTimeSheets.stream()
-//                            .filter(ts -> ts.getHoliday() && new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0)
-//                            .count());
-//
-//                    BigDecimal paidWorkingDays = BigDecimal.valueOf(employeeTimeSheets.stream()
-//                            .filter(ts -> (new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0 && !ts.getHoliday())
-//                                          || (ts.getHoliday() && new BigDecimal(ts.getWorkHours()).compareTo(BigDecimal.ZERO) > 0))
-//                            .count());
-//
-//                    TimeSheetSearchDTO firstTimeSheet = employeeTimeSheets.get(0);
-//                    return new TimeSheetSearchDTO(
-//                            employeeId,
-//                            firstTimeSheet.getFullName(),
-//                            firstTimeSheet.getRoles(),
-//                            firstTimeSheet.getDate(),
-//                            firstTimeSheet.getHoliday(),
-//                            firstTimeSheet.getWorkHours(),
-//                            firstTimeSheet.getOtHours(),
-//                            actualWorkingDays,
-//                            paidHolidayDays,
-//                            paidWorkingDays
-//                    );
-//                })
-//                .collect(Collectors.toList());
-//    }
+
 }

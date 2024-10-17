@@ -32,7 +32,7 @@ public class TimeSheetController {
 
     @GetMapping(value = "time-sheet/page", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> search(TimeSheetSearchRequest request) {
-        Object result = timeSheetService.search(request);
+        Object result = timeSheetService.searchV2(request);
         return ResponseUtils.getResponseEntity(result);
     }
 }

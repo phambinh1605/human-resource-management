@@ -39,7 +39,7 @@ public class TimeSheetSearchDTO {
     BigDecimal paidHolidayDays;
     BigDecimal paidWorkingDays;
 
-    public TimeSheetSearchDTO(TimeSheetSearchResponse response) {
+    public TimeSheetSearchDTO(TimeSheetSearchResponse response, BigDecimal actualWorkingDays, BigDecimal paidHolidayDays, BigDecimal paidWorkingDays) {
         this.employeeId = response.getEmployeeId();
         this.fullName = response.getFullName();
         this.otHours = response.getOtHours();
@@ -54,5 +54,8 @@ public class TimeSheetSearchDTO {
             this.roles = response.getRoles();
         }
         this.holiday = response.getHoliday();
+        this.actualWorkingDays = actualWorkingDays;
+        this.paidHolidayDays = paidHolidayDays;
+        this.paidWorkingDays = paidWorkingDays;
     }
 }
