@@ -1,50 +1,88 @@
-<div class="flex bg-white justify-center rounded-lg mb-20 h-[calc(100vh-60px)]">
+<div class="flex bg-white justify-center rounded-lg mb-20 h-[calc(100vh-60px)] text-sm">
     <div class="w-full rounded-lg p-2 overflow-hidden border relative">
-        <div class="flex gap-4 items-center">
-            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text]="'Tạo dự án'" [icon_name]="'pi pi-plus'" (click)="navigateToAddProject()"></app-button>
-            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text] ="'Import danh sách'" [icon_name]="'pi pi-download'"></app-button>
-
+        <div class="flex p-4 gap-4">
+             <app-search-bar  (searchChange)="onSearchChange($event)"></app-search-bar>
+             <div class="flex gap-4 border p-2 rounded-lg">
+                <p-dropdown 
+                [options]="statusOptions" 
+                [(ngModel)]="selectedStatus" 
+                placeholder="Trạng thái" 
+                (onChange)="onFilterChange()" 
+                styleClass="w-60 custom-dropdown"
+                [showClear]="selectedStatus !== ''"
+                (onClear)="selectedStatus = ''; onFilterChange()"></p-dropdown>
+            </div>  
+        </div>
+        <div class="flex gap-4 items-center p-4">
+            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text]="'Tạo dự án'" [icon_name]="'pi pi-plus'" (click)="navigateToAddProject()"
+            [border_color]="'border-blue-700'"
+            [hover_bg_color]="'hover:bg-blue-800'"
+            [bg_color]="'bg-blue-700'"
+            ></app-button>
+            <!-- <app-button *ngIf="user?.roles?.includes('ADMIN')" [text] ="'Import danh sách'" [icon_name]="'pi pi-download'"
+            [border_color]="'border-green-700'"
+            [hover_bg_color]="'hover:bg-green-700'"
+            ></app-button> -->
+      
             <span class="ml-auto pr-2 text-sm text-gray-500">{{totalItems}} bản ghi</span>
         </div>
         <table class="w-full my-4">
             <thead>
-                <tr>
-                    <th>Mã dự án</th>
-                    <th>Tên dự án</th>
-                    <th>Quản lý</th>
-                    <th>Nhân viên</th>
-                    <th>Trạng thái</th>
+                <tr class="p-2 bg-[#e9eef5]">
                     <th *ngIf="user?.roles?.includes('ADMIN')">Thao tác</th>
+                    <th class="p-2 ">Mã dự án</th>
+                    <th class="p-2 ">Tên dự án</th>
+                    <th class="p-2 ">Quản lý</th>
+                    <th class="p-2 ">Nhân viên</th>
+                    <th class="p-2 ">Trạng thái</th>
                 </tr>
             </thead>
             <tbody class="">
                 <tr class="mt-2 text-center" *ngFor="let project of projects">
-                    <td class="p-2  ml-auto border-l text-blue-500 cursor-pointer hover:underline"
-                        (click)="navigateToProjectDetail(project.id)"
-                        >{{ project.projectCode}}</td>
-                    <td class="p-2  ml-auto border-l">{{ project.projectName }}</td>
-                    <td class="p-2  ml-auto border-l">{{managerNames[project.pmId] | async}}</td>
-                    <td class="p-2  ml-auto border-l">
-                        <div *ngIf="project.employeeIds" class=" hover:text-blue-500 cursor-pointer hover:underline"
-                            (click)="viewEmployees(project)"
-                        >
-                            Xem nhân viên
-                        </div>
-                        <span *ngIf="!project.employeeIds">Chưa có nhân viên</span>
-                    </td>
-                    <td class="p-2 ml-auto font-normal border-l"
-                    [ngClass]="{'text-blue-500': project.status === 'ONLINE', 'text-gray-300': project.status === 'OFFLINE'}"
-                    >{{ project.status === 'ONLINE' ? 'Đang hoạt động' : 'Ngừng hoạt động' }}</td>
-
-                    <td class="p-2  ml-auto border-l flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
-                        <i class='cursor-pointer pi pi-pen-to-square cursor-pointer hover:text-blue-500' (click)="editProfile(project)"></i>
-                        <i *ngIf="project.status === 'ONLINE'" class=" cursor-pointer pi pi-lock hover:text-red-500"
+                    <td class="p-4 ml-auto shadow-sm border-l flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
+                        <!-- <i *ngIf="project.status === 'ONLINE'" class=" cursor-pointer pi pi-lock hover:text-red-500"
 
                         ></i>
                         <i *ngIf="project.status === 'OFFLINE'" class=" cursor-pointer pi pi-lock-open hover:text-blue-500"
-                        ></i>
-                        <i class=' cursor-pointer pi pi-trash hover:text-red-500' (click)="confirmDelete(project)"></i>
+                        ></i> -->
+                        <i class='cursor-pointer pi pi-eye cursor-pointer hover:text-blue-500' (click)="navigateToProjectDetail(project.id)"></i>
+                        <i class='cursor-pointer pi pi-pen-to-square cursor-pointer hover:text-blue-500' (click)="navigateToEditProject(project.id)"></i>
+                        <i class=' cursor-pointer pi pi-trash text-red-500' (click)="confirmDelete(project)"></i>
                     </td>
+                    <td class="p-4 ml-auto shadow-sm border-l text-blue-500 cursor-pointer hover:underline"
+                        (click)="navigateToProjectDetail(project.id)"
+                        >{{ project.projectCode}}</td>
+                    <td class="p-4 ml-auto shadow-sm border-l text-blue-500">{{ project.projectName }}</td>
+                    <td class="p-4 ml-auto shadow-sm border-l" *ngIf="project.managerNames">{{project.managerNames.join(', ')}}</td>
+                    <td class="p-4 ml-auto shadow-sm border-l opacity-50" *ngIf="!project.managerNames">Chưa có quản lý</td>
+                    <td class="p-4 ml-auto shadow-sm border-l">
+
+                        <!-- Check if no employee IDs are assigned -->
+                        <span class="opacity-50" *ngIf="!project.employeeNames.length">Chưa có nhân viên</span>
+                      
+                        <!-- Employee Names span with hover events to control tooltip visibility -->
+                        <span class="mr-auto relative w-full cursor-pointer" 
+                            (mouseover)="hoveredProjectId = project.id" 
+                            (mouseleave)="hoveredProjectId = null">
+                            <!-- Show first two employee names and display the count if more than 2, else show all names -->
+                            <ng-container *ngIf="project.employeeNames.length > 2; else showAllNames">
+                                {{ project.employeeNames[0] }}, {{ project.employeeNames[1] }}... ({{ project.employeeNames.length }})
+                            </ng-container>
+                            <ng-template #showAllNames>
+                                {{ project.employeeNames.join(', ') }}
+                            </ng-template>
+
+                          <!-- tooltip -->
+                            <div class="tooltip absolute top-[20px] left-0 h-60 w-80 bg-[#f2f4f7] border-2 border-blue-500 rounded-lg shadow-sm z-20 p-2" *ngIf="hoveredProjectId === project.id">
+                                <span>{{project.employeeNames.join(', ')}}</span>
+                            </div>
+                        </span>
+                    </td>
+                      
+                    <td class="p-2 ml-auto font-normal shadow-sm border-l"
+                    [ngClass]="{'text-blue-500': project.status === 'ONLINE', 'text-gray-300': project.status === 'OFFLINE'}"
+                    >{{ project.status === 'ONLINE' ? 'Đang hoạt động' : 'Ngừng hoạt động' }}</td>
+
                 </tr>
             </tbody>
         </table>
@@ -61,7 +99,7 @@
         
     </div>
 </div>
-
+<!-- 
 <div class="h-[200px] mt-10">
     <app-modal *ngIf="isModalOpen && !isLoading"
         class="h-80vh mt-10"
@@ -70,7 +108,7 @@
     [profiles]="employees"
     [title]="'Danh sách nhân viên dự án'"
     ></app-modal>    
-</div>
+</div> -->
 
 <p-toast></p-toast>
 
@@ -83,5 +121,5 @@
     (confirmEvent)="deleteProject()"  
     [@fadeInOut]
  ></app-confirm-dialog>
-
+ <p-toast></p-toast>
 

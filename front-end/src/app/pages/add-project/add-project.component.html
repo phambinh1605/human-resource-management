@@ -1,7 +1,7 @@
 <div class=" h-screen bg-white w-full rounded-lg text-sm">
     <form (submit)="handleSubmit()" class="pt-10 px-4 flex flex-col gap-4 items-baseline w-[60%] m-auto">
             <span class="mr-auto" class="text-xl font-bold">Tạo mới dự án</span>
-            <div class="flex items-center gap-4 w-full">
+            <!-- <div class="flex items-center gap-4 w-full">
                 <label for="startDate flex-1">Ngày bắt đầu</label>
                 <div class="border p-2 w-1/2 rounded-md ml-auto">
                     <p-calendar id="startDate" 
@@ -33,7 +33,7 @@
                 >
                 </p-dropdown>
                 </div>
-            </div>
+            </div> -->
 
             <div class="flex items-center gap-4 w-full mr-auto">
                 <label for="projectCode flex-1">Mã dự án</label>
@@ -62,25 +62,24 @@
 
             <div class="flex items-center gap-4 w-full mr-auto">
                 <label for="manager flex-1">Quản lý</label>
-                <span *ngIf="isSubmitted && !project.pmId" class="text-red-500 text-xs">* Vui lòng chọn quản lý dự án</span>
+                <span *ngIf="isSubmitted && !project.pmIds" class="text-red-500 text-xs">* Vui lòng chọn quản lý dự án</span>
                 <div class=" ml-auto border w-1/2 rounded-md">
-                    <p-dropdown 
-                    name="pmId"
-                        id="pmId" 
-                        [(ngModel)]="project.pmId"
-                        [ngModel]="pmId"
-                        [options]="pmOptions" 
-                        placeholder="Chọn quản lý"
-                        styleClass="w-full text-red-500 p-2 custom-dropdown"
-                    >
-                    </p-dropdown>
+                    <p-multiSelect 
+                styleClass="rounded-lg w-full h-10 mb-2 text-center custom-dropdown custom-select"
+                placeholder="Chọn quản lý" 
+                [options]="pmOptions"
+                [showClear]="true" 
+                filter="true"
+                name="projectManager"
+                (onChange)="onPmChange($event)"
+                [ngClass]="{'border-red-500': isSubmitted && (!project.pmIds)}" /> 
                 </div>
             </div>
             <div class="flex items-center gap-4 w-full mr-auto">
                 <label for="employee flex-1">Nhân viên</label>
                 <span class="ml-auto border w-1/2 p-2 rounded-md cursor-pointer text-center hover:bg-blue-500 hover:text-white"
                     (click)="openModal()"
-                >{{ getEmployeeDisplay() }}</span>
+                >{{getEmployeeDisplay()}}</span>
             </div>
 
             <div class="flex items-center gap-4 w-full mr-auto">
@@ -94,8 +93,14 @@
                 ></textarea>
             </div>
             <div class="flex ml-auto gap-4 mt-10">
-                <app-button [text]="'Huỷ'" [icon_name]="'pi pi-times'" (click)="handleCancel()" ></app-button>
-                <app-button [text]="'Thêm dự án'" [icon_name]="'pi pi-plus'" (click)="handleSubmit()" ></app-button>
+                <app-button [text]="'Huỷ'" [icon_name]="'pi pi-times'" (click)="handleCancel()"
+                [hover_bg_color]="'hover:bg-red-700'"
+                [bg_color]="'bg-red-600'"
+                ></app-button>
+                <app-button [text]="'Thêm dự án'" [icon_name]="'pi pi-plus'" (click)="handleSubmit()" 
+                [hover_bg_color]="'hover:bg-blue-700'"
+                [bg_color]="'bg-blue-600'"
+                ></app-button>
             </div>
         </form>
 

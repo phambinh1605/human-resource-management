@@ -38,5 +38,5 @@ public class WorkDTO {
 
     String description;
 
-    List<WorkingLogDTO> workingLogs;
+    List< WorkingLogDTO> workingLogs;
 }

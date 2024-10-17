@@ -4,9 +4,11 @@ export interface Project {
     id : string,
     projectCode : string,
     projectName : string,
-    pmId : string,
+    pmIds: { [key: string]: { status: string, time: string, fullName: string } },
     status : string,
     description : string,
     startDate : string,
-    employeeIds : string[]
+    employeeIds : string[],
+    employeeNames : string[],
+    managerNames : string[]
 }

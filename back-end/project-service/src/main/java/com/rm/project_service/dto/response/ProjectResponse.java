@@ -2,10 +2,12 @@ package com.rm.project_service.dto.response;
 
 
 import com.rm.commonlibrary.enums.ProjectStatus;
-import com.rm.commonlibrary.enums.UserStatus;
+import com.rm.project_service.entity.PmInfo;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 @Getter
@@ -16,7 +18,7 @@ public class ProjectResponse {
     String id;
     String projectName;
     String projectCode;
-    String pmId;
+    Map<String, PmInfo> pmIds;
     Set<String> employeeIds;
     ProjectStatus status;
     String description;

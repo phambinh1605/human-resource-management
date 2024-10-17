@@ -19,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.List;
 
 import java.util.Set;
@@ -102,9 +103,17 @@ public class DepartmentService {
 
     @Transactional
     public Department delete(String id) {
-        Department department = departmentRepository.findById(id).orElseThrow(() -> new CustomException(ErrorApp.NOT_FOUND));
+        Department department = departmentRepository.findByIdWithMembers(id).orElseThrow(() -> new CustomException(ErrorApp.NOT_FOUND));
         if (department.getUsed().equals(0)) {
             throw new CustomException("Already deleted");
+        }
+        if(!department.getMembers().isEmpty()) {
+           department.getMembers().clear();
+            log.error(Arrays.toString(department.getMembers().toArray()));
+        }
+        if(department.getParentDepartmentId() == null || department.getParentDepartmentId().isEmpty()){
+            List<Department> departments = this.departmentRepository.findAllByParentDepartmentId(id);
+            departments.forEach(d -> d.setParentDepartmentId(null));
         }
         department.setUsed(0);
         return departmentRepository.save(department);

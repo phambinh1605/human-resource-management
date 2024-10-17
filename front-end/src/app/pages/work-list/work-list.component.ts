@@ -6,13 +6,35 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar.compo
 import { ButtonComponent } from '../../components/button/button.component';
 import { Profile } from '../../models/profile.model';
 import { Router, RouterModule } from '@angular/router';
-
+import { NgScrollbar, NgScrollbarModule } from 'ngx-scrollbar';
+import { FormsModule } from '@angular/forms';
+import { DropdownModule } from 'primeng/dropdown';
+import { WorkingLog } from '../../models/workingLog.model';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
+import { animate, style } from '@angular/animations';
+import { transition, trigger } from '@angular/animations';
 @Component({
   selector: 'app-work-list',
   standalone: true,
-  imports: [CommonModule, DatePipe, SearchBarComponent, ButtonComponent, RouterModule],
+  imports: [FormsModule,CommonModule, DatePipe, SearchBarComponent,
+      ButtonComponent, RouterModule, NgScrollbarModule, DropdownModule, ProgressSpinnerModule,
+      ConfirmDialogComponent
+    ],
   templateUrl: './work-list.component.html',
-  styleUrl: './work-list.component.scss'
+  styleUrl: './work-list.component.scss',
+
+  animations: [
+    trigger('fadeInOut', [
+      transition(':enter', [
+        style({ opacity: 0 }),
+        animate(300, style({ opacity: 1 }))
+      ]),
+      transition(':leave', [
+        animate(300, style({ opacity: 0 }))
+      ])
+    ])
+  ]
 })
 
 
@@ -23,16 +45,27 @@ export class WorkListComponent implements OnInit{
   works: Work[] = []
   selectedWorks: Work[] = []
   workIds: string[] = []
-  doer: Profile = {} as Profile
+  performer: Profile = {} as Profile
+  totalItems = 0
+  isDropdownOpen: boolean = true;
+  statusOptions = [
+    { label: 'Chờ duyệt', value: 'PENDING' },
+    { label: 'Đã duyệt', value: 'APPROVED' },
+    { label: 'Đã từ chối', value: 'REJECTED' },
+    { label: 'Bản nháp', value: 'DRAFT' }
+  ];
+  statusFilter = ''
+  dropdownOpenStates: { [key: string]: boolean } = {};
+  isLoading = true
+  showConfirmDeleteDialog = false
 
   constructor(private apiService: ApiService, private router: Router) {}
-
-
   ngOnInit(): void {
     this.apiService.getWorks(this.token, this.page, this.size).subscribe({
       next: (res: any) => {
+        console.log(res)
         this.works = res?.data?.content;
-        console.log(res.data.content.id)
+        this.totalItems = res?.data?.totalElements
         this.works.map(work => {
           this.apiService.getProjectDetail(this.token, work.projectId).subscribe({
             next: (res: any) => {
@@ -42,21 +75,25 @@ export class WorkListComponent implements OnInit{
               work.projectName = 'Chưa có dự án'
             }
           })
-          this.fetchDoers(work)
+          this.fetchPerformer(work.performerId)
         })
       },
       error: (error) => {
         console.error('Error fetching works:', error);
+      },
+      complete: () => {
+        this.isLoading = false
       }
     })
   }
 
-
-
-  fetchDoers(work: Work) {
-    this.apiService.getProfileByUserId(work.performerId).subscribe((res: any) => {
-      console.log(res)
-      work.performerId = res?.fullName
+  fetchPerformer(performerId: string) {
+    this.apiService.getProfileByUserId(performerId).subscribe((res: any) => {
+      this.works.map(work => {
+        if (work.performerId === performerId) {
+          work.performer = res
+        }
+      })
     })
   }
 
@@ -67,13 +104,57 @@ export class WorkListComponent implements OnInit{
       this.selectedWorks.push(work);
     }
     this.workIds = this.selectedWorks.map(work => work.id)
-    console.log(this.workIds)
+    console.log(this.selectedWorks)
   }
 
+  toggleDropdown(workId: string) {
+    this.dropdownOpenStates[workId] = !this.dropdownOpenStates[workId];
+    console.log(workId)
+  }
+
+  changeStatus(status: string) {
+    console.log(status)
+  }
+
+  approveWorks() {
+    let workingLog: WorkingLog = {} as WorkingLog; // Initialize the array
+    this.selectedWorks.forEach(w => {
+       workingLog = {
+         statusOld: w.status,
+         statusNew: 'APPROVED',
+         descriptionOld: w.description,
+         descriptionNew: w.description,
+         note: 'Work approved!',
+         id: w.id,
+         objectId: w.id,
+         objectName: w.projectName,
+         workHourOld: w.workHours.toString(),
+         workHourNew: w.workHours.toString()
+       }
+       w.workingLog = workingLog
+       w.status = 'APPROVED'
+    });
+    console.log(this.selectedWorks)
+    this.apiService.updateWorks(this.token, this.selectedWorks).subscribe({
+      next: (res: any) => {
+        this.selectedWorks = []
+        console.log(res)
+        this.ngOnInit()
+      },
+      error: (error) => {
+        console.error('Error approving works:', error);
+      }
+    })
+  }
+
+  handleShowConfirmDeleteDialog() {
+    this.showConfirmDeleteDialog = true
+  }
   deleteWorks() {
     this.apiService.deleteWorks(this.token, this.workIds).subscribe({
       next: (res: any) => {
         this.selectedWorks = []
+        this.showConfirmDeleteDialog = false
         this.ngOnInit()
       },
       error: (error) => {
@@ -81,8 +162,15 @@ export class WorkListComponent implements OnInit{
       }
     })
   }
+  cancelDelete() {
+    this.showConfirmDeleteDialog = false
+  }
+
+  navigateToViewDetail(work: Work) {
+    this.router.navigate(['/work/'+work.id]);
+    }
 
   moveToAddWork() {
-    this.router.navigate(['/work/add-work']);
+    this.router.navigate(['/add-work']);
   }
 }

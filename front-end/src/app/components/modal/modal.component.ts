@@ -23,35 +23,25 @@ export class ModalComponent implements OnInit{
   @Input() profiles: Profile[] = [];
   @Input() title: string = '';
 
-  processedProfiles: Profile[] = [];
+  originalProfiles: Profile[] = [];
   constructor(private apiService: ApiService) {}
 
   ngOnInit(): void {
+    this.fetchProfiles();
+  }
+
+  fetchProfiles(){
     if (this.profiles && this.profiles.length > 0) {
-      this.profiles = this.profiles.map(profile => ({
+      this.originalProfiles = this.profiles.map(profile => ({
         ...profile,
         roles: profile.roles.map((role:string) => convertRole(role)),
         isSelected: this.checkedProfiles.some(p => p.userId === profile.userId)
       }));
+      // Initialize profiles with the original list
+      this.profiles = [...this.originalProfiles];
+      console.log(this.profiles)
     }
-    console.log(this.profiles)
   }
-
-   
-  
-  // console.log(this.checkedProfiles)
-  // this.apiService.getProfiles(token, 1, 1000).subscribe((res : any) => {
-  //   this.profiles = res.result.data.map((profile:Profile) => {
-  //     return {
-  //       ...profile,
-  //       roles: profile.roles.map((role:string) => this.convertRole(role)),
-  //       isSelected: this.checkedProfiles.some(p => p.userId === profile.userId)
-  //     }
-  //   })
-  // })
-  
-      
-       
 
   selectProfile(profile: Profile) {
     if(profile.isSelected){
@@ -72,6 +62,19 @@ export class ModalComponent implements OnInit{
     this.showCheckedProfilesEvent.emit(profiles);
     this.closeModal();
   }
-  
+
+  onSearchChange(search: string):void{
+    console.log(search)
+    if(!search){
+      this.profiles = [...this.originalProfiles];
+    } else {
+      this.profiles = this.originalProfiles.filter(profile => 
+        this.normalizeString(profile.fullName).includes(this.normalizeString(search)));
+    }
+  }
+  // Helper method to normalize strings by removing accents
+  normalizeString(str: string): string {
+    return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
 
 }

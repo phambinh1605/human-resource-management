@@ -19,8 +19,14 @@ export const API_PATH = {
     PROJECTS : '/project/projects',
     DELETE_PROJECT : '/project/delete',
     PROJECT_DETAIL : '/project/',
+    PROJECT_DETAILS_BY_MEMBER_ID : '/project/member/',
     EDIT_PROJECT : '/project/edit/',
+    FILTER_PROJECT: '/project/filter',
     WORK_LIST : '/work/page',
     ADD_WORK : '/work/',
     DELETE_WORK_LIST : '/work/delete-list',
+    APPROVE_WORK_LIST : '/work/update-list',
+    PROJECT_WORKING_HISTORY : '/work/work-project/',
+    WORK_DETAIL : '/work/',
+    UPDATE_WORK_BY_ID : '/work/'
 }

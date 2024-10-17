@@ -24,7 +24,6 @@ public class Department extends BaseEntity{
     String parentDepartmentId;
 
     @ManyToMany
-
     @JoinTable(
             name = "departments_members",
             joinColumns = @JoinColumn(name = "department_id"),

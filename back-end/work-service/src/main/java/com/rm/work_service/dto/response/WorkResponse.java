@@ -1,4 +1,5 @@
 package com.rm.work_service.dto.response;
+import com.rm.work_service.dto.WorkingLogDTO;
 import com.rm.work_service.enums.Status;
 import com.rm.work_service.enums.WorkType;
 import lombok.AccessLevel;
@@ -8,6 +9,8 @@ import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -15,16 +18,30 @@ import java.time.Instant;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class WorkResponse {
     String id;
-    String workCode;
-    WorkType workType;
-    String workContent;
-    String workHour;
+
+    String code;
+
+    Integer type;
+
+    Integer workHours;
+
+    LocalDateTime workDate;
+
+    LocalDateTime reportDate;
+
+    LocalDateTime approveDate;
+
     String projectId;
-    String doerId;
-    String approverId;
-    Status status;
-    Instant declareTime;
-    Instant workTime;
-    Instant rejectTime;
-    Instant acceptTime;
+
+    String performerId;
+
+    String createId;
+
+    String approveId;
+
+    String status;
+
+    String description;
+
+    List<WorkingLogDTO> workingLogs;
 }

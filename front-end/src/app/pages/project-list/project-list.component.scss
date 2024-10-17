@@ -1,0 +1,82 @@
+.tooltip::before {
+    content: ""; /* Tooltip text */
+    display: block;
+    width: 100%;
+    height: 10px;
+    background-color: transparent;   
+    position: absolute;
+    top: -10px;
+}
+::ng-deep .custom-paginator {
+    
+    .p-paginator-page.p-highlight {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+    }   
+
+
+    
+    .p-paginator-rpp-options {
+        background-color: #007bff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    
+        &:focus {
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+    
+        .p-dropdown-label {
+          color: #fff;
+        }
+    
+        .p-dropdown-trigger {
+          background-color: #007bff;
+          color: #fff;
+        }
+    }
+}
+
+::ng-deep .custom-dropdown .p-dropdown-label {
+  font-size: 14px; /* Font size for the selected label */
+  margin: 0;
+  padding: 0;
+  border: unset !important;
+  box-shadow: none !important;
+}
+::ng-deep .custom-dropdown .p-inputtext:enabled:focus {
+  box-shadow: none !important;
+  border-color: unset !important;
+}
+p-inputtext:enabled:focus {
+  box-shadow: none !important;
+  border-color: unset !important;
+}
+
+::ng-deep .custom-dropdown .p-dropdown.p-focus {
+  box-shadow: none !important;   /* Removes the box shadow */
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border: unset !important;
+}
+
+::ng-deep .custom-dropdown .p-dropdown-item {
+  font-size: 14px; /* Font size for dropdown items */
+  border: none !important;
+  box-shadow: none !important;
+}
+
+::ng-deep .custom-dropdown.p-focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+::ng-deep .custom-dropdown:focus {
+  outline: none;
+  border-color: transparent;
+}
+
+
+

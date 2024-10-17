@@ -9,8 +9,9 @@
 	</parent>
 	<groupId>com.rm</groupId>
 	<artifactId>project-service</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.1</version>
 	<name>project-service</name>
+	<packaging>jar</packaging>
 	<description>Project</description>
 	<url/>
 	<licenses>

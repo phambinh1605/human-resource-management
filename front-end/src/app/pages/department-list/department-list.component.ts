@@ -75,14 +75,17 @@ export class DepartmentListComponent implements OnInit {
   }
   editDepartment(deptId: number) {
     // this.router.navigate(['/department/edit-department', deptId]);
+    console.log('edit')
   }
 
   navigateAddDepartment() {
     this.router.navigate(['/department/add-department']);
   }
 
-  showDepartmentMember(deptId: string) {
-    this.getDepartmentMembers(deptId);
+  showDepartmentMember(dept: Department) {
+    this.getDepartmentMembers(dept);
+    this.isModalOpen = true;
+    console.log('mem', dept)
   }
 
   closeModal() {
@@ -90,15 +93,8 @@ export class DepartmentListComponent implements OnInit {
     this.departmentMembers = [];
   }
 
-  getDepartmentMembers(deptId: string) {
-    this.apiService.getDepartmentById(this.token, deptId).subscribe((data: any) => {
-        data?.data?.departmentMembers.map((m: any) => {
-        this.getMemberProfile(m.memberId).subscribe((data: any) => {
-          this.departmentMembers.push(data);
-          this.isModalOpen = true;
-        });
-      });
-    }); 
+  getDepartmentMembers(dept: Department) {
+    this.departmentMembers = dept?.members;
   }
 
   getMemberProfile(id: string): Observable<Profile> {

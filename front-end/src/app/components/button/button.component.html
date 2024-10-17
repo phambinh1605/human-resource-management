@@ -1,6 +1,7 @@
-<div class="flex px-4 items-center justify-center gap-2 h-10  border border-blue-500 rounded-lg 
-            group cursor-pointer hover:text-white hover:bg-blue-500 ">
-    <i  [ngClass]="[icon_name]" class="text-[20px] text-center "></i>
+<div class="flex px-4 items-center justify-center gap-2 h-10 
+ rounded-lg cursor-pointer text-white " 
+    [ngClass]="getButtonClasses()">
+    <i  [ngClass]="[icon_name]" class="text-[20px] text-center  "></i>
     <span class="font-semibold text-[14px]">{{text}}</span>
 </div>
 

@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { Project } from '../../models/project.model';
 import { ApiService } from '../../services/api/api.service';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { CommonModule, DatePipe } from '@angular/common';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { CommonModule, DatePipe, Location } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Profile } from '../../models/profile.model';
 import { convertRole } from '../../utils/converter';
@@ -15,6 +15,8 @@ import { ModalComponent } from '../../components/modal/modal.component';
 import { MessageService } from 'primeng/api';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { Department } from '../../models/department.model';
+import { NgScrollbarModule } from 'ngx-scrollbar';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
   selector: 'app-project-detail',
@@ -27,7 +29,10 @@ import { Department } from '../../models/department.model';
       DropdownModule,
       CalendarModule,
       DatePipe,
-      ModalComponent
+      ModalComponent,
+      NgScrollbarModule,
+      RouterModule,
+      ToastModule
     ],
   providers: [DatePipe, MessageService],
   templateUrl: './project-detail.component.html',
@@ -61,13 +66,18 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
   checkedProfiles: Profile[] = [];
   startDate: Date = new Date();
   isModalOpen: boolean = false;
+  isModalAddPmOpen: boolean = false;
   departmentList: Department[] = [];
+  submitPm: boolean = false;
   constructor(
     private apiService: ApiService, 
     private route: ActivatedRoute, 
     private userStore: UserStore,
     private datePipe: DatePipe,
     private messageService: MessageService,
+    private router: Router,
+    private location: Location
+
   ){
     this.userStore.getUser().subscribe((user) => {
       if (user) {
@@ -94,12 +104,18 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
   fetchProjectDetail(): void {
     this.apiService.getProjectDetail(this.token, this.projectId).subscribe((res: any) => {
       this.projectDetail = res.result;
+      console.log(this.projectDetail)
       this.fetchEmployees(this.projectDetail.employeeIds);
-      this.getManagerName(this.projectDetail.pmId);
+      //  this.getManagerName(this.projectDetail.pmId);
       this.startDate = new Date(this.projectDetail.startDate);
+
     });
   }
 
+  getDepartmentNames(profile: any): string {
+    return profile.departments?.map((d: any) => d.departmentName).join(', ') || 'N/A';
+  }
+  
   getManagerName(pmId: string): void {
     this.apiService.getProfileByUserId(pmId).subscribe((res: any) => {
       this.projectManager = res;
@@ -133,7 +149,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
       next: (res: any) => {
         if (res && res.result && Array.isArray(res.result.data)) {
           this.profiles = res?.result?.data;
-          this.pmData = this.profiles.filter((profile: Profile) => profile.roles.includes('PM'));
+          this.pmData = this.profiles.filter((profile: Profile) => profile.roles.includes('PM') && !this.getPmIds().includes(profile.userId));
           this.pmOptions = this.pmData.map((profile: any) => ({ label: profile.fullName, value: profile.userId }));
         } else {
           console.error('Unexpected API response structure:', res);
@@ -144,6 +160,39 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
       }
     })
   }
+
+
+      // Method to get the keys of pmIds
+  getPmIds(): string[] {
+    if(this.projectDetail && this.projectDetail.pmIds) {
+      return Object.keys(this.projectDetail.pmIds);
+    }
+    return [];
+  }
+
+  handleUpdatePm(): void {
+    this.submitPm = true;
+    if(!this.pmId) {
+      return
+    }
+    this.projectDetail.pmIds[this.pmId] = {
+      status: 'ACTIVE',
+      time: this.datePipe.transform(new Date(), 'dd/MM/yyyy') || '',
+      fullName: this.pmOptions.find(option => option.value === this.pmId)?.label || ''
+    };
+    this.isModalAddPmOpen = false;
+    this.submitPm = false;
+  }
+
+  performAction(pmId: string): void {
+        // Implement your action logic here
+      console.log(`Action performed for PM ID: ${pmId}`);
+  }
+
+  viewProfile(userId: string): void {
+    this.router.navigate(['/profile', userId]);
+  }
+
   setActiveTab(tab: string) {
     this.activeTab = tab;
   }
@@ -161,18 +210,53 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
     this.projectEdit.status = this.projectDetail.status;
     this.projectEdit.projectName = this.projectDetail.projectName;
     this.projectEdit.projectCode = this.projectDetail.projectCode;
-    this.projectEdit.pmId = this.projectDetail.pmId;
-    this.apiService.editProject(this.token, this.projectId, this.projectEdit).subscribe((res: any) => {
-      this.projectDetail = res.result;
-      this.fetchEmployees(this.projectDetail.employeeIds);
-      this.getManagerName(this.projectDetail.pmId);
-      this.startDate = new Date(this.projectDetail.startDate);
-      this.isEditing = false;
+    this.projectEdit.pmIds = this.projectDetail.pmIds;
+    console.log(this.projectEdit)
+    
+    this.apiService.editProject(this.token, this.projectId, this.projectEdit).subscribe({
+      next: (res: any) => {
+        this.projectDetail = res.result;
+        this.fetchEmployees(this.projectDetail.employeeIds);
+
+        this.messageService.add({severity:'success', summary:'Thành công', detail:'Cập nhật dự án thành công'});
+        setTimeout(() => {
+          this.location.back();
+        }, 1000);
+      },
+      error: (err: any) => {
+        console.error('Error fetching profiles:', err);
+        this.messageService.add({severity:'error', summary:'Lỗi', detail:'Cập nhật dự án thất bại'});
+      }
     });
   }
 
-  handleCancelEdit(): void {
-    this.isEditing = false;
+  handleCancel(): void {
+    this.location.back();
+  }
+
+  showModalAddPm(): void {
+    this.isModalAddPmOpen = true;
+  }
+
+  // handleDeletePm(pmId: string): void {
+  //   const updatedPmIds = Object.keys(this.projectDetail.pmIds)
+  //   .filter((key: string) => key !== pmId)
+  //   .reduce((acc: any, key: string) => {
+  //     acc[key] = this.projectDetail.pmIds[key];
+  //     return acc;
+  //   }, {});
+  //   this.projectDetail.pmIds = updatedPmIds;
+  //   console.log(this.projectDetail.pmIds)
+  // }
+
+  handleDeletePm(pmId: string): void {
+    delete this.projectDetail.pmIds[pmId]; // Delete by key directly
+    console.log(this.projectDetail.pmIds)
+  }
+
+  handleChangePmStatus(pmId: string, status: string): void {
+    this.projectDetail.pmIds[pmId].status = status;
+    console.log(this.projectDetail.pmIds)
   }
 
   handleAddEmployee(): void {
@@ -181,6 +265,8 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
 
   closeModal(): void {
     this.isModalOpen = false;
+    this.isModalAddPmOpen = false;
+    this.submitPm = false;
   }
 
   showCheckedProfiles(profiles: Profile[]): void {
