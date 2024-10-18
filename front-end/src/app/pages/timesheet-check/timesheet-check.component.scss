@@ -1,0 +1,87 @@
+/* Hide the default checkbox */
+.custom-input {
+    display: none;
+}
+
+/* Style the custom label (outer circle) */
+.custom-label {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #006adb;
+    border-radius: 50%; /* Makes it circular */
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+.custom-input + .custom-label::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px; /* Size of the inner circle */
+    height: 12px;
+    border: 1px solid #0056b3;
+    border-radius: 50%; /* Inner circle */
+}
+
+/* Inner circle for when the checkbox is checked */
+.custom-input:checked + .custom-label::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px; /* Size of the inner circle */
+    height: 12px;
+    background-color: #0056b3;
+    border-radius: 50%; /* Inner circle */
+}
+
+/* Add hover effect */
+.custom-label:hover {
+    border-color: #0056b3;
+}
+
+.custom-input:checked + .custom-label:hover {
+    border-color: #0056b3;
+}
+
+// ::ng-deep .custom-calendar input {
+//     display: none !important; /* Hides the input field */
+// }
+
+::ng-deep .custom-calendar .p-inputwrapper .p-datepicker-trigger {
+    cursor: pointer; /* Ensures the icon remains clickable */
+}
+::ng-deep .custom-paginator {
+    
+    .p-paginator-page.p-highlight {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+    }   
+
+
+    
+    .p-paginator-rpp-options {
+        background-color: #007bff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    
+        &:focus {
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+    
+        .p-dropdown-label {
+          color: #fff;
+        }
+    
+        .p-dropdown-trigger {
+          background-color: #007bff;
+          color: #fff;
+        }
+    }
+}

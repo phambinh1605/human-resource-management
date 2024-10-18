@@ -1,0 +1,98 @@
+<div class="flex flex-col gap-[2px] rounded-lg mb-20 h-[calc(100vh-60px)] text-sm">
+    <!-- <div class="w-full bg-white rounded-lg p-2 overflow-hidden border relative px-8 py-4">
+        <h2 class="text-xl font-bold">Bảng chấm công</h2>
+    </div> -->
+    <div class="w-full rounded-lg p-2 bg-white overflow-hidden border relative">
+        <div class="flex items-center w-full m-auto  py-2 shadow-md rounded-lg text-[16px] ">
+            <!-- <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar> -->
+            <div class="flex items-center justify-center w-1/4 m-auto  py-2 border-2 rounded-lg text-[16px]">
+                <span class=" w-1/2  text-right">Thời gian</span>
+                <p-calendar
+                name="startDate"
+                styleClass="w-3/4 text-center custom-calendar  ml-2"
+                [showIcon]="true" 
+                [showOnFocus]="false" 
+                inputId="buttondisplay" 
+                [defaultDate]="startDate"
+                [(ngModel)]="startDate"
+                dateFormat="dd/mm/yy"
+                (onChange)="onDateChange($event)"
+                readonlyInput="true"
+                ></p-calendar>
+            </div>
+            
+        </div>
+        <ng-scrollbar class="h-[calc(100vh-120px)] w-full overflow-x-auto">
+            <div class="table-container h-full ">
+                <table class="w-full my-4 min-w-[600px] border-l"> <!-- Set min-width for the table -->
+                    <thead>
+                        <tr class="bg-gray-100 text-sm">
+                            <th class="p-2 border-r border-gray-300">STT</th>
+                            <th class="p-2 border-r border-gray-300">Họ và tên</th>
+                            <th class="p-2 border-r border-gray-300 w-1/5">Chức vụuu</th> <!-- Set fixed width for role column -->
+                            <th class="p-2 text-center border-r border-gray-300">8H</th>
+                            <th class="p-2 text-center border-r border-gray-300">6H</th>
+                            <th class="p-2 text-center border-r border-gray-300">4H</th>
+                            <th class="p-2 text-center border-r border-gray-300">2H</th>
+                            <th class="p-2 text-center border-r border-gray-300">Nghỉ phép</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="mt-2 border-b" *ngFor="let employee of employeeList">
+                            <td class="p-4 ml-auto border-r text-center">{{ (currentPage - 1) * itemsPerPage + (employeeList.indexOf(employee) + 1) }}</td>
+                            <td class="p-4 border-r font-semibold  w-1/5 text-blue-600">{{employee.fullName}}</td>
+                            <td class="p-4 border-r font-medium w-1/5 truncate">{{employee.roles.join(', ')}}</td>
+                            <!-- Set fixed width with truncation -->
+                            <td class="p-4 border-r text-center">
+                                <div class="custom-checkbox">
+                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
+                                        id="checkbox1-{{employeeList.indexOf(employee)}}" class="custom-input" checked />
+                                    <label for="checkbox1-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                </div>
+                            </td>
+                            <td class="p-4 border-r text-center">
+                                <div class="custom-checkbox">
+                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
+                                        id="checkbox2-{{employeeList.indexOf(employee)}}" class="custom-input" />
+                                    <label for="checkbox2-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                </div>
+                            </td>
+                            <td class="p-4 border-r text-center">
+                                <div class="custom-checkbox">
+                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
+                                        id="checkbox3-{{employeeList.indexOf(employee)}}" class="custom-input" />
+                                    <label for="checkbox3-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                </div>
+                            </td>
+                            <td class="p-4 border-r text-center">
+                                <div class="custom-checkbox">
+                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
+                                        id="checkbox4-{{employeeList.indexOf(employee)}}" class="custom-input" />
+                                    <label for="checkbox4-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                </div>
+                            </td>
+                            <td class="p-4 border-r text-center">
+                                <div class="custom-checkbox">
+                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
+                                        id="checkbox5-{{employeeList.indexOf(employee)}}" class="custom-input" />
+                                    <label for="checkbox5-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex justify-center p-4 w-full">
+                <p-paginator
+                    (onPageChange)="onPageChange($event)" 
+                    [first]="(currentPage - 1) * itemsPerPage"  
+                    [rows]="itemsPerPage" 
+                    [totalRecords]="totalItems"
+                    [styleClass]="'custom-paginator mb-auto'"
+                    [showPageLinks]="true"
+                ></p-paginator>
+            </div>
+        </ng-scrollbar>
+    </div>
+</div>
+

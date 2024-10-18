@@ -1,0 +1,54 @@
+/* styles.css or styles.scss */
+.ng-scrollbar {
+    scrollbar-width: auto; /* For Firefox */
+    scrollbar-color: #4a5568 #edf2f7; /* thumb color and track color for Firefox */
+}
+
+.ng-scrollbar::-webkit-scrollbar {
+    width: 20px; /* width of the scrollbar */
+    height: 20px; /* height of the scrollbar for horizontal */
+
+}
+
+.ng-scrollbar::-webkit-scrollbar-track {
+    background: #edf2f7; /* Track color */
+    border-radius: 10px; /* Rounded corners for the track */
+
+}
+
+.ng-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #4a5568; /* Scrollbar thumb color */
+    border-radius: 10px; /* Rounded corners for the thumb */
+    border: 4px solid #edf2f7; /* Space around the thumb */
+}
+
+::ng-deep .custom-paginator {
+    
+    .p-paginator-page.p-highlight {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+    }   
+
+
+    
+    .p-paginator-rpp-options {
+        background-color: #007bff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    
+        &:focus {
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+    
+        .p-dropdown-label {
+          color: #fff;
+        }
+    
+        .p-dropdown-trigger {
+          background-color: #007bff;
+          color: #fff;
+        }
+    }
+}

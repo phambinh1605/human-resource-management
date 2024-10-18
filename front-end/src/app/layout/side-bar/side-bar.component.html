@@ -12,7 +12,7 @@
     </div>
 
     <!-- CA NHAN -->
-    <div class="w-full flex flex-col font-medium  gap-4 mt-10 px-4">
+    <div class="w-full flex flex-col font-medium  gap-4 mt-4 px-4">
         <span [ngClass]="{ 'hidden': isCollapsed }" class=" font-bold text-sm ">CÁ NHÂN</span>
         <div class="flex items-center cursor-pointer text-[#333] rounded-lg hover:text-white hover:bg-yellow-500 duration-200 ease-in-out p-2 justify-start gap-4">
             <i class='text-[20px]  bx bxs-dashboard' ></i>
@@ -35,7 +35,7 @@
     </div>
 
     <!-- DANH MUC -->
-    <div class="w-full flex flex-col font-medium  gap-4 mt-10 px-4">
+    <div class="w-full flex flex-col font-medium  gap-4 mt-4 px-4">
         <span [ngClass]="{ 'hidden': isCollapsed }" class=" font-bold text-sm ">DANH MỤC</span>
         <div class="relative group" >
             <div routerLinkActive="bg-yellow-500 rounded-lg text-white"
@@ -65,8 +65,24 @@
         </div>
     </div>
 
-    <!-- CONG VIEC -->
-         <div class="w-full flex flex-col font-medium  gap-4 mt-10 px-4">
+
+        <!-- CHAM CONG -->
+        <div class="w-full flex flex-col font-medium  gap-4 mt-4 px-4">
+            <span [ngClass]="{ 'hidden': isCollapsed }" class=" font-bold text-sm ">CHẤM CÔNG</span>
+    
+            <div routerLink="/timesheet-list" routerLinkActive="bg-yellow-500 rounded-lg text-white" class="flex items-center cursor-pointer text-[#333] rounded-lg hover:rounded-lg hover:text-white hover:bg-yellow-500 duration-200 ease-in-out p-2 justify-start gap-4">
+                <i class='text-[20px] pi pi-briefcase' ></i>
+                <span [ngClass]="{ 'hidden': isCollapsed }" >Bảng tổng hợp</span>
+            </div>
+    
+            <div routerLink="/timesheet-check" routerLinkActive="bg-yellow-500 rounded-lg text-white" class="flex items-center cursor-pointer text-[#333] rounded-lg hover:rounded-lg hover:text-white hover:bg-yellow-500 duration-200 ease-in-out p-2 justify-start gap-4">
+                <i class='text-[20px] pi pi-sitemap' ></i>
+                <span [ngClass]="{ 'hidden': isCollapsed }" >Chấm công</span>
+            </div>
+        </div>
+
+    <!-- CAI DAT-->
+         <div class="w-full flex flex-col font-medium  gap-4 mt-4 px-4">
              <span [ngClass]="{ 'hidden': isCollapsed }" class=" font-bold text-sm ">CÀI ĐẶT </span>
              <div class="flex items-center cursor-pointer text-[#333] rounded-lg hover:text-white hover:bg-yellow-500 duration-200 ease-in-out p-2 justify-start gap-4">
                  <i class='text-[20px]  bx bx-cog' ></i>

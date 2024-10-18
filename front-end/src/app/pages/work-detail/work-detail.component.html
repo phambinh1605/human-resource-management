@@ -1,0 +1,276 @@
+<div class="flex justify-between h-[calc(100vh-60px)]">
+    <!-- work declaration -->
+    <div class="flex flex-col w-[65%] bg-white p-6 text-sm font-medium rounded-lg" >
+        <div class="flex justify-between p-6">
+            <span class="mr-auto" class="text-xl font-bold">Chi tiết công việc</span>
+            <div *ngIf="work.status"
+            class="flex gap-2 items-center p-2 rounded-full justify-center block px-4 py-2 text-sm text-gray-700 cursor-pointer"
+            [ngClass]="{'bg-blue-100': work.status === 'PENDING', 'bg-green-100': work.status === 'APPROVED', 'bg-red-100': work.status === 'REJECTED'}">
+            <i class="pi pi-circle-on text-[8px] border-none rounded-full"
+                [ngClass]="{'text-blue-500': work.status === 'PENDING', 'text-green-500': work.status === 'APPROVED', 'text-red-500': work.status === 'REJECTED'}"></i>
+            <span class="mr-auto" class="text-sm"
+                [ngClass]="{'text-blue-500': work.status === 'PENDING', 'text-green-500': work.status === 'APPROVED', 'text-red-500': work.status === 'REJECTED'}">
+                {{work.status === 'PENDING' ? 'Chờ duyệt'
+                : work.status === 'APPROVED' ? 'Đã duyệt'
+                : work.status === 'REJECTED' ? 'Đã từ chối'
+                : 'Bản nháp'}}
+            </span>
+        </div>
+        </div>
+        <div class="flex flex-col m-auto gap-4 p-6 w-full">
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Loại công việc</span>
+                <!-- <input type="text" class="text-sm font-normal  border w-1/2 p-2 rounded-md" placeholder="Nhập loại công việc"> -->
+                <div class="border w-1/2 p-2 rounded-md" >
+                    <p-dropdown 
+                        [dropdownIcon]="!isEdit ? 'hidden' : ''"   
+                        [readonly]="!isEdit"
+                        name="projectId"
+                        styleClass="custom-dropdown w-full h-[30px] flex items-center border-none"
+                        autofocusFilter="false"
+                        [(ngModel)]="work.type"
+                        [options]="workTypeOptions" 
+                        (onChange)="onWorkTypeChange($event)"
+                        placeholder="Chọn loại công việc"
+                        autoOptionFocus="false"
+                    >
+                    </p-dropdown>
+                </div>
+            </div>
+
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Tên dự án</span>
+                <div class="border w-1/2 p-2 rounded-md">
+                    <p-dropdown 
+                        [dropdownIcon]="!isEdit ? 'hidden' : ''"   
+                        [readonly]="!isEdit"
+                        name="projectId"
+                        styleClass="custom-dropdown border-none w-full h-[30px] flex items-center"
+                        id="projectId" 
+                        hide
+                        [(ngModel)]="work.projectId"
+                        [options]="projectOptions" 
+                        (onChange)="onProjectChange($event)"
+                        placeholder="Chọn dự án"
+                    >
+                    </p-dropdown>
+                </div>
+            </div>
+            
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Người thực hiện</span>
+                <div *ngIf="currentUser?.roles?.includes('ADMIN')" class="border w-1/2 p-2 rounded-md">
+                    <p-dropdown 
+                        name="projectId"
+                        [dropdownIcon]="!isEdit ? 'hidden' : ''"   
+                        [readonly]="!isEdit"
+                        styleClass="custom-dropdown border-none w-full h-[30px] flex items-center"
+                        id="projectId" 
+                        [(ngModel)]="work.performerId"
+                        [options]="performerNameOptions" 
+                        (onChange)="onPerformerChange($event)"
+                        placeholder="Chọn người thực hiện"
+                    >
+                    </p-dropdown>
+                </div>
+                <div *ngIf="performerName" class="border w-1/2 p-2 rounded-md">
+                    <span>{{performerName}}</span>
+                </div>
+            </div>
+
+
+            <div class="flex gap-4 items-center">           
+                <span class="mr-auto">Số giờ thực hiện</span>
+                <div class="border w-1/2 p-2 rounded-md">
+                    <p-dropdown 
+                        [dropdownIcon]="!isEdit ? 'hidden' : ''"   
+                        [readonly]="!isEdit"
+                        styleClass="custom-dropdown border-none w-full h-[30px] flex items-center" 
+                        placeholder="Nhập số giờ thực hiện"
+                        [(ngModel)]="work.workHours"
+                        [options]="workHourOptions"
+                    >     
+                    </p-dropdown>
+                </div>
+            </div>
+
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Ngày thực hiện</span>
+                <div class="border w-1/2 p-2 rounded-md">
+                    <p-calendar
+                    [showOnFocus]="false"
+                    name="startDate"
+                    inputStyleClass="readonly-input"
+                    styleClass="w-full"
+                    inputId="buttondisplay" 
+                    [defaultDate]="startDate"
+                    [(ngModel)]="startDate"
+                    (onChange)="onDateChange($event)"
+                    [showTime]="true" 
+                    dateFormat="dd/mm/yy"
+                    [showIcon]="isEdit"
+                    [readonlyInput]="!isEdit"
+                    ></p-calendar>
+                </div>    
+            </div>
+
+            <div class="flex gap-4 items-center">
+                <span class="mr-auto">Nội dung công việc</span>
+                <textarea 
+                class="text-sm font-normal border w-1/2 h-20 p-2 rounded-md" 
+                placeholder="Nhập nội dung công việc"
+                [(ngModel)]="work.description"
+                readonly="true"
+                ></textarea>
+            </div>
+
+           
+            <!-- <div class="flex gap-4 items-center">
+                <span class="mr-auto">Tên công việc</span>
+                <input 
+                type="text" 
+                class="text-sm font-normal  border w-1/2 p-2 rounded-md" 
+                placeholder="Nhập tên công việc"
+                [(ngModel)]="work.workName"
+                >
+                
+            </div> -->
+            
+            
+           
+               
+        </div>
+        <div class="flex justify-end gap-4">
+            <app-button *ngIf="!isEdit" [text]="'Quay lại'" [icon_name]="'pi pi-arrow-left'"
+            [border_color]="'border-yellow-500'"
+            [hover_bg_color]="'hover:bg-yellow-500'"
+            (click)="handleNavigateToWorkList()"
+            ></app-button>
+
+            <app-button  *ngIf="!isEdit && currentUser?.roles?.includes('ADMIN') && work.status !== 'REJECTED'" [text]="'Từ chối'" [icon_name]="'pi pi-times'" (click)="showConfirmRejectDialog = true"
+            [border_color]="'border-red-500'"
+            [hover_bg_color]="'hover:bg-red-500'"
+            ></app-button>
+
+            <app-button *ngIf="!isEdit && currentUser?.roles?.includes('ADMIN')" [text]="'Chỉnh sửa'" [icon_name]="'pi pi-file-edit'" (click)="isEdit = true"
+            [border_color]="'border-blue-500'"
+            [hover_bg_color]="'hover:bg-blue-500'"
+            ></app-button>
+
+            <app-button *ngIf="isEdit" [text]="'Hủy'" [icon_name]="'pi pi-times'" (click)="isEdit = false"
+            [border_color]="'border-red-500'"
+            [hover_bg_color]="'hover:bg-red-500'"
+            ></app-button>
+
+            <app-button *ngIf="work.status !== 'APPROVED' || isEdit" [text]="'Duyệt công việc'" [icon_name]="'pi pi-check'"
+            (click)="showConfirmApproveDialog = true"
+            [border_color]="'border-green-500'"
+            [hover_bg_color]="'hover:bg-green-500'"
+            ></app-button>
+        </div>
+    </div>
+
+
+
+    <!-- project info -->
+     <div class="flex flex-col bg-white rounded-lg shadow-lg w-[34%] overflow-hidden" [ngClass]="{'h-[40vh]': activeTab === 'infor'}">
+        <div class="w-full border-b-2 border-gray-200 shadow-sm">
+            <nav class="flex gap-6 items-center p-4 bg-white relative font-normal w-1/3">
+                <i #tabLink (click)="setActiveTab('infor')" 
+                   [ngClass]="{'text-blue-500': activeTab === 'infor', 'text-gray-500': activeTab !== 'infor'}"
+                   class="pi pi-info-circle text-xl hover:text-blue-500 text-center cursor-pointer relative w-1/2"></i>
+                <i *ngIf="currentUser?.roles?.includes('ADMIN')"  #tabLink (click)="setActiveTab('history')" 
+                   [ngClass]="{'text-blue-500': activeTab === 'history', 'text-gray-500': activeTab !== 'history'}"
+                   class="pi pi-history text-xl hover:text-blue-500 text-center cursor-pointer relative w-1/2"></i>
+                <div class="absolute bottom-0 left-0 h-1 bg-blue-500 transition-all duration-300 ease-in-out rounded-full" 
+                     [ngStyle]="getUnderlineStyles()">
+                </div>
+            </nav>
+        </div>
+        
+        <!-- infor ui tab -->
+        <div *ngIf="activeTab ==='infor'" class="flex flex-col gap-4 p-6 ">
+            <span class="mr-auto" class="text-xl font-bold py-6">Thông tin dự án</span>
+            <div class="flex gap-4 text-sm font-medium mb-4">
+                <span class="w-[30%] mr-auto text-gray-500">Tên dự án:</span>
+                <span class="w-[70%] mr-auto font-normal">{{projectDetail.projectName}}</span>
+            </div>
+            <div class="flex gap-4 text-sm font-medium">
+                <span class="w-[30%] mr-auto text-gray-500">Quản lý (PM):</span>
+                <span class="w-[70%] mr-auto font-normal">{{pmName}}</span>
+            </div>
+        </div>
+
+        <!-- history ui tab -->
+        <div *ngIf="activeTab === 'history' && currentUser?.roles?.includes('ADMIN')" class="flex flex-col gap-4 p-6 h-full ">
+            <span class="mr-auto" class="text-xl font-bold">Lịch sử công việc</span>
+            <ng-scrollbar class="w-full h-[calc(80vh-50px)] rounded-lg">
+                <div *ngFor="let work of projectWorkingHistory" class="flex flex-col text-sm font-semibold border-l-2 shadow-lg border-b-2 mb-10 border-yellow-500 shadow-sm rounded-lg">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex gap-4 border-b-2 bg-blue-100  font-semibold p-2 rounded-md">
+                        <span class="w-[70%] mr-auto font-semibold underline">{{getPerformerName(work.performerId)}}</span>
+                    </div>
+                    <div *ngFor="let log of work.workingLogs" class="flex flex-col gap-2 border-b-2 border-gray-200 shadow-sm p-2">
+                        <div class="flex gap-4">
+                            <span class="mr-auto font-normal text-center font-semibold" [ngClass]="{'text-blue-500': log.statusOld === 'PENDING', 
+                                                                      'text-green-500': log.statusOld === 'APPROVED', 
+                                                                      'text-red-500': log.statusOld === 'REJECTED', 
+                                                                      'text-yellow-500': log.statusOld === 'WORKING', 
+                                                                      'text-gray-200': log.statusOld === 'DRAFT'}">
+                                {{log.statusOld === 'PENDING' ? 'Chờ duyệt'
+                                : log.statusOld === 'APPROVED' ? 'Đã duyệt'
+                                : log.statusOld === 'REJECTED' ? 'Đã từ chối'
+                                : log.statusOld === 'WORKING' ? 'Đang thực hiện'
+                                : log.statusOld === 'COMPLETED' ? 'Đã hoàn thành'
+                                : 'Bản nháp'}}
+                                <i class="pi pi-arrow-right text-[12px]"></i>
+                                <span [ngClass]="{'text-blue-500': log.statusNew === 'PENDING', 
+                                                                      'text-green-500': log.statusNew === 'APPROVED', 
+                                                                      'text-red-500': log.statusNew === 'REJECTED', 
+                                                                      'text-yellow-500': log.statusNew === 'WORKING', 
+                                                                      'text-gray-200': log.statusNew === 'DRAFT'}">
+                                    {{log.statusNew === 'PENDING' ? 'Chờ duyệt'
+                                    : log.statusNew === 'APPROVED' ? 'Đã duyệt'
+                                    : log.statusNew === 'REJECTED' ? 'Đã từ chối'
+                                    : log.statusNew === 'WORKING' ? 'Đang thực hiện'
+                                    : log.statusNew === 'COMPLETED' ? 'Đã hoàn thành'
+                                    : 'Bản nháp'}}
+                                </span>
+                            </span>
+                            <span class="ml-auto font-normal text-[12px] text-gray-500">{{log.createTime | date:'dd/MM/yyyy HH:mm'}}</span>
+                        </div>
+                        <span *ngIf="log.note" class="mr-auto font-normal text-center">Ghi chú: {{log.note}}</span>
+                        </div>
+                    </div>  
+                </div>
+            </ng-scrollbar>
+            <!-- <div class="flex gap-4 text-sm font-medium">
+                <span class="w-[30%] mr-auto text-gray-500">Quản lý (PM):</span>
+                <span class="w-[70%] mr-auto font-normal">{{pmName}}</span>
+            </div> -->
+        </div>
+     </div>
+</div>
+<app-confirm-dialog *ngIf="showConfirmRejectDialog" 
+        [title]="'Từ chối công việc'"
+        [message]="'Bạn có chắc chắn muốn từ chối công việc này?'"
+        [confirmButtonText]="'Từ chối'" 
+        [cancelButtonText]="'Huỷ'" 
+        theme="red"
+        (cancelEvent)="cancel()"
+        (confirmEvent)="handleRejectWork()"  
+        [@fadeInOut]
+     >
+</app-confirm-dialog>
+
+<app-confirm-dialog *ngIf="showConfirmApproveDialog" 
+        [title]="'Duyệt công việc'"   
+        [message]="'Bạn có chắc chắn muốn duyệt công việc này?'"
+        [confirmButtonText]="'Duyệt'" 
+        [cancelButtonText]="'Huỷ'"
+        [theme]="'green'"
+        (cancelEvent)="cancel()"
+        (confirmEvent)="handleApproveWork()"  
+        [@fadeInOut]
+     >
+</app-confirm-dialog>

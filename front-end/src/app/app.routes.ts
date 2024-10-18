@@ -17,6 +17,8 @@ import { DepartmentListComponent } from './pages/department-list/department-list
 import { AddDepartmentComponent } from './pages/add-department/add-department.component';
 import { WorkDetailComponent } from './pages/work-detail/work-detail.component';
 import { ProjectEditComponent } from './pages/project-edit/project-edit.component';
+import { TimesheetListComponent } from './pages/timesheet-list/timesheet-list.component';
+import { TimesheetCheckComponent } from './pages/timesheet-check/timesheet-check.component';
 
 export const routes: Routes = [
   {
@@ -39,6 +41,8 @@ export const routes: Routes = [
       { path: 'work', component: WorkListComponent},
       { path: 'add-work', component: AddWorkComponent},
       { path: 'work/:id', component: WorkDetailComponent},
+      { path: 'timesheet-list', component: TimesheetListComponent},
+      { path: 'timesheet-check', component: TimesheetCheckComponent},
     ]
   },
   { path: 'login', component: LoginComponent },
