@@ -1,5 +1,5 @@
 export const CONFIG = {
-    GATEWAY : 'http://localhost:4040/api/v1'
+    GATEWAY : '${GATEWAY}',
 }
 
 export const API_PATH = {

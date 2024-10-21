@@ -4,11 +4,13 @@ server:
   servlet:
     context-path: /identity
 spring:
+  application:
+    name: identity-service
   datasource:
-    url: "${URL:jdbc:mysql://192.168.1.252:3306/internal}"
+    url: ${DATABASE_URL:jdbc:mysql://192.168.1.252:3306/internal}
     driverClassName: "com.mysql.cj.jdbc.Driver"
-    username: internal_tool
-    password: internal_tool
+    username: ${DATABASE_USERNAME:internal_tool}
+    password: ${DATABASE_PASSWORD:internal_tool}
   servlet:
     multipart:
       enabled: true
@@ -19,7 +21,7 @@ spring:
     hibernate:
       ddl-auto: update
   kafka:
-    bootstrap-servers: localhost:9094
+    bootstrap-servers: ${KAFKA_URL:localhost:9094}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -30,5 +32,5 @@ jwt:
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
 

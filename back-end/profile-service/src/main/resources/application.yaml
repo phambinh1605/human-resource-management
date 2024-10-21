@@ -7,14 +7,16 @@ server:
 
 file:
   storage:
-    path: "images/userAvatar/"
+    path: "/internal/images/userAvatar/"
 
 spring:
+  application:
+    name: profile-service
   datasource:
-    url: "jdbc:mysql://192.168.1.252:3306/internal"
+    url: ${DATABASE_URL:jdbc:mysql://192.168.1.252:3306/internal}
     driverClassName: "com.mysql.cj.jdbc.Driver"
-    username: internal_tool
-    password: internal_tool
+    username: ${DATABASE_USERNAME:internal_tool}
+    password: ${DATABASE_PASSWORD:internal_tool}
   servlet:
     multipart:
       enabled: true
@@ -33,18 +35,14 @@ spring:
     hibernate:
       ddl-auto: update
   kafka:
-    bootstrap-servers: localhost:9094
+    bootstrap-servers: ${KAFKA_URL:localhost:9094}
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       group-id: profile-group
       auto-offset-reset: earliest
 
-
-
-
-
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
