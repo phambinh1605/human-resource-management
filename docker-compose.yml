@@ -128,15 +128,15 @@ services:
     networks:
       - app_network
 
-#  front-end:
-#    image: internal_tool/front-end:latest
-#    build:
-#      context: ./front-end
-#    environment:
-#      API_PREFIX: ${API_PREFIX}
-#      GATEWAY: ${API_GATEWAY_URL}
-#    ports:
-#      - "4444:80"
+  front-end:
+    image: internal_tool/front-end:latest
+    build:
+      context: ./front-end
+    environment:
+      API_PREFIX: ${API_PREFIX}
+      GATEWAY: ${API_GATEWAY_URL}
+    ports:
+      - "4444:8080"
 
 networks:
   app_network:
