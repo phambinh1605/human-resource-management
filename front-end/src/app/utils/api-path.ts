@@ -1,5 +1,7 @@
+import { environment } from '../../environments/environment';
+
 export const CONFIG = {
-    GATEWAY : '${GATEWAY}',
+    GATEWAY : environment.GATEWAY,
 }
 
 export const API_PATH = {
