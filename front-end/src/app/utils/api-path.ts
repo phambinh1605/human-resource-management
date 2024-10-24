@@ -1,5 +1,7 @@
+import { environment } from '../../environments/environment';
+
 export const CONFIG = {
-    GATEWAY : 'http://localhost:4040/api/v1'
+    GATEWAY : environment.GATEWAY,
 }
 
 export const API_PATH = {

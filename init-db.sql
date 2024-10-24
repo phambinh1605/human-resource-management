@@ -1,3 +1,0 @@
-CREATE DATABASE IF NOT EXISTS `identity-service`;
-CREATE DATABASE IF NOT EXISTS `profile-service`;
-CREATE DATABASE IF NOT EXISTS `project-service`;
