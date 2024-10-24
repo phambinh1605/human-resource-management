@@ -1,17 +1,13 @@
 package com.rm.work_service.dto.request;
 
 import com.rm.work_service.dto.WorkingLogDTO;
-import com.rm.work_service.enums.Status;
-import com.rm.work_service.enums.WorkType;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Getter
 @Setter
@@ -24,7 +20,7 @@ public class WorkRequest {
 
     Integer type;
 
-    Integer workHours;
+    Double workHours;
 
     LocalDateTime workDate;
 

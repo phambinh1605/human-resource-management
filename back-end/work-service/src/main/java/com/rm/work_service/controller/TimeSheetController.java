@@ -2,7 +2,6 @@ package com.rm.work_service.controller;
 
 import com.rm.work_service.dto.TimeSheetDTO;
 import com.rm.work_service.dto.request.TimeSheetSearchRequest;
-import com.rm.work_service.dto.request.WorkSearchRequest;
 import com.rm.work_service.service.TimeSheetService;
 import com.rm.work_service.utils.ResponseUtils;
 import lombok.AccessLevel;
@@ -33,6 +32,13 @@ public class TimeSheetController {
     @GetMapping(value = "time-sheet/page", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> search(TimeSheetSearchRequest request) {
         Object result = timeSheetService.searchV2(request);
+        return ResponseUtils.getResponseEntity(result);
+    }
+
+    //find by date
+    @GetMapping(value = "time-sheet/date", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> searchByDate(String date) {
+        Object result = timeSheetService.searchTimeSheetsByDate(date);
         return ResponseUtils.getResponseEntity(result);
     }
 }

@@ -4,7 +4,6 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -18,7 +17,7 @@ public class WorkDTO {
 
     Integer type;
 
-    Integer workHours;
+    Double workHours;
 
     LocalDateTime workDate;
 

@@ -10,7 +10,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface TimeSheetRepository extends JpaRepository<TimeSheet, String> {
@@ -50,4 +52,10 @@ public interface TimeSheetRepository extends JpaRepository<TimeSheet, String> {
             ORDER BY full_name
             """, nativeQuery = true)
     List<TimeSheetSearchResponse> searchWithoutPagination(@Param("request") TimeSheetSearchRequest request);
+
+    @Query("SELECT t FROM TimeSheet t WHERE t.employeeId = :employeeId AND DATE(t.date) = :date")
+    Optional<TimeSheet> findByEmployeeIdAndDate(@Param("employeeId") String employeeId, @Param("date") LocalDate date);
+
+    @Query("SELECT t FROM TimeSheet t WHERE DATE(t.date) = :date")
+    List<TimeSheet> findByDate(@Param("date") LocalDate date);
 }

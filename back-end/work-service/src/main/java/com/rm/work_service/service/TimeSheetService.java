@@ -6,10 +6,10 @@ import com.rm.work_service.dto.request.TimeSheetSearchRequest;
 import com.rm.work_service.dto.response.TimeSheetSearchResponse;
 import com.rm.work_service.entity.TimeSheet;
 import com.rm.work_service.repository.TimeSheetRepository;
-import com.rm.work_service.utils.Exceptions.CustomException;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -18,16 +18,16 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
+@Slf4j
 public class TimeSheetService {
 
     TimeSheetRepository timeSheetRepository;
@@ -35,21 +35,44 @@ public class TimeSheetService {
 
     public List<TimeSheet> create(List<TimeSheetDTO> payloads) {
         List<TimeSheet> timeSheets = payloads.stream().map(dto -> {
-            TimeSheet temp;
-            if (dto.getId() == null) {
-                temp = modelMapper.map(dto, TimeSheet.class);
-                temp.setId(UUID.randomUUID().toString());
+            String dtoDate = dto.getDate().toLocalDate().format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+            LocalDate localDate = LocalDate.parse(dtoDate, formatter);
+            Optional<TimeSheet> existingTimeSheet = timeSheetRepository.findByEmployeeIdAndDate(dto.getEmployeeId(), localDate);
+            log.error(existingTimeSheet.toString());
+            if (existingTimeSheet.isPresent()) {
+                log.error("present");
+                TimeSheet timeSheet = existingTimeSheet.get();
+                // If work hours are different, update the timeSheet
+                if (!timeSheet.getWorkHours().equals(dto.getWorkHours())) {
+                    // exclude the 'id' from being mapped
+                    modelMapper.typeMap(TimeSheetDTO.class, TimeSheet.class).addMappings(mapper -> mapper.skip(TimeSheet::setId));
+                    modelMapper.map(dto, timeSheet);  // Update the other fields if necessary
+                    timeSheet.setUsed(1);
+                    return timeSheet;
+                } else {
+                    // If work hours are the same, ignore this entry
+                    log.error("ignore");
+                    return null;
+                }
             } else {
-                temp = timeSheetRepository.findById(dto.getId())
-                        .orElseThrow(() -> new CustomException("TimeSheet not found with id: " + dto.getId()));
-                modelMapper.map(dto, temp);
+                // Create new TimeSheet if no match was found
+                TimeSheet temp = modelMapper.map(dto, TimeSheet.class);
+                temp.setId(UUID.randomUUID().toString());
+                temp.setUsed(1);
+                return temp;
             }
-            temp.setUsed(1);
-            return temp;
-        }).collect(Collectors.toList());
+        }).filter(Objects::nonNull).collect(Collectors.toList());
 
         return timeSheetRepository.saveAll(timeSheets);
     }
+
+
+
+
+
+
+
 
 //    public Object search(TimeSheetSearchRequest request) {
 //        if (request.getPage() == null || request.getSize() == null) {
@@ -64,6 +87,14 @@ public class TimeSheetService {
 //            return responses.map(TimeSheetSearchDTO::new);
 //        }
 //    }
+
+    //search timesheet by a specific date
+    public List<TimeSheet> searchTimeSheetsByDate(String dateString) {
+        //convert string to LocalDate
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        LocalDate localDate = LocalDate.parse(dateString, dateTimeFormatter);
+        return timeSheetRepository.findByDate(localDate);
+    }
 
     public Object searchV2(TimeSheetSearchRequest request) {
         // Tìm kiếm dữ liệu không phân trang

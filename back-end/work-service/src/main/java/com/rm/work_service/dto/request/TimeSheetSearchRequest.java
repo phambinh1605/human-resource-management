@@ -6,8 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
-import java.time.LocalDate;
-
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,6 +14,8 @@ public class TimeSheetSearchRequest {
 
     String employeeId;
 
+    Integer day;
+
     Integer month;
 
     Integer year;
@@ -23,5 +23,6 @@ public class TimeSheetSearchRequest {
     Integer page;
 
     Integer size;
+
 
 }

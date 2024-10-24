@@ -1,7 +1,6 @@
 package com.rm.work_service.service;
 
 
-import com.rm.work_service.dto.WorkDTO;
 import com.rm.work_service.dto.WorkingLogDTO;
 import com.rm.work_service.dto.request.WorkRequest;
 import com.rm.work_service.dto.request.WorkSearchRequest;
@@ -9,7 +8,6 @@ import com.rm.work_service.entity.Work;
 import com.rm.work_service.entity.WorkingLog;
 import com.rm.work_service.repository.WorkRepository;
 import com.rm.work_service.repository.WorkingLogRepository;
-import com.rm.work_service.utils.Constants;
 import com.rm.work_service.utils.ErrorApp;
 import com.rm.work_service.utils.Exceptions.CustomException;
 import jakarta.transaction.Transactional;
@@ -22,9 +20,13 @@ import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -45,9 +47,10 @@ public class WorkService {
     }
 
 
+
     public Work create(WorkRequest request) {
         Work work;
-        String previousStatus = null;
+        String previousStatus;
         if (request.getId() != null && workRepository.existsById(request.getId())) {
             // Nếu có id và tồn tại trong cơ sở dữ liệu thì lấy ra đối tượng để cập nhật
             work = workRepository.findById(request.getId()).orElseThrow(() -> new CustomException("Work not found"));
@@ -84,6 +87,7 @@ public class WorkService {
         return works.stream().filter(w -> w.getUsed() != null && w.getUsed().equals(1)).collect(Collectors.toList());
     }
 
+    @PreAuthorize("hasRole('PM') or hasRole('ADMIN')")
     public Work update(String id, WorkRequest request) {
         Work workTemp = workRepository.findById(id).orElseThrow(() -> new CustomException("Work not found"));
         ModelMapper modelMapper = new ModelMapper();
@@ -91,6 +95,9 @@ public class WorkService {
             mapper.skip(Work::setId);  // Prevents ModelMapper from setting the ID
         });
         workTemp.setStatus(request.getStatus());
+        workTemp.setDescription(request.getDescription());
+        workTemp.setWorkHours(request.getWorkHours());
+        workTemp.setType(request.getType());
 //        if(request.getStatus() == workTemp.getStatus())
         if (request.getWorkingLog() != null ) {
             WorkingLog workingLogUpdate = workingLogService.update(request.getWorkingLog(), workTemp.getId(), "Work");
@@ -101,6 +108,7 @@ public class WorkService {
         return workRepository.save(workTemp);
     }
 
+    @PreAuthorize("hasRole('PM') or hasRole('ADMIN')")
     public List<Work> updateList(List<WorkRequest> requests) {
         List<Work> updatedWorks = new ArrayList<>();
         for (WorkRequest request : requests) {
@@ -126,6 +134,7 @@ public class WorkService {
         return work;
     }
 
+    @PreAuthorize("hasRole('PM') or hasRole('ADMIN')")
     public Work delete(String id) {
         Work work = workRepository.findById(id).orElseThrow(() -> new CustomException(ErrorApp.NOT_FOUND));
         if (work.getUsed().equals(0)) {
