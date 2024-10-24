@@ -9,7 +9,7 @@ import { Project } from '../../models/project.model';
 import { ButtonComponent } from '../../components/button/button.component';
 import { Work } from '../../models/work.model';
 import { UserStore } from '../../../store';
-import { Observable, switchMap, tap } from 'rxjs';
+import { map, Observable, of, switchMap, tap } from 'rxjs';
 import { User } from '../../models/user.model';
 import moment from 'moment-timezone';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -17,7 +17,7 @@ import { Profile } from '../../models/profile.model';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 import { WorkingLog } from '../../models/workingLog.model';
 import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
-import { animate, style, transition, trigger } from '@angular/animations';
+import { animate, AnimationPlayer, style, transition, trigger } from '@angular/animations';
 
 @Component({
   selector: 'app-work-detail',
@@ -64,13 +64,13 @@ export class WorkDetailComponent implements OnInit{
     // if current user is employee
     performerId: string = '';
     performerName: string = '';
-
+    rejectNote: string = '';
     // if current user is admin or manager,...
     performerList: Profile[] = [];
     performerNameList: string[] = [];
     performerNameOptions: { label:string, value:string} [] = [];
-
-    pmName: string = '';
+    pmNames: string[] = [];
+    pmIds: string[] = [];
     work : Work = {} as Work ;
     workType: string = '';
     workTypeOptions: { label:string, value:number} [] = [
@@ -91,6 +91,13 @@ export class WorkDetailComponent implements OnInit{
     projectWorkingHistory: any[] = [];
     showConfirmRejectDialog: boolean = false;
     showConfirmApproveDialog: boolean = false;
+
+    hourOptions: {label: string, value: number}[] = Array.from({length: 13}, (_, i) => ({label: `${i} giờ`, value: i}));
+    minuteOptions: {label: string, value: number}[] = Array.from({length: 4}, (_, i) => ({label: `${i * 15} phút`, value: i * 15}));
+    selectedHours: number = 0;
+    selectedMinutes: number = 0;
+    isAuthorized: boolean | null = null;
+
     constructor(
       private apiService: ApiService,
       private userStore: UserStore,
@@ -107,20 +114,22 @@ export class WorkDetailComponent implements OnInit{
     ngOnInit(): void {
       this.workId = this.route.snapshot.params['id'];
       const roles = JSON.parse(localStorage.getItem('roles') || '[]');
-      if (!roles.includes('ADMIN')) {
-        this.performerId = localStorage.getItem('userId') || '';
-        this.performerName = JSON.parse(localStorage.getItem('user_state') || '{}').fullName || '';
-        this.work.performerId = this.performerId;
+      if (!roles?.includes('ADMIN') && !roles?.includes('HR') && !roles?.includes('ACCOUNTANT') && !this.isEdit) {
+        console.log("This is normal account")
       }
       this.initializeData();
     }
 
+    onTimeChange() {
+      this.work.workHours = this.selectedHours + (this.selectedMinutes / 60);
+      console.log(this.work.workHours)
+    }
     
     private initializeData(): void {
       this.fetchAllProjects().pipe(
         switchMap(() => this.fetchWorkDetail()),
         switchMap(() => this.fetchProjectDetail(this.work.projectId)),
-        switchMap(() => this.fetchProjectWorkingLogHistory())
+        switchMap(() => this.fetchProjectWorkingLogHistory()),
       ).subscribe({
         next: () => {
           this.isLoading = false;
@@ -139,7 +148,12 @@ export class WorkDetailComponent implements OnInit{
     return this.apiService.getWorkDetail(this.token, this.workId).pipe(
       tap((res: any) => {
         this.work = res?.data;
-        console.log('Work type:', typeof this.work.type);
+        this.selectedHours = Math.floor(this.work.workHours);
+        this.selectedMinutes = Math.round((this.work.workHours - Math.floor(this.work.workHours)) * 60);
+        console.log("work",this.work)
+        console.log("selectedHours", this.selectedHours)
+        console.log("selectedMinutes", this.selectedMinutes)
+        this.fetchPerformerName();
       })
     );
   }
@@ -159,16 +173,20 @@ export class WorkDetailComponent implements OnInit{
       tap((res: any) => {
         this.projectDetail = res?.result;
         console.log('Project detail:', this.projectDetail);
-        // this.getPmName(this.projectDetail.pmId);  
-        //get performers name of selected project if currentuser is admin
-        if (this.currentUser?.roles?.includes('ADMIN')) {
-        this.performerNameOptions = [];
-        this.performerList = [];
-        this.projectDetail.employeeIds.forEach((employeeId: any) => {
-          this.fetchPerformerNameList(employeeId);
-        });
+        this.pmNames = Object.values(this.projectDetail.pmIds).map((pm: any) => pm.fullName);
+        this.pmIds = Object.keys(this.projectDetail.pmIds)
+
+        //get performers name of selected project if currentuser is superior 
+        if (this.currentUser?.roles?.includes('ADMIN') || this.currentUser?.roles?.includes('HR') || this.currentUser?.roles?.includes('ACCOUNTANT') || this.currentUser?.roles?.includes('PM') )  {
+          console.log("This is vip account")
+          this.performerNameOptions = [];
+          this.performerList = [];
+          this.projectDetail.employeeIds.forEach((employeeId: any) => {
+            this.fetchPerformerNameList(employeeId);
+          });
       }
-      })
+      this.checkAuthorize();
+    })
     );
   }
 
@@ -181,14 +199,49 @@ export class WorkDetailComponent implements OnInit{
     );
   }
 
+  checkAuthorize(): any {
+  if (this.isAuthorized === null) {  // Call the function only if the result is not cached
+    of(this.currentUser).pipe(
+      map(user => {
+        if (!user || !this.pmIds) {
+          console.log("zo false (user or pmIds not available)");
+          return false;
+        }
+        const isAuthorized = this.pmIds.includes(user.userId || '');
+        console.log(isAuthorized ? "zo true" : "zo false");
+        return isAuthorized;
+      })
+    ).subscribe(result => {
+      this.isAuthorized = result;
+    });
+    }
+  }
+
+  // get performer name list if current user is superior 
   fetchPerformerNameList(id: string) {
     this.apiService.getProfileByUserId(id).subscribe((res: any) => {      
       if (res && res.fullName) {
         this.performerList.push(res);
         this.performerNameOptions = [...this.performerNameOptions, { label: res.fullName, value: id }]; // Ensure a new reference
-        console.log("perfromer")
     }
     });
+  }
+
+  //fetch current performer name of work
+  fetchPerformerName() {
+    this.apiService.getProfileByUserId(this.work.performerId).subscribe((res: any) => {
+      this.performerName = res.fullName;
+    });
+  }
+
+
+  getPerformerName(performerId: string): string {
+    return this.performerNameOptions.find(option => option.value === performerId)?.label || performerId;
+  }
+
+  cancelEdit() {
+    this.isEdit = false;
+    this.ngOnInit();
   }
 
   onPerformerChange(event: any) {
@@ -201,33 +254,23 @@ export class WorkDetailComponent implements OnInit{
     this.fetchProjectWorkingLogHistory().subscribe();
   }
 
-    getPmName(pmId: string) {
-        this.apiService.getProfileByUserId(pmId).subscribe((res :any) => {
-            this.pmName = res?.fullName;
-        });
-    }
+    // getPmName(pmId: string) {
+    //     this.apiService.getProfileByUserId(pmId).subscribe((res :any) => {
+    //         this.pmNames.push(res?.fullName);
+    //     });
+    // }
 
     onWorkTypeChange(event: any) {
         this.work.type = event.value;
         console.log('Work type:', this.work.type);
     }
 
-    handleAddWork() {
-      this.work.code = "ABC";
-      const workDate = moment(this.startDate).tz(this.vietnamTimeZone).format("YYYY-MM-DDTHH:mm:ss");
-      this.work.workDate = workDate;
-      this.work.reportDate = workDate;
-      this.work.status = "PENDING"; // Ensure the status is set to PENDING
-      this.work.creatorId = localStorage.getItem("userId") as string;
-      console.log(this.work);
-      this.apiService.addWork(this.token, this.work).subscribe({
-        next: (res: any) => {
-          this.router.navigate(['/work'])
-        },
-        error: (err: any) => {
-          console.log(err);
-        }
-      });
+    workHoursFormat(workHours: number): string {
+      if (workHours === Math.floor(workHours)) {
+        return `${Math.floor(workHours)} giờ`;
+      } else {
+        return `${Math.floor(workHours)} giờ ${Math.round((workHours - Math.floor(workHours)) * 60)} phút`;
+      }
     }
 
     handleApproveWork() {
@@ -240,16 +283,23 @@ export class WorkDetailComponent implements OnInit{
         id: this.work.id,
         objectId: this.work.id,
         objectName: this.work.projectName,
-        workHourOld: this.work.workHours.toString(),
-        workHourNew: this.work.workHours.toString()
+        workHourOld: this.workHoursFormat(this.work.workHours),
+        workHourNew: this.workHoursFormat(this.work.workHours)
       }
+      this.work.workHours = this.work.workHours;
+      this.work.description = this.work.description;
+      this.work.performerId = this.work.performerId;
+      this.work.projectId = this.work.projectId;
+      this.work.type = this.work.type;
+      this.work.workDate = this.work.workDate;
+      this.work.reportDate = this.work.reportDate;
       this.work.status = "APPROVED";
       this.work.workingLog = this.workingLog
+      console.log(this.work)
       this.apiService.updateWorkById(this.token, this.workId, this.work).subscribe({
         next: (res: any) => {
           console.log(res)
           // this.router.navigate(['/work'])
-          this.ngOnInit()
           this.showConfirmApproveDialog = false;
         },
         error: (err: any) => {
@@ -263,8 +313,8 @@ export class WorkDetailComponent implements OnInit{
         statusOld: this.work.status,
         statusNew: 'REJECTED',
         descriptionOld: this.work.description,
-        descriptionNew: this.work.description,
-        note: 'Work rejected!',
+        descriptionNew: this.rejectNote,
+        note: this.rejectNote,
         id: this.work.id,
         objectId: this.work.id,
         objectName: this.work.projectName,
@@ -299,11 +349,11 @@ export class WorkDetailComponent implements OnInit{
       this.activeTab = tab;
       this.updateUnderline();
     }
+
     cancel() {
       this.showConfirmRejectDialog = false;
       this.showConfirmApproveDialog = false;
     } 
-
 
      //for UI tab navigation
   @ViewChildren('tabLink') tabLinks!: QueryList<ElementRef>;
@@ -314,17 +364,12 @@ export class WorkDetailComponent implements OnInit{
     const activeIndex = this.activeTab === 'infor' ? 0 : this.activeTab === 'history' ? 1  : 0;
     const tabElement = this.tabLinks?.get(activeIndex)?.nativeElement;
     if (!tabElement) return {};
-
     const left = tabElement.offsetLeft;
     const width = tabElement.offsetWidth;
     return { left: `${left}px`, width: `${width}px` };
   }
   private updateUnderline() {
     setTimeout(() => this.getUnderlineStyles(), 0);
-  }
-
-  getPerformerName(performerId: string): string {
-    return this.performerNameOptions.find(option => option.value === performerId)?.label || performerId;
   }
 }
 

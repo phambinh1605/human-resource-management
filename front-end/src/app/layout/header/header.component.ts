@@ -48,7 +48,6 @@ export class HeaderComponent implements OnInit {
     this.user$ = this.userStore.getUser();
     this.user$.subscribe((user) => {
       this.user = user || {} as User;
-      console.log("user header", this.user);
     });
     
     // Subscribe to route changes

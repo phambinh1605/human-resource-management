@@ -59,7 +59,7 @@
             <span [ngClass]="{ 'hidden': isCollapsed }" >Dự án</span>
         </div>
 
-        <div routerLink="/department" routerLinkActive="bg-yellow-500 rounded-lg text-white" class="flex items-center cursor-pointer text-[#333] rounded-lg hover:rounded-lg hover:text-white hover:bg-yellow-500 duration-200 ease-in-out p-2 justify-start gap-4">
+        <div *ngIf="currentUser?.roles?.includes('HR') || currentUser?.roles?.includes('ADMIN') || currentUser?.roles?.includes('ACCOUNTANT')" routerLink="/department" routerLinkActive="bg-yellow-500 rounded-lg text-white" class="flex items-center cursor-pointer text-[#333] rounded-lg hover:rounded-lg hover:text-white hover:bg-yellow-500 duration-200 ease-in-out p-2 justify-start gap-4">
             <i class='text-[20px] pi pi-sitemap' ></i>
             <span [ngClass]="{ 'hidden': isCollapsed }" >Phòng ban</span>
         </div>
@@ -67,16 +67,16 @@
 
 
         <!-- CHAM CONG -->
-        <div class="w-full flex flex-col font-medium  gap-4 mt-4 px-4">
+        <div *ngIf="currentUser?.roles?.includes('HR') || currentUser?.roles?.includes('ADMIN') || currentUser?.roles?.includes('ACCOUNTANT')" class="w-full flex flex-col font-medium  gap-4 mt-4 px-4">
             <span [ngClass]="{ 'hidden': isCollapsed }" class=" font-bold text-sm ">CHẤM CÔNG</span>
     
             <div routerLink="/timesheet-list" routerLinkActive="bg-yellow-500 rounded-lg text-white" class="flex items-center cursor-pointer text-[#333] rounded-lg hover:rounded-lg hover:text-white hover:bg-yellow-500 duration-200 ease-in-out p-2 justify-start gap-4">
-                <i class='text-[20px] pi pi-briefcase' ></i>
+                <i class='text-[20px] pi pi-book' ></i>
                 <span [ngClass]="{ 'hidden': isCollapsed }" >Bảng tổng hợp</span>
             </div>
     
             <div routerLink="/timesheet-check" routerLinkActive="bg-yellow-500 rounded-lg text-white" class="flex items-center cursor-pointer text-[#333] rounded-lg hover:rounded-lg hover:text-white hover:bg-yellow-500 duration-200 ease-in-out p-2 justify-start gap-4">
-                <i class='text-[20px] pi pi-sitemap' ></i>
+                <i class='text-[20px] pi pi-users' ></i>
                 <span [ngClass]="{ 'hidden': isCollapsed }" >Chấm công</span>
             </div>
         </div>

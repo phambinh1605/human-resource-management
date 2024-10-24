@@ -7,5 +7,6 @@ export interface User {
     phoneNumber : string,
     roles: string[],
     departmentIds: string[] ,
-    userStatus: string
+    userStatus: string,
+    userId: string
 }

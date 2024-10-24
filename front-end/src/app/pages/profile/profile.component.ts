@@ -23,15 +23,20 @@ import { Department } from '../../models/department.model';
 export class ProfileComponent implements OnInit{
   token = localStorage.getItem('token') as string || '';
   profile : Profile = {} as Profile;
-  user : User = {} as User
+  currentUser: User | null = null;
   userId: string = '';
+
   constructor (
     private userStore : UserStore,
     private apiService : ApiService,
     private route: ActivatedRoute,
     private router: Router
-  ) {}
-
+  ) {
+    this.userStore.getUser().subscribe((user) => {
+      this.currentUser = user;
+      console.log(this.currentUser);
+    });
+  }
 
   ngOnInit(): void {
      this.route.paramMap.subscribe(params => {
@@ -51,6 +56,14 @@ export class ProfileComponent implements OnInit{
         });
       }
      });
+  }
+
+  isUserProfile(): boolean | undefined {
+    if(this.currentUser?.roles?.includes('HR') || this.currentUser?.roles?.includes('ADMIN') || this.currentUser?.roles?.includes('ACCOUNTANT')) {
+      return true;
+    } else {
+      return this.currentUser?.username === this.profile.username;
+    }
   }
 
   getDepartmentNames(profile: any): string {

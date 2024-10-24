@@ -66,6 +66,7 @@ export class LoginComponent {
         this.apiService.getProfileByUserId(res.result?.id).subscribe({
           next: (res) => {
             if (res) {
+            this.user.userId = res?.userId
             this.user.username = res?.username
             this.user.avatar = res?.avatar || ''
             this.user.fullName = res?.fullName

@@ -1,5 +1,5 @@
 <div class="flex px-4 items-center justify-center gap-2 h-10 
- rounded-lg cursor-pointer text-white " 
+ rounded-lg cursor-pointer {{text_color ? text_color : 'text-white'}} " 
     [ngClass]="getButtonClasses()">
     <i  [ngClass]="[icon_name]" class="text-[20px] text-center  "></i>
     <span class="font-semibold text-[14px]">{{text}}</span>

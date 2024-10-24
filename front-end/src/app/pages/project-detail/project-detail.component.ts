@@ -162,7 +162,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
   }
 
 
-      // Method to get the keys of pmIds
+  // Method to get the keys of pmIds
   getPmIds(): string[] {
     if(this.projectDetail && this.projectDetail.pmIds) {
       return Object.keys(this.projectDetail.pmIds);
@@ -182,6 +182,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
     };
     this.isModalAddPmOpen = false;
     this.submitPm = false;
+    this.profiles.find(profile => profile.userId === this.pmId)?.roles.push('PM');
   }
 
   performAction(pmId: string): void {
@@ -217,7 +218,6 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
       next: (res: any) => {
         this.projectDetail = res.result;
         this.fetchEmployees(this.projectDetail.employeeIds);
-
         this.messageService.add({severity:'success', summary:'Thành công', detail:'Cập nhật dự án thành công'});
         setTimeout(() => {
           this.location.back();

@@ -8,6 +8,7 @@ import { Project } from '../../models/project.model';
 import { Work } from '../../models/work.model';
 import { Department } from '../../models/department.model';
 import { WorkingLog } from '../../models/workingLog.model';
+import { Timesheet } from '../../models/timesheet.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -162,5 +163,23 @@ export class ApiService {
   deleteDepartment(token: String, deptId: number) : Observable<Department> {
     const headers = this.createHeaders(token)
     return this.http.delete<Department>(CONFIG.GATEWAY+API_PATH.DELETE_DEPARTMENT+`/${deptId}`, {headers})
+  }
+
+  //post timesheet list
+  postTimesheetList(token: String, timesheetList: Timesheet[]) : Observable<Timesheet[]> {
+    const headers = this.createHeaders(token)
+    return this.http.post<Timesheet[]>(CONFIG.GATEWAY+API_PATH.POST_TIMESHEET_LIST, timesheetList, {headers})
+  }
+
+  //get timesheet list
+  getTimesheetList(token: String, month: string, year: string, page: number, size: number) : Observable<Timesheet[]> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Timesheet[]>(CONFIG.GATEWAY+API_PATH.GET_TIMESHEET_LIST+`?month=${month}&year=${year}&page=${page}&size=${size}`, {headers})
+  }
+
+  //get timesheets by date
+  getTimesheetByDate(token: String, date: string) : Observable<Timesheet[]> {
+    const headers = this.createHeaders(token)
+    return this.http.get<Timesheet[]>(CONFIG.GATEWAY+API_PATH.GET_TIMESHEET_BY_DATE+`?date=${date}`, {headers})
   }
 }

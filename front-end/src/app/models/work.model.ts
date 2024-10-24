@@ -19,5 +19,6 @@ export interface Work {
     status: string,
     description: string,
     projectName: string,
-    workingLog: WorkingLog
+    workingLog: WorkingLog,
+    pmIds: string[],
 }

@@ -18,17 +18,18 @@
         <p *ngIf="currentRoute === '/work'" class="font-semibold text-xl">Danh sách công việc</p>
         <p *ngIf="currentRoute === '/department'" class="font-semibold text-xl">Danh sách phòng ban</p>
         <p *ngIf="currentRoute.includes('/add-department')" class="font-semibold text-xl">Tạo phòng ban</p>
-
+        <p *ngIf="currentRoute.includes('/timesheet-list')" class="font-semibold text-xl">Bảng tổng hợp</p>
+        <p *ngIf="currentRoute.includes('/timesheet-check')" class="font-semibold text-xl">Chấm công</p>
     </div>
 
      <div class="ml-auto">
          <app-button 
          [icon_name]="'pi pi-plus'" 
          [text]="'Khai báo công việc'" 
-         [border_color]="'border-blue-500'"
-         [hover_bg_color]="'hover:bg-blue-500'"
+         [bg_color]="'bg-blue-500'"
+         [hover_bg_color]="'hover:bg-blue-600'"
          (click)="navigateToWorkDeclare()"></app-button>
-     </div>
+     </div> 
      
 <!-- user infor -->
      <div class="ml-20 flex gap-4 items-center">
@@ -56,10 +57,16 @@
               </ng-container>
               
             <div *ngIf="isDropdownOpen" class="absolute right-[20px] mt-2 w-48 bg-white rounded-lg shadow-lg z-10 border overflow-hidden">
-                <a (click)="changePassword()"
-                class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer">Đổi mật khẩu</a>
-                <a (click)="logout()"
-                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer">Đăng xuất</a>
+                <div (click)="changePassword()"
+                class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer border-b-2">
+                    <i class='pi pi-key'></i>
+                    <span>Đổi mật khẩu</span>
+                </div>
+                <div (click)="logout()"
+                class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white cursor-pointer">
+                <i class='pi pi-sign-out'></i>
+                    <span>Đăng xuất</span>
+                </div>
             </div>
         </div>
      </div>

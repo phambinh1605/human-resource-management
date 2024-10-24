@@ -26,10 +26,10 @@
             </div>
         </div>
         <div class="flex gap-4 items-center">
-            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text]="'Thêm người dùng'" [icon_name]="'pi pi-plus'" 
+            <app-button *ngIf="user?.roles?.includes('ADMIN') || user?.roles?.includes('HR') || user?.roles?.includes('ACCOUNTANT')" [text]="'Thêm người dùng'" [icon_name]="'pi pi-plus'" 
             (click)="navigateToAddUser()"
-            [border_color]="'border-blue-500'"
-            [hover_bg_color]="'hover:bg-blue-500'"
+            [bg_color]="'bg-blue-500'"
+            [hover_bg_color]="'hover:bg-blue-600'"
             ></app-button>
             <!-- <app-button *ngIf="user?.roles?.includes('ADMIN')" [text] ="'Import danh sách'" [icon_name]="'pi pi-download'"
             [border_color]="'border-green-700'"
@@ -49,7 +49,7 @@
                             <th class="p-2 text-center">Phòng ban</th>
                             <th class="p-2 text-center">Vai trò</th>
                             <th class="p-2 text-center">Trạng thái</th>
-                            <th class="p-2" *ngIf="user?.roles?.includes('ADMIN')">Thao tác</th>
+                            <th class="p-2" *ngIf="user?.roles?.includes('ADMIN') || user?.roles?.includes('HR') || user?.roles?.includes('ACCOUNTANT')">Thao tác</th>
                         </tr>
                     </thead>
 
@@ -68,7 +68,7 @@
                             <td class="p-4 ml-auto font-normal border-r"
                             [ngClass]="{'text-blue-500': profile.userStatus === 'ONLINE', 'text-gray-300': profile.userStatus === 'OFFLINE'}"
                             >{{ profile.userStatus === 'ONLINE' ? 'Đang hoạt động' : 'Ngừng hoạt động' }}</td>
-                            <td class="p-4 ml-auto flex justify-around" *ngIf="user?.roles?.includes('ADMIN')">
+                            <td class="p-4 ml-auto flex justify-around" *ngIf="user?.roles?.includes('ADMIN') || user?.roles?.includes('HR') || user?.roles?.includes('ACCOUNTANT')">
                                 <i class='cursor-pointer pi pi-pen-to-square cursor-pointer hover:text-yellow-500' (click)="editProfile(profile)"></i>
                                 <i *ngIf="profile.userStatus === 'ONLINE'" class="cursor-pointer pi pi-lock hover:text-red-500"
                                     (click)="openConfirmDialog(profile, 'OFFLINE')"
