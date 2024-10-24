@@ -1,3 +1,3 @@
 export const environment = {
-  GATEWAY : 'http://localhost:4040/api/v1'
+  GATEWAY : 'http://10.10.10.102:4040/api/v1'
 };

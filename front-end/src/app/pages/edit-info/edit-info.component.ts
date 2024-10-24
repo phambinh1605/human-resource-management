@@ -7,11 +7,12 @@ import { CommonModule, DatePipe, Location } from '@angular/common';
 import { CalendarModule } from 'primeng/calendar';
 import { ButtonComponent } from '../../components/button/button.component';
 import { UserStore } from '../../../store';
+import {CONFIG} from "../../utils/api-path";
 
 @Component({
   selector: 'app-edit-info',
   standalone: true,
-  imports: [CommonModule, FormsModule, 
+  imports: [CommonModule, FormsModule,
     DatePipe, CalendarModule, ButtonComponent, RouterLink],
   templateUrl: './edit-info.component.html',
   styleUrl: './edit-info.component.scss'
@@ -37,7 +38,7 @@ export class EditInfoComponent implements OnInit{
     private location: Location
   ){
     this.userStore.getUser().subscribe((user) => {
-      
+
     });
   }
 
@@ -123,7 +124,7 @@ export class EditInfoComponent implements OnInit{
       (res: any) => {
         if(this.userId === this.currentUserId) {
           this.userStore.setUser({ avatar: res?.result?.avatar || '' });
-        } 
+        }
         console.log("avatar",this.profile.avatar)
         this.router.navigate([`/profile/${this.userId}`]);
       },
@@ -134,5 +135,5 @@ export class EditInfoComponent implements OnInit{
   }
 
 
-  
+  protected readonly CONFIG = CONFIG;
 }

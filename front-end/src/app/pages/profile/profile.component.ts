@@ -10,6 +10,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { Department } from '../../models/department.model';
+import {CONFIG} from "../../utils/api-path";
 
 @Component({
   selector: 'app-profile',
@@ -80,4 +81,6 @@ export class ProfileComponent implements OnInit{
   navigateToChangePassword() {
     this.router.navigate([`/change-password/${this.userId}`]);
   }
+
+  protected readonly CONFIG = CONFIG;
 }

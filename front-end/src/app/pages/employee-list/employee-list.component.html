@@ -4,29 +4,29 @@
             <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar>
             <div class="flex gap-4 border-b-2 hover:border-yellow-500 p-2 rounded-lg">
                 <!-- filter role -->
-                <p-dropdown 
-                [options]="roleOptions" 
-                [(ngModel)]="selectedRole" 
-                placeholder="Vai trò" 
-                (onChange)="onFilterChange()" 
+                <p-dropdown
+                [options]="roleOptions"
+                [(ngModel)]="selectedRole"
+                placeholder="Vai trò"
+                (onChange)="onFilterChange()"
                 styleClass="w-40 custom-dropdown"
                 [showClear]="selectedRole !== ''"
                 (onClear)="selectedRole = ''; onFilterChange()"></p-dropdown>
             </div>
             <div class="flex gap-4 border-b-2  hover:border-yellow-500 p-2 rounded-lg">
                 <!-- filter status -->
-                <p-dropdown 
-                [options]="statusOptions" 
-                [(ngModel)]="selectedStatus" 
-                placeholder="Trạng thái" 
-                (onChange)="onFilterChange()" 
+                <p-dropdown
+                [options]="statusOptions"
+                [(ngModel)]="selectedStatus"
+                placeholder="Trạng thái"
+                (onChange)="onFilterChange()"
                 styleClass="w-60 custom-dropdown"
                 [showClear]="selectedStatus !== ''"
                 (onClear)="selectedStatus = ''; onFilterChange()"></p-dropdown>
             </div>
         </div>
         <div class="flex gap-4 items-center">
-            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text]="'Thêm người dùng'" [icon_name]="'pi pi-plus'" 
+            <app-button *ngIf="user?.roles?.includes('ADMIN')" [text]="'Thêm người dùng'" [icon_name]="'pi pi-plus'"
             (click)="navigateToAddUser()"
             [border_color]="'border-blue-500'"
             [hover_bg_color]="'hover:bg-blue-500'"
@@ -57,7 +57,7 @@
                         <tr class="mt-2" *ngFor="let profile of profiles">
                             <td class="p-4 ml-auto text-blue-500 cursor-pointer hover:underline border-r flex items-center gap-2"
                                 (click)="viewProfile(profile.userId)">
-                                <img [src]="'http://localhost:4040/api/v1/profile/img/' + profile.avatar" alt="avatar" class="w-[30px] h-[30px] rounded-full object-cover"/>
+                                <img [src]="CONFIG.GATEWAY + '/profile/img/' + profile.avatar" alt="avatar" class="w-[30px] h-[30px] rounded-full object-cover"/>
                                 <span>{{ profile.username }}</span>
                             </td>
                             <td class="p-4 ml-auto border-r">{{ profile.fullName  }}</td>
@@ -85,9 +85,9 @@
         </ng-scrollbar>
         <div class="flex justify-center p-4 absolute bottom-0 w-full">
             <p-paginator
-             (onPageChange)="onPageChange($event)" 
-             [first]="(currentPage - 1) * itemsPerPage"  
-             [rows]="itemsPerPage" 
+             (onPageChange)="onPageChange($event)"
+             [first]="(currentPage - 1) * itemsPerPage"
+             [rows]="itemsPerPage"
              [totalRecords]="totalItems"
              [styleClass]="'custom-paginator'"
              [showPageLinks]="true"
@@ -96,25 +96,25 @@
     </div>
 </div>
 
-<app-confirm-dialog *ngIf="showConfirmDeleteDialog" 
+<app-confirm-dialog *ngIf="showConfirmDeleteDialog"
     [title]="'Xóa người dùng'"
     [message]="'Bạn có chắc chắn muốn xóa người dùng này?'"
-    [confirmButtonText]="'Xóa'" 
-    [cancelButtonText]="'Huỷ'" 
+    [confirmButtonText]="'Xóa'"
+    [cancelButtonText]="'Huỷ'"
     (cancelEvent)="cancelDelete()"
-    (confirmEvent)="deleteProfile()"  
+    (confirmEvent)="deleteProfile()"
     [@fadeInOut]
  ></app-confirm-dialog>
 
 
-<app-confirm-dialog *ngIf="showConfirmChangeStatusDialog" 
+<app-confirm-dialog *ngIf="showConfirmChangeStatusDialog"
     [title]="changedStatus === 'ONLINE' ? 'Mở khóa tài khoản' : 'Khóa tài khoản'"
     [message]="changedStatus === 'ONLINE' ? 'Bạn có chắc chắn muốn mở khóa tài khoản này?' : 'Bạn có chắc chắn muốn khóa tài khoản này?'"
-    [confirmButtonText]="changedStatus === 'ONLINE' ? 'Mở khóa tài khoản' : 'Khóa tài khoản'" 
-    [cancelButtonText]="'Huỷ'" 
+    [confirmButtonText]="changedStatus === 'ONLINE' ? 'Mở khóa tài khoản' : 'Khóa tài khoản'"
+    [cancelButtonText]="'Huỷ'"
     [theme]="changedStatus === 'ONLINE' ? 'blue' : 'red'"
     (cancelEvent)="cancelChangeStatus()"
-    (confirmEvent)="confirmChangeStatus({status: changedStatus, profile: profileToChangeStatus})"  
+    (confirmEvent)="confirmChangeStatus({status: changedStatus, profile: profileToChangeStatus})"
     [@fadeInOut]
  ></app-confirm-dialog>
 

@@ -7,7 +7,7 @@
             [ngClass]="{'text-blue-400': activeTab === 'employees', 'text-gray-500': activeTab !== 'employees'}"
             class="hover:text-blue-500 cursor-pointer relative font-semibold">Nhân sự dự án
             ({{projectEmployees.length}})</a>
-        <!-- <a #tabLink (click)="setActiveTab('resources')" 
+        <!-- <a #tabLink (click)="setActiveTab('resources')"
         [ngClass]="{'text-blue-500': activeTab === 'resources', 'text-gray-500': activeTab !== 'resources'}"
         class="hover:text-blue-500 cursor-pointer relative">Nguồn lực</a>    -->
         <div class="absolute bottom-0 left-0 h-1 bg-blue-400 transition-all duration-300 ease-in-out rounded-full"
@@ -28,12 +28,12 @@
                         [ngClass]="{'text-blue-500' : projectDetail.status === 'ONLINE', 'text-gray-500' : projectDetail.status === 'OFFLINE'}"
                         class=" font-semibold ml-2 mt-1 block w-2/3 rounded-md border p-2 shadow-sm focus: focus:ring-blue-500 sm:text-sm"
                         > -->
-        
+
                     <div class="w-2/3 rounded-md flex items-center gap-2">
-                        <p-dropdown name="status" id="status" 
-                        [(ngModel)]="projectDetail.status" 
+                        <p-dropdown name="status" id="status"
+                        [(ngModel)]="projectDetail.status"
                         [options]="statusOptions"
-                        placeholder="Trạng thái" 
+                        placeholder="Trạng thái"
                         autoOptionFocus="true"
                         styleClass="w-full custom-dropdown border p-2 "
                         [ngClass]="{
@@ -43,16 +43,16 @@
                         </p-dropdown>
                     </div>
                 </div>
-        
+
                 <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
                     <label for="projectCode" class="text-sm font-medium font-semibold">Mã dự án:</label>
                     <input type="text" id="projectCode" name="projectCode" [value]="projectDetail.projectCode"
                         class="ml-2 mt-1 block w-2/3 rounded-md border p-2 shadow-sm  sm:text-sm"
                         [(ngModel)]="projectDetail.projectCode">
                 </div>
-        
-        
-        
+
+
+
                 <!-- <span class="text-2xl font-bold mb-12 text-center">Chi tiết dự án</span> -->
                 <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
                     <label for="projectName" class="text-sm font-medium font-semibold">Tên dự án:</label>
@@ -60,7 +60,7 @@
                         class="ml-2 mt-1 block w-2/3 rounded-md border  p-2 shadow-sm focus: sm:text-sm"
                         [(ngModel)]="projectDetail.projectName">
                 </div>
-        
+
                 <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
                     <label for="description" class="text-sm font-medium font-semibold">Mô tả:</label>
                     <textarea id="description" name="description" rows="3" [value]="projectDetail.description"
@@ -68,40 +68,40 @@
                         class="ml-2 mt-1 block w-2/3 rounded-md border p-2 shadow-sm focus: focus:ring-blue-500 sm:text-sm"
                     ></textarea>
                 </div>
-        
+
                 <!-- <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2">
                     <label for="pmId" class="text-sm font-medium  ">Người quản lý:</label>
-                    <input 
-                    *ngIf="!isEditing" 
-                    type="text" id="pmId" name="pmId" 
-                    [value]="projectManager.fullName" 
+                    <input
+                    *ngIf="!isEditing"
+                    type="text" id="pmId" name="pmId"
+                    [value]="projectManager.fullName"
                     class="ml-2 mt-1 block w-1/2 rounded-md border  p-2 shadow-sm focus:  sm:text-sm"
                     >
-        
+
                     <div *ngIf="isEditing" class=" ml-auto border w-1/2  rounded-md">
-                        <p-dropdown 
+                        <p-dropdown
                         name="pmId"
-                        id="pmId" 
+                        id="pmId"
                         [(ngModel)]="projectDetail.pmIds"
-                        [options]="pmOptions" 
+                        [options]="pmOptions"
                         placeholder="Chọn quản lý"
                         styleClass="w-full text-red-500 custom-dropdown p-2"
                         >
                         </p-dropdown>
                     </div>
                 </div> -->
-        
-        
+
+
                 <!-- <div class="mb-4 flex items-center justify-between border-b border-gray-300 pb-2"> -->
                 <!-- <label for="startDate" class="text-sm font-medium  ">Ngày bắt đầu:</label>
                     <input *ngIf="!isEditing" type="text" id="startDate" name="startDate" [value]="projectDetail.startDate | date:'dd/MM/yyyy'" class="ml-2 mt-1 block w-1/2 rounded-md border  p-2 shadow-sm focus: focus:ring-blue-500 sm:text-sm"
                      >
-        
+
                      <div *ngIf="isEditing" class="border  w-1/2 p-2 rounded-md ml-auto">
-                        <p-calendar id="startDate" 
+                        <p-calendar id="startDate"
                         name="startDate"
-                        [showIcon]="true" 
-                        [showOnFocus]="false" 
+                        [showIcon]="true"
+                        [showOnFocus]="false"
                         [showButtonBar]="true"
                         [defaultDate]="startDate"
                         [(ngModel)]="startDate"
@@ -109,8 +109,8 @@
                         ></p-calendar>
                     </div>
                 </div> -->
-        
-        
+
+
                 <div class="flex justify-end mt-8 gap-4">
                     <app-button *ngIf="!isEditing" [text]="'Quản lý'" [icon_name]="'pi pi-plus'"
                         [hover_bg_color]="'hover:bg-blue-800'" [bg_color]="'bg-blue-700'" (click)="showModalAddPm()"></app-button>
@@ -151,10 +151,10 @@
                                 (click)="handleChangePmStatus(pmId, 'ACTIVE')"
                                 ></i>
                                 <!-- <i class='cursor-pointer pi pi-eye cursor-pointer hover:text-blue-500' ></i> -->
-                                <!-- <i 
+                                <!-- <i
                                 (click)="handleEditPm(pmId)"
                                 class='cursor-pointer pi pi-pen-to-square cursor-pointer hover:text-blue-500'></i> -->
-                                <i 
+                                <i
                                 (click)="handleDeletePm(pmId)"
                                 class=' cursor-pointer pi pi-trash text-red-500'></i>
                             </td>
@@ -162,14 +162,14 @@
                     </tbody>
                 </table>
             </div>
-        
-        
+
+
             <div class="flex justify-between p-8 mt-10 w-full">
                 <app-button [text]="'Hủy'" [icon_name]="'pi pi-times'" [hover_bg_color]="'hover:bg-gray-800'"
                     [bg_color]="'bg-gray-700'" (click)="handleCancel()" />
                 <app-button [text]="'Lưu và thoát'" [icon_name]="'pi pi-save'" [hover_bg_color]="'hover:bg-blue-800'"
                     [bg_color]="'bg-blue-700'" (click)="handleSave()" />
-        
+
             </div>
         </ng-scrollbar>
                <!-- modal add pm -->
@@ -181,27 +181,27 @@
            <div class="flex flex-col gap-2">
                <span class="modal-title font-semibold">Quản lý</span>
                <div>
-                   <p-dropdown 
-                   [options]="pmOptions" 
-                   [(ngModel)]="pmId" 
+                   <p-dropdown
+                   [options]="pmOptions"
+                   [(ngModel)]="pmId"
                    placeholder="Chọn quản lý dự án"
                    styleClass="w-full text-red-500 border custom-dropdown p-2"
                    ></p-dropdown>
                </div>
                <span class="text-red-500 text-[14px]" *ngIf="!pmId && submitPm">*Vui lòng chọn quản lý dự án</span>
            </div>
-   
+
            <div class="flex flex-col gap-2">
                <span class="modal-title font-semibold">Thời gian dự kiến quản lý</span>
-               <p-calendar 
+               <p-calendar
                id="startDate"
-               styleClass="w-full border custom-dropdown p-2" 
-               name="startDate" 
-               [showIcon]="true" 
-               [showOnFocus]="false" 
+               styleClass="w-full border custom-dropdown p-2"
+               name="startDate"
+               [showIcon]="true"
+               [showOnFocus]="false"
                [showButtonBar]="true"
-               [defaultDate]="startDate" 
-               [(ngModel)]="startDate" 
+               [defaultDate]="startDate"
+               [(ngModel)]="startDate"
                dateFormat="dd/mm/yy"></p-calendar>
            </div>
 
@@ -236,7 +236,7 @@
             <tbody>
                 <tr *ngFor="let employee of projectEmployees">
                     <td class="p-4 ml-auto border-b flex items-center gap-2">
-                        <img [src]="'http://localhost:4040/api/v1/profile/img/' + employee.avatar" alt="avatar"
+                        <img [src]=" CONFIG.GATEWAY + '/profile/img/' + employee.avatar" alt="avatar"
                             class="w-[30px] h-[30px] rounded-full object-cover" />
                         <span class="text-blue-400 cursor-pointer">{{ employee.username  }}</span>
                     </td>
@@ -254,7 +254,7 @@
                 </tr>
             </tbody>
         </table>
-     
+
         <app-modal *ngIf="isModalOpen" (closeModalEvent)="closeModal()"
             (showCheckedProfilesEvent)="showCheckedProfiles($event)" [@fadeInOut] [profiles]="profiles"
             [checkedProfiles]="checkedProfiles"></app-modal>

@@ -3,7 +3,7 @@ echo "Replacing env constants in JS"
 
 keys="GATEWAY"
 
-for file in ./*.js;do
+for file in ./*.js; do
   echo "Processing $file ..."
   for key in $keys; do
     value=$(eval echo \$"$key")

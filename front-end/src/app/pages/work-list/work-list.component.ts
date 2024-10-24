@@ -14,6 +14,7 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
 import { animate, style } from '@angular/animations';
 import { transition, trigger } from '@angular/animations';
+import {CONFIG} from "../../utils/api-path";
 @Component({
   selector: 'app-work-list',
   standalone: true,
@@ -173,4 +174,6 @@ export class WorkListComponent implements OnInit{
   moveToAddWork() {
     this.router.navigate(['/add-work']);
   }
+
+  protected readonly CONFIG = CONFIG;
 }

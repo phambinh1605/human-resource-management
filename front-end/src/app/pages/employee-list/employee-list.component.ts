@@ -22,11 +22,12 @@ import { tap } from 'rxjs/operators';
 import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
 import { animate, style, transition, trigger } from '@angular/animations';
 import { NgScrollbarModule } from 'ngx-scrollbar';
+import {CONFIG} from "../../utils/api-path";
 @Component({
   selector: 'app-employee-list',
   standalone: true,
   imports: [TableModule, CommonModule, PaginatorModule,
-     SearchBarComponent, ButtonComponent, PaginatorComponent, 
+     SearchBarComponent, ButtonComponent, PaginatorComponent,
      RouterLink, ToastModule, DropdownModule, InputTextModule, ConfirmDialogComponent, NgScrollbarModule],
 
   templateUrl: './employee-list.component.html',
@@ -79,15 +80,15 @@ export class EmployeeListComponent implements OnInit {
   userChangedStatus: User = {} as User
 
   constructor(private apiService: ApiService,
-     private http: HttpClient, 
-     private messageService: MessageService, 
+     private http: HttpClient,
+     private messageService: MessageService,
      private router: Router,
      private userStore: UserStore
      ) {
       this.userStore.getUser().subscribe((user) => {
         if (user) {
           this.user = user;
-        } 
+        }
       });
      }
 
@@ -151,7 +152,7 @@ export class EmployeeListComponent implements OnInit {
   onSearchChange(searchValue: string): void {
     this.searchTerm = searchValue;
     this.onFilterChange()
-  } 
+  }
 
   onPageChange(event: any): void {
     this.currentPage = event.page + 1;
@@ -171,7 +172,7 @@ export class EmployeeListComponent implements OnInit {
     this.router.navigate(['/profile/edit', profile.userId])
   }
 
- 
+
   openConfirmDialog(profile: any, status: string) {
     this.showConfirmChangeStatusDialog = true;
     this.profileToChangeStatus = profile;
@@ -184,7 +185,7 @@ export class EmployeeListComponent implements OnInit {
       this.handleChangeStatus(event.profile, event.status)
     }
   }
-  
+
   handleChangeStatus(profile: Profile, status: string): void {
     this.userChangedStatus.userStatus = status
     this.apiService.changeCredentials(this.token, profile.userId, this.userChangedStatus).subscribe({
@@ -233,7 +234,7 @@ export class EmployeeListComponent implements OnInit {
       const headers = new HttpHeaders({
         'Authorization': `Bearer ${token}`
       });
-      const deleteUrl = `http://localhost:4040/api/v1/identity/delete/${this.profileToDelete.userId}`;
+      const deleteUrl = CONFIG.GATEWAY + `/identity/delete/${this.profileToDelete.userId}`;
       this.http.delete(deleteUrl, { headers }).subscribe(
         () => {
           this.profiles = this.profiles.filter(p => p.username !== this.profileToDelete?.username);
@@ -257,4 +258,6 @@ export class EmployeeListComponent implements OnInit {
       );
     }
   }
+
+  protected readonly CONFIG = CONFIG;
 }

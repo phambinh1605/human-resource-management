@@ -1,10 +1,10 @@
 <div class=" flex flex-col gap-4 bg-white rounded-lg py-10 text-sm font-normal h-[90vh]">
     <div class=" flex justify-center">
         <div class="w-40 h-40 overflow-hidden relative cursor-pointer group">
-            <img *ngIf="profile.avatar" class="object-cover w-40 h-40 rounded-full" [src]="'http://localhost:4040/api/v1/profile/img/' + profile.avatar" alt="User Avatar">
+            <img *ngIf="profile.avatar" class="object-cover w-40 h-40 rounded-full" [src]="CONFIG.GATEWAY + '/profile/img/' + profile.avatar" alt="User Avatar">
         </div>
     </div>
-     
+
     <div class="flex flex-col mt-10 gap-4 w-[80%] mx-auto">
         <div class=" p-2 h-12 flex items-center gap-6 justify-between">
             <div class="flex items-center flex-1 bg-gray-100 px-2 rounded-lg justify-between">

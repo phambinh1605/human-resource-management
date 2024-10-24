@@ -1,15 +1,15 @@
 <div class=" flex flex-col gap-4 bg-white rounded-lg p-10 font-normal text-sm">
     <div class=" flex justify-center">
         <div class="w-40 h-40 overflow-hidden relative cursor-pointer group">
-            <img *ngIf="profile.avatar"  class="object-cover w-40 h-40 rounded-full" [src]="imageSrc ? imageSrc : 'http://localhost:4040/api/v1/profile/img/' + profile.avatar">
+            <img *ngIf="profile.avatar"  class="object-cover w-40 h-40 rounded-full" [src]="imageSrc ? imageSrc : CONFIG.GATEWAY + '/profile/img/' + profile.avatar">
             <div (click)="uploadImage()" class="absolute bottom-0 flex justify-center items-center w-full h-20 bg-black rounded-b-full opacity-0 group-hover:opacity-80 transition-opacity duration-300">
                 <p class="text-white" >Thay đổi</p>
                 <input type="file" accept="image/*" class="hidden" #fileInput (change)="onFileSelected($event)">
             </div>
         </div>
     </div>
-    
-     
+
+
      <div class="border-b p-2 h-12 flex items-center ">
          <span class="font-semibold">Họ và tên</span>
          <input class="border h-10 w-[60%] rounded-lg ml-auto px-2" [(ngModel)]="profile.fullName">
@@ -26,12 +26,12 @@
      <div class="border-b p-2 h-12 flex items-center ">
         <span class="font-semibold">Sinh nhật</span>
         <div class="flex items-center border h-10 w-[60%] rounded-lg ml-auto px-2">
-            <p-calendar 
-            [(ngModel)]="dob" 
+            <p-calendar
+            [(ngModel)]="dob"
             dateFormat="dd/mm/yy"
             (onSelect)="handleSelectDate($event)"
-            [showIcon]="true" 
-            [showOnFocus]="false" 
+            [showIcon]="true"
+            [showOnFocus]="false"
             inputId="buttondisplay"
             [showClear]="true"
             [readonlyInput]="true"

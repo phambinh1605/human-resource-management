@@ -17,6 +17,7 @@ import { animate, style, transition, trigger } from '@angular/animations';
 import { Department } from '../../models/department.model';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 import { ToastModule } from 'primeng/toast';
+import {CONFIG} from "../../utils/api-path";
 
 @Component({
   selector: 'app-project-detail',
@@ -70,8 +71,8 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
   departmentList: Department[] = [];
   submitPm: boolean = false;
   constructor(
-    private apiService: ApiService, 
-    private route: ActivatedRoute, 
+    private apiService: ApiService,
+    private route: ActivatedRoute,
     private userStore: UserStore,
     private datePipe: DatePipe,
     private messageService: MessageService,
@@ -82,9 +83,9 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
     this.userStore.getUser().subscribe((user) => {
       if (user) {
         this.user = user;
-      } 
+      }
     })
-  } 
+  }
 
   statusOptions: { label: string; value: string }[] = [
     { label: 'Đang hoạt động', value: 'ONLINE' },
@@ -98,7 +99,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
     });
     this.getDepartmentList();
     this.fetchProjectDetail();
-    this.fetchProfiles(); 
+    this.fetchProfiles();
   }
 
   fetchProjectDetail(): void {
@@ -115,7 +116,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
   getDepartmentNames(profile: any): string {
     return profile.departments?.map((d: any) => d.departmentName).join(', ') || 'N/A';
   }
-  
+
   getManagerName(pmId: string): void {
     this.apiService.getProfileByUserId(pmId).subscribe((res: any) => {
       this.projectManager = res;
@@ -197,7 +198,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
     this.activeTab = tab;
   }
 
- 
+
 
   getDefaultDate(): string {
       return this.projectDetail.startDate || new Date().toISOString();
@@ -212,7 +213,7 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
     this.projectEdit.projectCode = this.projectDetail.projectCode;
     this.projectEdit.pmIds = this.projectDetail.pmIds;
     console.log(this.projectEdit)
-    
+
     this.apiService.editProject(this.token, this.projectId, this.projectEdit).subscribe({
       next: (res: any) => {
         this.projectDetail = res.result;
@@ -301,4 +302,6 @@ export class ProjectDetailComponent implements OnInit, AfterViewInit {
   private updateUnderline() {
     setTimeout(() => this.getUnderlineStyles(), 0);
   }
+
+  protected readonly CONFIG = CONFIG;
 }

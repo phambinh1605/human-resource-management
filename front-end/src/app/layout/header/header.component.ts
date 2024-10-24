@@ -11,11 +11,13 @@ import { User } from '../../models/user.model';
 import { AuthService } from '../../services/api/auth.service';
 import { MessageService } from 'primeng/api';
 import { Observable, of } from 'rxjs';
+import { CONFIG } from '../../utils/api-path';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [SearchBarComponent, ButtonComponent, AvatarGroupModule, AvatarModule, BadgeModule, RouterLink, CommonModule],
+  imports: [SearchBarComponent, ButtonComponent, AvatarGroupModule, 
+    AvatarModule, BadgeModule, RouterLink, CommonModule ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   providers: [MessageService]
@@ -32,7 +34,7 @@ export class HeaderComponent implements OnInit {
   token: string = localStorage.getItem('token') || '';
   isLoading: boolean = true;
   user$!: Observable<User | null>;
-  
+  CONFIG = CONFIG;
   constructor(
     private router: Router, 
     private route: ActivatedRoute, 
