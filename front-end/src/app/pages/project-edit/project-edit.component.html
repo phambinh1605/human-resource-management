@@ -222,6 +222,7 @@
             <app-button [text]="'Cập nhật nhân sự'" [icon_name]="'pi pi-pen-to-square'" (click)="handleEditEmployee()"
                 [hover_bg_color]="'hover:bg-blue-800'" [bg_color]="'bg-blue-700'">Thêm nhân viên</app-button>
         </div>
+        <ng-scrollbar class="h-[calc(80vh-100px)] w-full">                
         <table class="w-full text-sm border-b border-gray-300">
             <thead class="bg-gray-100">
                 <tr>
@@ -254,7 +255,12 @@
                 </tr>
             </tbody>
         </table>
+<<<<<<< HEAD
 
+=======
+    </ng-scrollbar>
+     
+>>>>>>> merge
         <app-modal *ngIf="isModalOpen" (closeModalEvent)="closeModal()"
             (showCheckedProfilesEvent)="showCheckedProfiles($event)" [@fadeInOut] [profiles]="profiles"
             [checkedProfiles]="checkedProfiles"></app-modal>

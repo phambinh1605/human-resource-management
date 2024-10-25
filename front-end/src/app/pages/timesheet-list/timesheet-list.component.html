@@ -3,28 +3,35 @@
         <h2 class="text-xl font-bold">Bảng chấm công</h2>
     </div> -->
     <div class="w-full rounded-lg p-2 bg-white overflow-hidden border relative">
-        <div class="flex items-center w-full m-auto  py-2 shadow-md rounded-lg text-[16px] ">
-            <!-- <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar> -->
-            <div class="flex items-center justify-center w-1/4 m-auto  py-2 border-2 rounded-lg text-[16px]">
-                <span class=" w-1/2  text-right">Thời gian</span>
-                <p-calendar
-                name="startDate"
-                styleClass="w-3/4 text-center custom-calendar  ml-2"
-                [showIcon]="true" 
-                [showOnFocus]="false" 
-                inputId="buttondisplay" 
-                [defaultDate]="startDate"
-                [(ngModel)]="startDate"
-                dateFormat="dd/mm/yy"
-                (onChange)="onDateChange($event)"
-                readonlyInput="true"
-                ></p-calendar>
-            </div>
+        <div class="flex items-center mr-auto w-1/2 py-2 text-[16px] ">
+            <app-search-bar (searchChange)="onSearchChange($event)" [placeholder]="'Tên nhân viên'"></app-search-bar>
+            <div class="flex items-center justify-around w-1/4 m-auto text-[16px] gap-4">
+                <div class="flex items-center justify-center gap-2 border-2 p-2 rounded-lg">
+                    <label class="text-sm">Tháng</label>
+                    <p-dropdown
+                        [options]="monthOptions" 
+                        [(ngModel)]="selectedMonth" 
+                        styleClass="w-full custom-dropdown"
+                        placeholder="Tháng" 
+                        (onChange)="onFilterChange()">
+                    </p-dropdown>
+                </div>
+                <div class="flex items-center justify-center gap-2 border-2 p-2 rounded-lg">
+                    <label class="text-sm">Năm</label>
+                    <p-dropdown 
+                        [options]="yearOptions" 
+                        [(ngModel)]="selectedYear" 
+                        styleClass="w-full custom-dropdown"
+                        placeholder="Năm" 
+                        (onChange)="onFilterChange()">
+                    </p-dropdown>
+                </div>
+            </div> 
             
         </div>
         <ng-scrollbar class="h-[calc(100vh-100px)] overflow-hidden">
             <ng-scrollbar class="w-full md:w-[calc(100vw-400px)] lg:w-[calc(100vw-200px)] m-auto ng-scrollbar">
-                <div class="overflow-x-auto">
+                <div *ngIf="timesheetList.length > 0" class="overflow-x-auto">
                     <table class="min-w-max table-auto">
                         <thead>
                             <tr class="bg-gray-100">
@@ -45,15 +52,15 @@
                                 <th class="border px-4 py-2 sticky left-[600px] w-[150px]">Số ngày công tính lương</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody  >
                             <!-- Loop through data array to populate rows -->
-                            <tr *ngFor="let employee of employeeList; let i = index">
+                            <tr *ngFor="let employee of employeeList; let i = index" >
                                 <td class="border px-4 py-2 text-center sticky left-0 bg-white w-[50px]">{{  i + 1 + (currentPage - 1) * itemsPerPage }}</td>
                                 <td class="border px-4 py-2 sticky left-[50px] bg-white w-[150px]">{{ employee.fullName }}</td>
                                 <td class="border px-4 py-2 sticky left-[200px] bg-white w-[100px]">{{ employee.roles }}</td>
                                 <!-- Generate empty cells for days of the month -->
                                 <ng-container *ngFor="let day of daysInMonth">
-                                    <td class="border px-2 py-2 w-[40px]"></td>
+                                    <td class="border px-2 py-2 w-[40px]">{{ getWorkHours(employee.userId, day.date.toString()) }}</td>
                                 </ng-container>
                                 <td class="border px-4 py-2 sticky left-[300px] bg-white w-[150px]">2</td>
                                 <td class="border px-4 py-2 sticky left-[450px] bg-white w-[150px]">2</td>

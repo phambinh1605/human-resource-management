@@ -53,7 +53,7 @@ export class AddWorkComponent implements OnInit{
     performerNameList: string[] = [];
     performerNameOptions: { label:string, value:string} [] = [];
 
-    pmName: string = '';
+    pmNames: string[] = [];
     work : Work = {} as Work ;
     workType: string = '';
     workTypeOptions: { label:string, value: number } [] = [
@@ -62,17 +62,15 @@ export class AddWorkComponent implements OnInit{
     ] 
     user$!: Observable<User | null>;
     currentUser: User | null = null;
-    workHourOptions: { label:string, value:string} [] = [
-      {label: '2', value: '2'},
-      {label: '4', value: '4'},
-      {label: '6', value: '6'},
-      {label: '8', value: '8'},
-      {label: '10', value: '10'},
-      {label: '12', value: '12'},
-    ]
     projectWorkingHistory: any[] = [];
     workingLog: WorkingLog = {} as WorkingLog;
     isSubmitted: boolean = false;
+
+
+    hourOptions: {label: string, value: number}[] = Array.from({length: 13}, (_, i) => ({label: `${i} giờ`, value: i}));
+    minuteOptions: {label: string, value: number}[] = Array.from({length: 4}, (_, i) => ({label: `${i * 15} phút`, value: i * 15}));
+    selectedHours: number = 0;
+    selectedMinutes: number = 0;
 
     constructor(private apiService: ApiService, private userStore: UserStore,
       private router: Router,
@@ -80,13 +78,14 @@ export class AddWorkComponent implements OnInit{
         this.work.status = "DRAFT",
         this.userStore.getUser().subscribe((user) => {
           this.currentUser = user;
+          console.log()
         });
       }
 
 
   ngOnInit(): void {
     const roles = JSON.parse(localStorage.getItem('roles') || '[]');
-    if (roles.includes('ADMIN')) {
+    if (roles.includes('HR') || roles.includes('ADMIN') || roles.includes('ACCOUNTANT')) {
       // if role is superior, get all projects
       this.apiService.getProjects(this.token, 1, 1000).subscribe((res: any) => {
         if (res && res.result && Array.isArray(res.result.data)) {
@@ -101,6 +100,11 @@ export class AddWorkComponent implements OnInit{
     this.fetchProjectsByMemberId(this.performerId);
   }
 
+  onTimeChange() {
+    this.work.workHours = this.selectedHours + (this.selectedMinutes / 60);
+    console.log(this.work.workHours)
+  }
+
   fetchProjectsByMemberId(memberId: string) {
     this.apiService.getProjectsByMemberId(this.token, memberId).subscribe((res: any) => {
       console.log(res)
@@ -113,12 +117,11 @@ export class AddWorkComponent implements OnInit{
   fetchProjectDetail() {
     this.apiService.getProjectDetail(this.token, this.projectId).subscribe((res: any) => {
       this.projectDetail = res?.result;
-      // this.getPmName(this.projectDetail.pmId);
-
+      this.pmNames = Object.values(this.projectDetail.pmIds).map((pm: any) => pm.fullName) || ["Chưa có quản lý"];
       //get performers name of selected project if currentuser is admin
       this.performerNameOptions = [];
       this.performerList = [];
-      if (this.currentUser?.roles?.includes('ADMIN')) {
+      if (this.currentUser?.roles?.includes('ADMIN') || this.currentUser?.roles?.includes('HR') || this.currentUser?.roles?.includes('ACCOUNTANT')) {
         this.projectDetail.employeeIds.forEach((employeeId: any) => {
           this.fetchPerformerNameList(employeeId);
         });
@@ -152,30 +155,33 @@ export class AddWorkComponent implements OnInit{
     this.fetchProjectWorkingLogHistory();
   }
 
-    getPmName(pmId: string) {
-        this.apiService.getProfileByUserId(pmId).subscribe((res :any) => {
-            this.pmName = res?.fullName;
-        });
-    }
+    // getPmName(pmId: string) {
+    //     this.apiService.getProfileByUserId(pmId).subscribe((res :any) => {
+    //         this.pmNames.push(res?.fullName);
+    //     });
+    // }
 
-    onWorkTypeChange(event: any) {
-        this.work.type = event.value;
-    }
+    
 
     isFormValid(): boolean {
-      return !!(this.work.performerId && this.work.workHours  && this.work.description && this.work.type && this.work.projectId);
+      console.log('Form validation:', {
+        performerId: this.work.performerId,
+        workHours: this.work.workHours,
+        description: this.work.description,
+        type: this.work.type,
+        projectId: this.work.projectId
+      });
+      return !!(
+        this.work.performerId && 
+        this.work.workHours && 
+        this.work.description && 
+        (this.work.type !== undefined && this.work.type !== null)  && 
+        this.work.projectId &&
+        (this.selectedHours > 0 || this.selectedMinutes > 0)
+      );
     }
+
     handleAddWork() {
-      // this.workingLog = {
-      //   descriptionOld: this.work.description,
-      //   descriptionNew: this.work.description,
-      //   note: 'Work created!',
-      //   id: this.work.id,
-      //   objectId: this.work.id,
-      //   objectName: this.work.projectName,
-      //   workHourOld: this.work.workHours.toString(),
-      //   workHourNew: this.work.workHours.toString()
-      // }
       this.isSubmitted = true;
       console.log(this.isFormValid())
       if (!this.isFormValid()) {
@@ -198,7 +204,17 @@ export class AddWorkComponent implements OnInit{
       });
     }
 
+    onWorkTypeChange(event: any) {
+      this.work.type = event.value;
+      console.log(this.work.type)
+    }
+
     handleSaveDraft(){
+      this.isSubmitted = true;
+      console.log(this.isFormValid())
+      if (!this.isFormValid()) {
+        return;
+      }
       this.work.code = "ABC";
       const workDate = moment(this.startDate).tz(this.vietnamTimeZone).format("YYYY-MM-DDTHH:mm:ss");
       this.work.workDate = workDate;
@@ -251,6 +267,6 @@ export class AddWorkComponent implements OnInit{
   }
 
   getPerformerName(performerId: string): string {
-    return this.performerNameOptions.find(option => option.value === performerId)?.label || performerId;
+    return this.performerList.find(option => option.userId === performerId)?.fullName || performerId;
   }
 }

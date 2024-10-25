@@ -13,7 +13,7 @@
         <div class="flex flex-col m-auto gap-4 p-6 w-full ">
             <div class="flex gap-4 items-center">
                 <span class="mr-auto">Loại công việc</span>
-                <span *ngIf="isSubmitted && !work.type" class="text-red-500 text-xs">* Vui lòng chọn loại công việc</span>
+                <span *ngIf="isSubmitted && (work.type === undefined || work.type === null)" class="text-red-500 text-xs">* Vui lòng chọn loại công việc</span>
                 <div class="border w-1/2 p-2 rounded-md">
                     <p-dropdown 
                         name="projectId"
@@ -50,7 +50,7 @@
             <div class="flex gap-4 items-center">
                 <span class="mr-auto">Người thực hiện</span>
                 <span *ngIf="isSubmitted && !work.performerId" class="text-red-500 text-xs">* Vui lòng chọn người thực hiện</span>
-                <div *ngIf="currentUser?.roles?.includes('ADMIN')" class="border w-1/2 p-2 rounded-md">
+                <div *ngIf="currentUser?.roles?.includes('HR') || currentUser?.roles?.includes('ADMIN') || currentUser?.roles?.includes('ACCOUNTANT')" class="border w-1/2 p-2 rounded-md">
                     <p-dropdown 
                         name="projectId"
                         styleClass="custom-dropdown border-none w-full h-[30px] flex items-center"
@@ -61,7 +61,7 @@
                     >
                     </p-dropdown>
                 </div>
-                <div *ngIf="performerName" class="border w-1/2 p-2 rounded-md">
+                <div *ngIf="performerName && !currentUser?.roles?.includes('HR') && !currentUser?.roles?.includes('ADMIN') && !currentUser?.roles?.includes('ACCOUNTANT')" class="border w-1/2 p-2 rounded-md">
                     <span>{{performerName}}</span>
                 </div>
             </div>
@@ -69,15 +69,28 @@
 
             <div class="flex gap-4 items-center">           
                 <span class="mr-auto">Số giờ thực hiện</span>
-                <span *ngIf="isSubmitted && !work.workHours" class="text-red-500 text-xs">* Vui lòng nhập số giờ thực hiện</span>
-                <div class="border w-1/2 p-2 rounded-md">
-                    <p-dropdown 
-                        styleClass="custom-dropdown border-none w-full h-[30px] flex items-center" 
-                        placeholder="Nhập số giờ thực hiện"
-                        [(ngModel)]="work.workHours"
-                        [options]="workHourOptions"
-                    >     
-                    </p-dropdown>
+                <span *ngIf="isSubmitted && !(selectedHours > 0 || selectedMinutes > 0)" class="text-red-500 text-xs">* Vui lòng nhập số giờ thực hiện</span>
+                <div class="flex gap-2 w-1/2">
+                    <div class="border p-2 rounded-md flex-1">
+                        <p-dropdown 
+                            styleClass="custom-dropdown border-none w-full h-[30px] flex items-center" 
+                            placeholder="Giờ"
+                            [(ngModel)]="selectedHours"
+                            [options]="hourOptions"
+                            (onChange)="onTimeChange()"
+                        >     
+                        </p-dropdown>
+                    </div>
+                    <div class="border p-2 rounded-md flex-1">
+                        <p-dropdown 
+                            styleClass="custom-dropdown border-none w-full h-[30px] flex items-center" 
+                            placeholder="Phút"
+                            [(ngModel)]="selectedMinutes"
+                            [options]="minuteOptions"
+                            (onChange)="onTimeChange()"
+                        >     
+                        </p-dropdown>
+                    </div>
                 </div>
             </div>
 
@@ -88,7 +101,7 @@
                     <p-calendar
                     name="startDate"
                     styleClass="w-full"
-                    [showIcon]="true" 
+                    [showIcon]="false" 
                     [showOnFocus]="false" 
                     inputId="buttondisplay" 
                     [defaultDate]="startDate"
@@ -96,6 +109,7 @@
                     (onChange)="onDateChange($event)"
                     [showTime]="true" 
                     dateFormat="dd/mm/yy"
+                    [readonlyInput]="true"
                     ></p-calendar>
                 </div>    
             </div>
@@ -110,30 +124,29 @@
                 ></textarea>
             </div>
 
-           
             <!-- <div class="flex gap-4 items-center">
                 <span class="mr-auto">Tên công việc</span>
                 <input 
                 type="text" 
-                class="text-sm font-normal  border w-1/2 p-2 rounded-md" 
+                class="text-sm font-normal border w-1/2 p-2 rounded-md" 
                 placeholder="Nhập tên công việc"
                 [(ngModel)]="work.workName"
                 >
-                
             </div> -->    
         </div>
         <div class="flex justify-end gap-4">
             <app-button [text]="'Hủy'" [icon_name]="'pi pi-times'" (click)="handleNavigateToWorkList()"
-            [border_color]="'border-red-500'"
-            [hover_bg_color]="'hover:bg-red-500'"
+            [border_color]="'border-2 border-red-500'"
+            [text_color]="'text-red-500'"
+            
             ></app-button>
             <app-button [text]="'Lưu bản nháp'" [icon_name]="'pi pi-save'" (click)="handleSaveDraft()"
-            [border_color]="'border-gray-500'"
-            [hover_bg_color]="'hover:bg-gray-500'"
+            [border_color]="'border-2 border-gray-500'"
+            [text_color]="'text-gray-500'"
             ></app-button>
             <app-button [text]="'Gửi duyệt'" [icon_name]="'pi pi-send'" (click)="handleAddWork()"
-            [border_color]="'border-blue-500'"
-            [hover_bg_color]="'hover:bg-blue-500'"
+            [border_color]="' border-2 border-blue-500'"
+            [text_color]="'text-blue-500'"
             ></app-button>
         </div>
     </div>
@@ -147,7 +160,7 @@
                 <i #tabLink (click)="setActiveTab('infor')" 
                    [ngClass]="{'text-blue-500': activeTab === 'infor', 'text-gray-500': activeTab !== 'infor'}"
                    class="pi pi-info-circle text-xl hover:text-blue-500 text-center cursor-pointer relative w-1/2"></i>
-                <i *ngIf="currentUser?.roles?.includes('ADMIN')" #tabLink (click)="setActiveTab('history')" 
+                <i *ngIf="currentUser?.roles?.includes('ADMIN') || currentUser?.roles?.includes('HR') || currentUser?.roles?.includes('ACCOUNTANT')" #tabLink (click)="setActiveTab('history')" 
                    [ngClass]="{'text-blue-500': activeTab === 'history', 'text-gray-500': activeTab !== 'history'}"
                    class="pi pi-history text-xl hover:text-blue-500 text-center cursor-pointer relative w-1/2"></i>
                 <div class="absolute bottom-0 left-0 h-1 bg-blue-500 transition-all duration-300 ease-in-out rounded-full" 
@@ -165,12 +178,12 @@
             </div>
             <div class="flex gap-4 text-sm font-medium">
                 <span class="w-[30%] mr-auto text-gray-500">Quản lý (PM):</span>
-                <span class="w-[70%] mr-auto font-normal">{{pmName}}</span>
+                <span class="w-[70%] mr-auto font-normal">{{pmNames.join(', ')}}</span>
             </div>
         </div>
 
         <!-- history ui tab -->
-        <div *ngIf="activeTab === 'history' && currentUser?.roles?.includes('ADMIN')" class="flex flex-col gap-4 p-6 h-full ">
+        <div *ngIf="activeTab === 'history' && (currentUser?.roles?.includes('ADMIN') || currentUser?.roles?.includes('HR') || currentUser?.roles?.includes('ACCOUNTANT'))" class="flex flex-col gap-4 p-6 h-full ">
             <span class="mr-auto" class="text-xl font-bold">Lịch sử công việc</span>
             <ng-scrollbar class="w-full h-[calc(80vh-50px)] rounded-lg">
                 <div *ngFor="let work of projectWorkingHistory" class="flex flex-col text-sm font-semibold border-l-2 shadow-lg border-b-2 mb-10 border-yellow-500 shadow-sm rounded-lg">

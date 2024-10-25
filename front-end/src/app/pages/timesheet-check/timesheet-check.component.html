@@ -4,32 +4,32 @@
     </div> -->
     <div class="w-full rounded-lg p-2 bg-white overflow-hidden border relative">
         <div class="flex items-center w-full m-auto  py-2 shadow-md rounded-lg text-[16px] ">
-            <!-- <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar> -->
+            <app-search-bar (searchChange)="onSearchChange($event)" [placeholder]="'Tên nhân viên'"></app-search-bar>
             <div class="flex items-center justify-center w-1/4 m-auto  py-2 border-2 rounded-lg text-[16px]">
-                <span class=" w-1/2  text-right">Thời gian</span>
+                <span class="hidden md:block w-2/3 text-right">Thời gian</span>
                 <p-calendar
-                name="startDate"
+                name="selectedDate"
                 styleClass="w-3/4 text-center custom-calendar  ml-2"
                 [showIcon]="true" 
                 [showOnFocus]="false" 
                 inputId="buttondisplay" 
-                [defaultDate]="startDate"
-                [(ngModel)]="startDate"
+                [defaultDate]="selectedDate"
+                [(ngModel)]="selectedDate"
                 dateFormat="dd/mm/yy"
-                (onChange)="onDateChange($event)"
+                (onSelect)="onDateChange($event)"
                 readonlyInput="true"
                 ></p-calendar>
             </div>
             
         </div>
         <ng-scrollbar class="h-[calc(100vh-120px)] w-full overflow-x-auto">
-            <div class="table-container h-full ">
+            <div *ngIf="timesheetListByDate.length > 0 || employeeListByPage.length > 0" class="table-container h-full ">
                 <table class="w-full my-4 min-w-[600px] border-l"> <!-- Set min-width for the table -->
                     <thead>
                         <tr class="bg-gray-100 text-sm">
                             <th class="p-2 border-r border-gray-300">STT</th>
                             <th class="p-2 border-r border-gray-300">Họ và tên</th>
-                            <th class="p-2 border-r border-gray-300 w-1/5">Chức vụuu</th> <!-- Set fixed width for role column -->
+                            <th class="p-2 border-r border-gray-300 w-1/5">Chức vụ</th> <!-- Set fixed width for role column -->
                             <th class="p-2 text-center border-r border-gray-300">8H</th>
                             <th class="p-2 text-center border-r border-gray-300">6H</th>
                             <th class="p-2 text-center border-r border-gray-300">4H</th>
@@ -38,49 +38,105 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="mt-2 border-b" *ngFor="let employee of employeeList">
-                            <td class="p-4 ml-auto border-r text-center">{{ (currentPage - 1) * itemsPerPage + (employeeList.indexOf(employee) + 1) }}</td>
+                        <tr class="mt-2 border-b" *ngFor="let employee of employeeListByPage">
+                            <td class="p-4 ml-auto border-r text-center">{{ (currentPage - 1) * itemsPerPage + (employeeListByPage.indexOf(employee) + 1) }}</td>
                             <td class="p-4 border-r font-semibold  w-1/5 text-blue-600">{{employee.fullName}}</td>
                             <td class="p-4 border-r font-medium w-1/5 truncate">{{employee.roles.join(', ')}}</td>
                             <!-- Set fixed width with truncation -->
                             <td class="p-4 border-r text-center">
                                 <div class="custom-checkbox">
-                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
-                                        id="checkbox1-{{employeeList.indexOf(employee)}}" class="custom-input" checked />
-                                    <label for="checkbox1-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                  <input 
+                                    type="radio" 
+                                    [attr.name]="'singleCheckboxGroup-' + employeeListByPage.indexOf(employee)" 
+                                    [attr.id]="'checkbox1-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-input"
+                                    (change)="checkTimesheet(employee.userId, '8', '', false, $event)" 
+                                    [checked]="isChecked(employee.userId, '8')"
+                                  />
+                                  <label 
+                                    [attr.for]="'checkbox1-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-label"
+                                  ></label>
                                 </div>
-                            </td>
-                            <td class="p-4 border-r text-center">
+                              </td>
+                              <td class="p-4 border-r text-center">
                                 <div class="custom-checkbox">
-                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
-                                        id="checkbox2-{{employeeList.indexOf(employee)}}" class="custom-input" />
-                                    <label for="checkbox2-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                  <input 
+                                    type="radio" 
+                                    [attr.name]="'singleCheckboxGroup-' + employeeListByPage.indexOf(employee)" 
+                                    [attr.id]="'checkbox2-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-input"
+                                    (change)="checkTimesheet(employee.userId, '6', '', false, $event)" 
+                                    [checked]="isChecked(employee.userId, '6')"
+                                  />
+                                  <label 
+                                    [attr.for]="'checkbox2-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-label"
+                                  ></label>
                                 </div>
-                            </td>
-                            <td class="p-4 border-r text-center">
+                              </td>
+                              <td class="p-4 border-r text-center">
                                 <div class="custom-checkbox">
-                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
-                                        id="checkbox3-{{employeeList.indexOf(employee)}}" class="custom-input" />
-                                    <label for="checkbox3-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                  <input 
+                                    type="radio" 
+                                    [attr.name]="'singleCheckboxGroup-' + employeeListByPage.indexOf(employee)" 
+                                    [attr.id]="'checkbox3-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-input"
+                                    (change)="checkTimesheet(employee.userId, '4', '', false, $event)" 
+                                    [checked]="isChecked(employee.userId, '4')"
+                                  />
+                                  <label 
+                                    [attr.for]="'checkbox3-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-label"
+                                  ></label>
                                 </div>
-                            </td>
-                            <td class="p-4 border-r text-center">
+                              </td>
+                              <td class="p-4 border-r text-center">
                                 <div class="custom-checkbox">
-                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
-                                        id="checkbox4-{{employeeList.indexOf(employee)}}" class="custom-input" />
-                                    <label for="checkbox4-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                  <input 
+                                    type="radio" 
+                                    [attr.name]="'singleCheckboxGroup-' + employeeListByPage.indexOf(employee)" 
+                                    [attr.id]="'checkbox4-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-input"
+                                    (change)="checkTimesheet(employee.userId, '2', '', false, $event)" 
+                                    [checked]="isChecked(employee.userId, '2')"
+                                  />
+                                  <label 
+                                    [attr.for]="'checkbox4-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-label"
+                                  ></label>
                                 </div>
-                            </td>
-                            <td class="p-4 border-r text-center">
+                              </td>
+                              <td class="p-4 border-r text-center">
                                 <div class="custom-checkbox">
-                                    <input type="radio" name="singleCheckboxGroup-{{employeeList.indexOf(employee)}}"
-                                        id="checkbox5-{{employeeList.indexOf(employee)}}" class="custom-input" />
-                                    <label for="checkbox5-{{employeeList.indexOf(employee)}}" class="custom-label"></label>
+                                  <input 
+                                    type="radio" 
+                                    [attr.name]="'singleCheckboxGroup-' + employeeListByPage.indexOf(employee)" 
+                                    [attr.id]="'checkbox5-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-input"
+                                    (change)="checkTimesheet(employee.userId, '0', '', true, $event)" 
+                                    [checked]="isChecked(employee.userId, '0')"
+                                  />
+                                  <label 
+                                    [attr.for]="'checkbox5-' + employeeListByPage.indexOf(employee)" 
+                                    class="custom-label"
+                                  ></label>
                                 </div>
-                            </td>
+                              </td>
                         </tr>
                     </tbody>
                 </table>
+                <!-- <div class="flex justify-between p-4 w-full gap-4">
+                    <app-button type="button" [text]="'Hủy'" [icon_name]="'pi pi-times'"
+                     [bg_color]="'bg-red-500'"
+                     [hover_bg_color]="'hover:bg-red-600'" (click)="cancelTimesheet()">
+                    </app-button>    
+                    
+                    <app-button type="button" [text]="'Chấm công'" [icon_name]="'pi pi-save'"
+                     [bg_color]="'bg-blue-500'"
+                     [hover_bg_color]="'hover:bg-blue-600'" (click)="saveTimesheet()">
+                    </app-button>    
+                </div> -->
             </div>
             <div class="flex justify-center p-4 w-full">
                 <p-paginator
@@ -95,4 +151,15 @@
         </ng-scrollbar>
     </div>
 </div>
+
+<app-confirm-dialog
+  *ngIf="isDialogOpen == true"
+  (confirmEvent)="saveTimesheet()"
+  (cancelEvent)="cancelTimesheet()"
+  [title]="'Cập nhật chấm công'"
+  [message]="'Bạn có chắc chắn muốn thay đổi chấm công?'"
+  [confirmButtonText]="'Cập nhật'"
+  [cancelButtonText]="'Hủy'"
+  [theme]="'blue'"
+></app-confirm-dialog>
 

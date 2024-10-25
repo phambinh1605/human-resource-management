@@ -30,5 +30,8 @@ export const API_PATH = {
     APPROVE_WORK_LIST : '/work/update-list',
     PROJECT_WORKING_HISTORY : '/work/work-project/',
     WORK_DETAIL : '/work/',
-    UPDATE_WORK_BY_ID : '/work/'
+    UPDATE_WORK_BY_ID : '/work/',
+    POST_TIMESHEET_LIST : '/work/time-sheet',
+    GET_TIMESHEET_LIST : '/work/time-sheet/page',
+    GET_TIMESHEET_BY_DATE : '/work/time-sheet/date'
 }

@@ -15,6 +15,8 @@ import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-
 import { animate, style } from '@angular/animations';
 import { transition, trigger } from '@angular/animations';
 import {CONFIG} from "../../utils/api-path";
+import { User } from '../../models/user.model';
+import { UserStore } from '../../../store';
 @Component({
   selector: 'app-work-list',
   standalone: true,
@@ -45,6 +47,8 @@ export class WorkListComponent implements OnInit{
   size = 10
   works: Work[] = []
   selectedWorks: Work[] = []
+  filteredWorks: Work[] = []; // This will hold the filtered works
+  statusFilter: string = 'PENDING'; 
   workIds: string[] = []
   performer: Profile = {} as Profile
   totalItems = 0
@@ -55,22 +59,33 @@ export class WorkListComponent implements OnInit{
     { label: 'Đã từ chối', value: 'REJECTED' },
     { label: 'Bản nháp', value: 'DRAFT' }
   ];
-  statusFilter = ''
   dropdownOpenStates: { [key: string]: boolean } = {};
   isLoading = true
   showConfirmDeleteDialog = false
+  activeStyle = 'bg-blue-500 hover:bg-blue-600 text-white'
+  currentUser: User | null = null;
 
-  constructor(private apiService: ApiService, private router: Router) {}
+  constructor(private apiService: ApiService, private router: Router, private userStore: UserStore) {
+    this.userStore.getUser().subscribe((user) => {
+      this.currentUser = user;
+    });
+  }
+
   ngOnInit(): void {
+    console.log("current user", this.currentUser)
+
     this.apiService.getWorks(this.token, this.page, this.size).subscribe({
       next: (res: any) => {
-        console.log(res)
         this.works = res?.data?.content;
-        this.totalItems = res?.data?.totalElements
+        this.filterWorks(); // Call filterWorks instead of directly assigning
+        this.totalItems = res?.data?.totalElements;
+        console.log("works", this.works)
         this.works.map(work => {
           this.apiService.getProjectDetail(this.token, work.projectId).subscribe({
             next: (res: any) => {
               work.projectName = res?.result?.projectName || 'Chưa có dự án'
+              work.pmIds = Object.keys(res?.result?.pmIds)
+              console.log(this.works)
             },
             error: (error) => {
               work.projectName = 'Chưa có dự án'
@@ -88,6 +103,15 @@ export class WorkListComponent implements OnInit{
     })
   }
 
+
+  checkAuthorize(work: Work): boolean | undefined{
+    if(work.pmIds.includes(this.currentUser?.userId || '')) {
+      return true
+    }
+    return false
+    // return this.currentUser?.roles?.includes('ADMIN') || this.currentUser?.roles?.includes('HR') || this.currentUser?.roles?.includes('ACCOUNTANT')
+  }
+
   fetchPerformer(performerId: string) {
     this.apiService.getProfileByUserId(performerId).subscribe((res: any) => {
       this.works.map(work => {
@@ -96,6 +120,11 @@ export class WorkListComponent implements OnInit{
         }
       })
     })
+  }
+  
+  setStatusFilter(status: string) {
+    this.statusFilter = status;
+    this.filterWorks()
   }
 
   toggleSelection(work: Work) {
@@ -115,6 +144,33 @@ export class WorkListComponent implements OnInit{
 
   changeStatus(status: string) {
     console.log(status)
+  }
+
+  onStatusFilterChange(status: string) {
+    this.statusFilter = status;
+    this.filterWorks();
+  }
+  
+  filterWorks() {
+    if (this.statusFilter) {
+      this.filteredWorks = this.works.filter((work: Work) => work.status === this.statusFilter);
+    } else {
+      this.filteredWorks = [...this.works];
+    }
+    this.totalItems = this.filteredWorks.length;
+    // If you're using pagination, you might want to reset to the first page here
+    this.page = 0;
+  }
+
+  workHoursFormat(workHours: number): string {
+    if (workHours === Math.floor(workHours)) {
+      return `${Math.floor(workHours)} giờ`;
+    } else {
+      return `${Math.floor(workHours)} giờ ${Math.round((workHours - Math.floor(workHours)) * 60)} phút`;
+    }
+  }
+  getWorkCountByStatus(status: string): number {
+    return this.works.filter(work => work.status === status).length;
   }
 
   approveWorks() {
@@ -147,6 +203,8 @@ export class WorkListComponent implements OnInit{
       }
     })
   }
+
+
 
   handleShowConfirmDeleteDialog() {
     this.showConfirmDeleteDialog = true

@@ -6,6 +6,7 @@ import { API_PATH, CONFIG } from '../../utils/api-path';
 @Injectable({
   providedIn: 'root'
 })
+
 export class AuthService {
   constructor(private http: HttpClient) { }
 

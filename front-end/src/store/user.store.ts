@@ -26,6 +26,7 @@ export class UserStore {
   
   clearUser(): void {
     const initialState = {
+      userId : '',
       username : '',
       password : '',
       fullName : '',

@@ -33,7 +33,8 @@ import {CONFIG} from "../../utils/api-path";
       ModalComponent,
       NgScrollbarModule,
       RouterModule,
-      ToastModule
+      ToastModule,
+      NgScrollbarModule
     ],
   providers: [DatePipe, MessageService],
   templateUrl: './project-edit.component.html',
@@ -51,7 +52,7 @@ import {CONFIG} from "../../utils/api-path";
   ]
 })
 export class ProjectEditComponent implements OnInit, AfterViewInit {
-  activeTab: string = 'employees';
+  activeTab: string = '';
   projectDetail: Project = {} as Project;
   projectEdit: Project = {} as Project;
   projectEmployees: Profile[] = [];
@@ -95,7 +96,7 @@ export class ProjectEditComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.projectId = this.route.snapshot.params['id'];
     this.route.queryParams.subscribe(params => {
-      this.activeTab = params['tab'] || 'employees';
+      this.activeTab = params['tab'] || 'detail';
     });
     this.getDepartmentList();
     this.fetchProjectDetail();

@@ -9,6 +9,9 @@ import { CalendarModule } from 'primeng/calendar';
 import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
 import { PaginatorModule } from 'primeng/paginator';
 import { PaginatorComponent } from '../../components/paginator/paginator.component';
+import { Observable, tap } from 'rxjs';
+import { Timesheet } from '../../models/timesheet.model';
+import { DropdownModule } from 'primeng/dropdown';
 
 @Component({
   selector: 'app-timesheet-list',
@@ -21,7 +24,9 @@ import { PaginatorComponent } from '../../components/paginator/paginator.compone
     DatePipe,
     SearchBarComponent,
     PaginatorComponent,
-    PaginatorModule
+    PaginatorModule, 
+    SearchBarComponent,
+    DropdownModule
   ],
   templateUrl: './timesheet-list.component.html',
   styleUrl: './timesheet-list.component.scss',
@@ -44,45 +49,114 @@ export class TimesheetListComponent implements OnInit {
   selectedStatus: string = '';
   selectedRole: string = '';
   searchTerm: string = '';
-
+  selectedMonth: string = '';
+  selectedYear: string = '';
+  monthOptions: {label: string, value: string}[] = [];
+  yearOptions: {label: string, value: string}[] = [];
+  timesheetList: Timesheet[] = [];
 
   ngOnInit () {
-    this.fetchEmployeeList();
+    this.setToCurrentDate();
+    this.fetchEmployeeList().subscribe();
     this.generateDaysOfMonth();
-
+    this.fetchTimesheetList().subscribe();
+    this.generateMonthOptions();
+    this.generateYearOptions();
   }
 
-  fetchEmployeeList () {
-    this.apiService.filterProfiles(this.token, this.currentPage - 1, this.itemsPerPage, this.selectedStatus, this.selectedRole, this.searchTerm).subscribe((res : any) => {
-      this.totalItems = res?.totalElements;
-      this.totalPages = res?.totalPages;
-      this.employeeList = res?.content.map((e: Profile) => {
-        return{
-        ...e,
-        roles: e.roles.map((role: string) => convertRole(role)),
-    }})
-    })
+
+  onFilterChange() {
+    this.fetchTimesheetList().subscribe();
+    console.log('filter change')
+    console.log(this.selectedMonth, this.selectedYear)
+  }
+  setToCurrentDate() {
+    const currentDate = new Date();
+
+    // Get the current month (add 1 because months are 0-indexed)
+    this.selectedMonth = (currentDate.getMonth() + 1).toString().padStart(2, '0'); // e.g., '10' for October
+    // Get the current year
+    this.selectedYear = currentDate.getFullYear().toString(); // e.g., '2024'
+  }
+  fetchEmployeeList(): Observable<any> {
+    return this.apiService.filterProfiles(this.token, this.currentPage - 1, this.itemsPerPage, this.selectedStatus, this.selectedRole, this.searchTerm).pipe(
+      tap((res: any) => {
+        this.totalItems = res?.totalElements;
+        this.totalPages = res?.totalPages;
+        this.employeeList = res?.content.map((e: Profile) => {
+          return{
+          ...e,
+          roles: e.roles.map((role: string) => convertRole(role)),
+        }})
+      })
+    )
+  }
+
+  fetchTimesheetList(): Observable<any> {
+    return this.apiService.getTimesheetList(this.token, this.selectedMonth, this.selectedYear, this.currentPage - 1, 3000).pipe(
+      tap((res: any) => {
+        this.timesheetList = res.data?.content;
+        console.log(res)
+        console.log(this.timesheetList)
+      })
+    )
+  }
+  
+  generateMonthOptions() {
+    for (let i = 1; i <= 12; i++) {
+      this.monthOptions.push({label: i.toString(), value: i.toString()});
+    }
+  }
+
+  generateYearOptions() {
+    for (let i = 2020; i <= new Date().getFullYear(); i++) {
+      this.yearOptions.push({label: i.toString(), value: i.toString()});
+    }
   }
 
   onDateChange(event: any) {
     console.log(event)
+    this.fetchTimesheetList().subscribe();
   }
+
   onSearchChange(event: any) {
-    console.log(event)
+    this.searchTerm = event;
+    this.fetchEmployeeList().subscribe();
   }
+
   onPageChange(event: any): void {
     this.currentPage = event.page + 1;
     this.itemsPerPage = event.rows;
-    this.fetchEmployeeList()
+    this.fetchEmployeeList().subscribe();
   }
 
   daysInMonth: { date: number, day: string }[] = [];
-  data = [
-    { name: 'John Doe', role: 'Developer' },
-    { name: 'Jane Smith', role: 'Manager' },
-    // Add more people data here
-  ];
 
+  fillTimesheetList() {
+    this.timesheetList.forEach((timesheet: Timesheet) => {
+      console.log(timesheet)
+    })
+  }
+
+  getWorkHours(employeeId: string, date: string): string {
+    const formattedDate = `${this.selectedYear}-${this.selectedMonth.padStart(2, '0')}-${date.toString().padStart(2, '0')}`;
+    const timesheet = this.timesheetList.find(t => 
+      t.employeeId === employeeId && t.date?.startsWith(formattedDate) 
+    );
+    return timesheet?.workHours || '';
+  }
+
+  calculateTotalWorkDays(employeeId: string): number {
+    return this.timesheetList.filter(t => 
+      t.employeeId === employeeId && !t.isHoliday && Number(t.workHours) > 0
+    ).length;
+  }
+
+  calculateHolidays(employeeId: string): number {
+    return this.timesheetList.filter(t => 
+      t.employeeId === employeeId && t.isHoliday
+    ).length;
+  }
 
   generateDaysOfMonth() {
     const now = new Date();

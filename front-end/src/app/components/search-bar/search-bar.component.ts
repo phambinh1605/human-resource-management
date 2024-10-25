@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-search-bar',
@@ -13,5 +13,6 @@ export class SearchBarComponent {
     const value = (event.target as HTMLInputElement).value;
     this.searchChange.emit(value);
   }
+  @Input() placeholder: string = 'Tìm kiếm';
 
 }

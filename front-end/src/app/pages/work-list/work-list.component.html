@@ -1,15 +1,15 @@
 <div class=" bg-white rounded-lg p-4 w-full">
     <div class="flex gap-4 items-center mb-4 border-b pb-2">
         <app-button [icon_name]="'pi pi-plus'" [text]="'Khai báo công việc'" (click)="moveToAddWork()"
-            [border_color]="'border-blue-500'" [hover_bg_color]="'hover:bg-blue-500'"></app-button>
-        <app-button [icon_name]="'pi pi-download'" [text]="'Tải dữ liệu'" [border_color]="'border-green-700'"
-            [hover_bg_color]="'hover:bg-green-700'"></app-button>
+            [bg_color]="'bg-blue-500'" [hover_bg_color]="'hover:bg-blue-600'"></app-button>
+        <!-- <app-button [icon_name]="'pi pi-download'" [text]="'Tải dữ liệu'" [bg_color]="'bg-green-500'"
+            [hover_bg_color]="'hover:bg-green-600'"></app-button> -->
         <div *ngIf="selectedWorks.length > 0" class="flex ml-auto gap-2 items-center">
             <span class="text-sm font-semibold text-gray-500">Số lượng: {{selectedWorks.length}}</span>
             <app-button [icon_name]="'pi pi-trash'" [text]="'Xóa'" (click)="handleShowConfirmDeleteDialog()"
-                [border_color]="'border-red-500'" [hover_bg_color]="'hover:bg-red-500'"></app-button>
+                [bg_color]="'bg-red-500'" [hover_bg_color]="'hover:bg-red-600'"></app-button>
             <app-button [icon_name]="'pi pi-check'" [text]="'Duyệt công việc'" (click)="approveWorks()"
-                [border_color]="'border-green-500'" [hover_bg_color]="'hover:bg-green-500'"></app-button>
+                [bg_color]="'bg-green-500'" [hover_bg_color]="'hover:bg-green-600'"></app-button>
         </div>
     </div>
     <div class="flex items-center gap-4 my-4">
@@ -35,27 +35,35 @@
             (onClear)="selectedStatus = ''; onFilterChange()"></p-dropdown>
         </div> -->
     </div>
-    <div class="w-full text-sm">
+    <div class="w-full text-sm" *ngIf="!isLoading">
         <div class="flex gap-4 items-center p-2 border-b">
-            <div class="flex gap-2 items-center">
-                <span class="font-semibold">Tất cả</span>
-                <span class="text-gray-500 rounded-full px-2  bg-gray-100">{{totalItems}}</span>
-            </div>
-            <div class="flex gap-2 items-center" >
+            <div class="flex gap-2 items-center cursor-pointer" 
+                 (click)="setStatusFilter('PENDING')">
                 <span class="font-semibold">Chờ duyệt</span>
-                <span class="text-gray-500 rounded-full px-2  bg-gray-100">222</span>
+                <span class="rounded-full px-2 "
+                [ngClass]="{'bg-blue-500 text-white rounded-full px-2': statusFilter === 'PENDING'}"
+                >{{getWorkCountByStatus('PENDING')}}</span>
             </div>
-            <div class="flex gap-2 items-center">
+            <div class="flex gap-2 items-center cursor-pointer" 
+                 (click)="setStatusFilter('APPROVED')">
                 <span class="font-semibold">Đã duyệt</span>
-                <span class="text-gray-500 rounded-full px-2  bg-gray-100">222</span>
+                <span class="rounded-full px-2 "
+                [ngClass]="{'bg-green-500 text-white rounded-full px-2': statusFilter === 'APPROVED'}"
+                >{{getWorkCountByStatus('APPROVED')}}</span>
             </div>
-            <div class="flex gap-2 items-center">
+            <div class="flex gap-2 items-center cursor-pointer" 
+                 (click)="setStatusFilter('REJECTED')">
                 <span class="font-semibold">Đã từ chối</span>
-                <span class="text-gray-500 rounded-full px-2  bg-gray-100">222</span>
+                <span class="rounded-full px-2 "
+                [ngClass]="{'bg-red-500 text-white rounded-full px-2': statusFilter === 'REJECTED'}"
+                >{{getWorkCountByStatus('REJECTED')}}</span>
             </div>
-            <div class="flex gap-2 items-center">
+            <div class="flex gap-2 items-center cursor-pointer" 
+                 (click)="setStatusFilter('DRAFT')">
                 <span class="font-semibold">Bản nháp</span>
-                <span class="text-gray-500 rounded-full px-2  bg-gray-100">222</span>
+                <span class="rounded-full px-2 "
+                [ngClass]="{'bg-gray-500 text-white rounded-full px-2': statusFilter === 'DRAFT'}"
+                >{{getWorkCountByStatus('DRAFT')}}</span>
             </div>
         </div>
     </div>
@@ -66,7 +74,6 @@
     <!-- table -->
     <ng-scrollbar class="w-full h-[calc(80vh-50px)]">
         <table class="w-full">
-
             <thead class="bg-gray-100">
                 <tr>
                     <th class="px-4 py-2 text-left text-sm font-medium "></th>
@@ -76,13 +83,14 @@
                     <th class="px-4 py-2 text-left text-sm font-medium ">Người thực hiện</th>
                     <th class="px-4 py-2 text-left text-sm font-medium ">Thời gian khai báo</th>
                     <th class="px-4 py-2 text-left text-sm font-medium ">Số giờ</th>
-                    <th class="px-4 py-2 text-left text-sm font-medium ">Trạng thái</th>
+                    <!-- <th class="px-4 py-2 text-left text-sm font-medium ">Trạng thái</th> -->
                 </tr>
             </thead>
             <tbody *ngIf="!isLoading" class="divide-y divide-gray-200 text-sm w-full">
-                <tr *ngFor="let work of works">
-                    <td class="px-4 py-4 whitespace-nowrap">
-                        <input type="checkbox"
+                <tr *ngFor="let work of filteredWorks">
+                    <td  
+                     class="px-4 py-4 whitespace-nowrap">
+                        <input *ngIf="checkAuthorize(work)" type="checkbox"
                             class="form-checkbox h-5 w-5 text-gray-600 flex items-center justify-center cursor-pointer"
                             (change)="toggleSelection(work)">
                     </td>
@@ -100,8 +108,8 @@
                         </div>
                     </td>
                     <td class="px-4 py-4 whitespace-nowrap">{{work.workDate | date:'dd/MM/yyyy HH:mm' }}</td>
-                    <td class="px-4 py-4 whitespace-nowrap text-center">{{work.workHours}}</td>
-                    <td class="px-4 py-4 whitespace-nowrap relative" >
+                    <td class="px-4 py-4 whitespace-nowrap">{{workHoursFormat(work.workHours)}}</td>
+                    <!-- <td class="px-4 py-4 whitespace-nowrap relative" >
                         <div *ngIf="work.status" (click)="navigateToViewDetail(work)"
                             class="flex gap-2 font-semibold items-center p-2 rounded-full justify-center block px-4 py-2 text-sm text-gray-700 cursor-pointer"
                             [ngClass]="{'bg-blue-100': work.status === 'PENDING', 'bg-green-100': work.status === 'APPROVED', 'bg-red-100': work.status === 'REJECTED', 'bg-gray-100': work.status === 'DRAFT'}">
@@ -116,7 +124,7 @@
                                 : 'Unknown'}}
                             </span>
                         </div>
-                    </td>
+                    </td> -->
                 </tr>
             </tbody>
         </table>
